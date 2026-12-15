@@ -24,6 +24,8 @@
   .buttons { display: flex; flex-wrap: wrap; gap: 14px; }
   .button { display: inline-block; padding: 13px 24px; border-radius: 10px; font-weight: 600; border: 1px solid var(--line); color: var(--text); }
   .button.main { background: var(--blue); border-color: var(--blue); color: #04121f; }
+  .pill { display: inline-block; margin: 0 0 22px; padding: 6px 14px; border: 1px solid var(--orange); border-radius: 999px; color: var(--orange); font-size: 14px; font-weight: 600; letter-spacing: .3px; }
+  .pill:hover { text-decoration: none; filter: brightness(1.15); }
   .button:hover { text-decoration: none; filter: brightness(1.1); }
   .note { color: var(--dim); font-size: 14px; margin-top: 14px; }
   h2 { font-size: 28px; margin: 56px 0 20px; }
@@ -56,11 +58,12 @@
   </header>
 
   <section class="hero">
+    <a class="pill" href="https://github.com/TieBeTie/daimo">Open source &middot; Apache-2.0 &middot; all the code is on GitHub</a>
     <h1>Talk to your computer.<br>It does the work.</h1>
     <p class="lead">Daimo is a voice assistant that controls your PC and gets used to you. Your voice never leaves your machine.</p>
     <div class="buttons">
       <a class="button main" href="https://github.com/TieBeTie/daimo/releases/latest/download/daimo-setup.exe">Download for Windows</a>
-      <a class="button" href="https://github.com/TieBeTie/daimo">Source on GitHub</a>
+      <a class="button" href="https://github.com/TieBeTie/daimo">Open-source code on GitHub</a>
     </div>
     <p class="note">Windows 10 and 11, x64. Apache-2.0. Written in Rust.</p>
   </section>
