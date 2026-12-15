@@ -15,7 +15,7 @@ pub struct Options {
     pub from_zip: Option<PathBuf>,
     /// the folder the program goes into; None: the usual place on drive C:
     pub into: Option<PathBuf>,
-    /// the folder of notes; None: Documents\Tutor
+    /// the folder of notes; None: Documents\Daimo
     pub notes: Option<PathBuf>,
     /// nothing at logon, not in the list of programs, not started
     pub trial: bool,
@@ -56,7 +56,7 @@ pub fn the_places(into: Option<&Path>) -> Result<Places, String> {
 
 /// The folder notes go to when the user chose none.
 pub fn default_notes() -> PathBuf {
-    env_dir("USERPROFILE").unwrap_or_default().join("Documents").join("Tutor")
+    spawn::names::folder_in(&env_dir("USERPROFILE").unwrap_or_default().join("Documents"))
 }
 
 /// A reader that adds what it reads to a shared count of bytes.
@@ -169,9 +169,9 @@ pub fn install(o: &Options, report: &(dyn Fn(Event) + Sync)) -> Result<PathBuf, 
     // in the program folder, which starts the newest complete version
     report(Event::Stage(Stage::Shortcut));
     report(Event::Status("Making the shortcut".into()));
-    let exe = version_dir.join("bin/tutor-core.exe");
+    let exe = spawn::names::core_in(&version_dir);
     let me = std::env::current_exe().map_err(|e| e.to_string())?;
-    let launcher = places.program.join("tutor-setup.exe");
+    let launcher = places.program.join(spawn::names::LAUNCHER);
     if me != launcher {
         std::fs::copy(&me, &launcher).map_err(|e| e.to_string())?;
     }
@@ -186,6 +186,9 @@ pub fn install(o: &Options, report: &(dyn Fn(Event) + Sync)) -> Result<PathBuf, 
     std::fs::write(places.program.join(SHORTCUTS_MADE), "").map_err(|e| e.to_string())?;
     register_removal(&places)?;
     autostart(&launcher);
+    if let Ok(desktop) = desktop_folder() {
+        retire_old_launcher(&places.program, &desktop, &launcher);
+    }
     // started by the installer at the «Окей» of its end
     Ok(exe)
 }
@@ -226,7 +229,7 @@ mod settings_tests {
     #[test]
     fn reinstall_uses_the_existing_workspace_and_language_unless_a_workspace_was_selected() {
         const OLD: &str = r#"{"workspace":"D:/Notes","locale":"en","rate_percent":30}"#;
-        let defaults = Path::new("C:/Documents/Tutor");
+        let defaults = Path::new("C:/Documents/Daimo");
         let config: serde_json::Value = serde_json::from_str(&config_for_install(Some(OLD), None, defaults, "ru")).unwrap();
         assert_eq!(config, serde_json::json!({"workspace":"D:/Notes","locale":"en","rate_percent":30}));
         let config: serde_json::Value = serde_json::from_str(
@@ -239,14 +242,14 @@ mod settings_tests {
 
 /// Applies an update Daimo fetched (app/src/update.rs): waits for the Daimo of this folder to end, unpacks the zip
 /// over the program (files are added and replaced, none removed: what lies beside stays), fetches the models the new
-/// catalog.json names that are missing, and starts Daimo again. The settings in %APPDATA%\Tutor are not touched.
+/// catalog.json names that are missing, and starts Daimo again. The settings in %APPDATA%\Daimo are not touched.
 /// `start`: Daimo starts again after it (an update asked from the menu); false when it is applied on quitting.
 pub fn update(zip: &Path, start: bool) -> Result<PathBuf, String> {
     let program = program_folder_of_this_exe().ok_or("this is not the installer kept beside an installed program")?;
-    let exe = program.join("bin/tutor-core.exe");
+    let exe = spawn::names::core_in(&program);
     // the Daimo of this folder ends by itself after asking for the update; one that hangs is stopped after the wait
     let wait = format!(
-        "$p = Get-Process tutor-core -ErrorAction SilentlyContinue | Where-Object {{ $_.Path -like '{}\\*' }}; if ($p) {{ $p | Wait-Process -Timeout {UPDATE_WAIT_S} -ErrorAction SilentlyContinue; $p | Stop-Process -Force -ErrorAction SilentlyContinue }}",
+        "$p = Get-Process daimo-core,tutor-core -ErrorAction SilentlyContinue | Where-Object {{ $_.Path -like '{}\\*' }}; if ($p) {{ $p | Wait-Process -Timeout {UPDATE_WAIT_S} -ErrorAction SilentlyContinue; $p | Stop-Process -Force -ErrorAction SilentlyContinue }}",
         program.display().to_string().replace('\'', "''")
     );
     let _ = hidden("powershell").args(["-NoProfile", "-Command", &wait]).status();
@@ -287,15 +290,28 @@ fn hidden(program: &str) -> Command {
     c
 }
 
-/// Daimo at logon, through the launcher.
+/// Where Windows keeps what a user starts at logon, and Daimo's value there (Tutor up to 0.1.45).
+const RUN_KEY: &str = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run";
+const RUN_VALUE: &str = "Daimo";
+const OLD_RUN_VALUE: &str = "Tutor";
+
+/// Daimo at logon, through the launcher. The value an installation up to 0.1.45 wrote goes: it would start Daimo twice.
 fn autostart(launcher: &Path) {
     let _ = hidden("reg")
-        .args(["add", r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run", "/v", "Tutor", "/t", "REG_SZ", "/f", "/d"])
+        .args(["add", RUN_KEY, "/v", RUN_VALUE, "/t", "REG_SZ", "/f", "/d"])
         .arg(format!("\"{}\" --launch", launcher.display()))
         .status();
+    let _ = hidden("reg").args(["delete", RUN_KEY, "/v", OLD_RUN_VALUE, "/f"]).status();
 }
 
-/// The launcher (`tutor-setup --launch`, what Start and logon run): the program folder of the first versions moves
+/// Whether Daimo starts at logon (the person may have switched that off): its value is there, under either name.
+fn starts_at_logon() -> bool {
+    [RUN_VALUE, OLD_RUN_VALUE].iter().any(|value| {
+        spawn::command("reg").args(["query", RUN_KEY, "/v", value]).output().is_ok_and(|o| o.status.success())
+    })
+}
+
+/// The launcher (`daimo-setup --launch`, what Start and logon run): the program folder of the first versions moves
 /// its folders into shared\ when a newer version is complete, the newest complete version starts, and the older ones
 /// are removed (a folder still in use, renamed first, is left for the next start).
 pub fn launch(chat: bool) -> Result<PathBuf, String> {
@@ -307,7 +323,7 @@ pub fn launch(chat: bool) -> Result<PathBuf, String> {
     }
     let Some(version) = crate::versions::newest_ready(&root) else {
         // only the first, flat layout: it starts as it is
-        let exe = root.join("bin/tutor-core.exe");
+        let exe = spawn::names::core_in(&root);
         start_or_open(&exe, running_under(&root.join("bin")), chat)?;
         return Ok(exe);
     };
@@ -315,7 +331,7 @@ pub fn launch(chat: bool) -> Result<PathBuf, String> {
         crate::versions::migrate_flat(&root)?;
     }
     let dir = root.join(crate::versions::folder_name(&version));
-    let exe = dir.join("bin/tutor-core.exe");
+    let exe = spawn::names::core_in(&dir);
     start_or_open(&exe, running_under(&dir), chat)?;
     let old: Vec<PathBuf> = crate::versions::to_remove(&root, &version).into_iter().filter(|d| !running_under(d)).collect();
     crate::versions::remove(&old);
@@ -386,7 +402,7 @@ fn lock_installation(root: &Path) -> Result<std::fs::File, String> {
 }
 
 /// Unpacks a release Daimo fetched beside the running version and marks it ready once its models are in
-/// (`tutor-setup --stage <zip> <tag>`): the next start is the new version, nothing is asked and nothing stops.
+/// (`daimo-setup --stage <zip> <tag>`): the next start is the new version, nothing is asked and nothing stops.
 pub fn stage(zip: &Path, tag: &str) -> Result<PathBuf, String> {
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
     let root = exe.parent().ok_or("no folder")?;
@@ -410,13 +426,27 @@ fn stage_in(root: &Path, zip: &Path, tag: &str) -> Result<PathBuf, String> {
     models::fetch(&manifest, &voice, &models::http_get, &|_| {})?;
     crate::versions::mark_ready(&dir)?;
     // the first, flat installs started Daimo itself: from now on the launcher does (it moves their folders over)
-    let launcher = root.join("tutor-setup.exe");
+    let launcher = root.join(spawn::names::LAUNCHER);
     let _ = shortcut(&launcher);
-    if spawn::command("reg").args(["query", r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run", "/v", "Tutor"]).output().is_ok_and(|o| o.status.success()) {
+    if starts_at_logon() {
         autostart(&launcher);
     }
     let _ = std::fs::remove_file(zip);
     Ok(dir)
+}
+
+/// An installation made up to 0.1.45 kept its launcher as tutor-setup.exe. Once Start, logon and "Installed apps"
+/// point at the new one, the shortcut on the desktop is pointed at it too (where the person has one) and the old
+/// file goes.
+fn retire_old_launcher(root: &Path, desktop: &Path, launcher: &Path) {
+    let old = root.join(spawn::names::OLD_LAUNCHER);
+    if !old.is_file() {
+        return;
+    }
+    if desktop.join("Daimo.lnk").is_file() {
+        let _ = write_shortcut(desktop, launcher);
+    }
+    let _ = std::fs::remove_file(old);
 }
 
 /// Whether a Daimo runs from inside `dir`.
@@ -424,7 +454,7 @@ fn running_under(dir: &Path) -> bool {
     let mut prefix = dir.as_os_str().to_os_string();
     prefix.push("\\");
     let script = r#"
-        if (Get-Process tutor-core -ErrorAction SilentlyContinue | Where-Object {
+        if (Get-Process daimo-core,tutor-core -ErrorAction SilentlyContinue | Where-Object {
             $_.Path -and $_.Path.StartsWith($env:DAIMO_PROCESS_DIR, [StringComparison]::OrdinalIgnoreCase)
         }) { 'yes' }
     "#;
@@ -500,20 +530,22 @@ fn write_shortcut(programs: &Path, launcher: &Path) -> Result<(), String> {
     Ok(())
 }
 
-const UNINSTALL_KEY: &str = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\Tutor";
+const UNINSTALL_KEY: &str = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\Daimo";
+/// The key an installation up to 0.1.45 registered itself under: removed, or "Installed apps" would list Daimo twice.
+const OLD_UNINSTALL_KEY: &str = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\Tutor";
 
 /// The line Windows runs from "Installed apps" to remove the program.
 pub fn uninstall_string(program: &Path) -> String {
-    format!("\"{}\" --uninstall", program.join("tutor-setup.exe").display())
+    format!("\"{}\" --uninstall", program.join(spawn::names::LAUNCHER).display())
 }
 
-/// The installer stays beside the program as tutor-setup.exe and is registered as its uninstaller.
+/// The installer stays beside the program as daimo-setup.exe and is registered as its uninstaller.
 fn register_removal(places: &Places) -> Result<(), String> {
     let entries = [
         ("DisplayName", "Daimo".to_string()),
         ("Publisher", "Ramazan Kozhagulov".to_string()),
         ("InstallLocation", places.program.display().to_string()),
-        ("DisplayIcon", places.program.join("tutor-setup.exe").display().to_string()),
+        ("DisplayIcon", places.program.join(spawn::names::LAUNCHER).display().to_string()),
         ("UninstallString", uninstall_string(&places.program)),
     ];
     for (name, value) in entries {
@@ -526,6 +558,7 @@ fn register_removal(places: &Places) -> Result<(), String> {
             return Err(format!("could not register Daimo in Installed apps: {name}"));
         }
     }
+    let _ = hidden("reg").args(["delete", OLD_UNINSTALL_KEY, "/f"]).status();
     Ok(())
 }
 
@@ -537,12 +570,16 @@ pub fn uninstall(purge: bool) -> Result<(), String> {
     let places = the_places(program.parent())?;
     // only the tutor of this folder: a tutor run from elsewhere (the author's own) stays
     let stop = format!(
-        "Get-Process tutor-core -ErrorAction SilentlyContinue | Where-Object {{ $_.Path -like '{}\\*' }} | Stop-Process -Force",
+        "Get-Process daimo-core,tutor-core -ErrorAction SilentlyContinue | Where-Object {{ $_.Path -like '{}\\*' }} | Stop-Process -Force",
         program.display().to_string().replace('\'', "''")
     );
     let _ = hidden("powershell").args(["-NoProfile", "-Command", &stop]).status();
-    let _ = hidden("reg").args(["delete", r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run", "/v", "Tutor", "/f"]).status();
-    let _ = hidden("reg").args(["delete", UNINSTALL_KEY, "/f"]).status();
+    for value in [RUN_VALUE, OLD_RUN_VALUE] {
+        let _ = hidden("reg").args(["delete", RUN_KEY, "/v", value, "/f"]).status();
+    }
+    for key in [UNINSTALL_KEY, OLD_UNINSTALL_KEY] {
+        let _ = hidden("reg").args(["delete", key, "/f"]).status();
+    }
     // Also remove shortcuts made by older setups in the default path.
     let default_start = env_dir("APPDATA")?.join(r"Microsoft\Windows\Start Menu\Programs");
     for dir in [start_programs().unwrap_or_else(|_| default_start.clone()), default_start] {
@@ -570,7 +607,7 @@ fn program_folder_of_this_exe() -> Option<PathBuf> {
     let exe = std::env::current_exe().ok()?;
     let dir = exe.parent()?;
     // the first, flat layout, or versions side by side
-    (dir.join("bin/tutor-core.exe").is_file() || crate::versions::newest_ready(dir).is_some()).then(|| dir.to_path_buf())
+    (spawn::names::core_in(dir).is_file() || crate::versions::newest_ready(dir).is_some()).then(|| dir.to_path_buf())
 }
 
 #[cfg(test)]
@@ -592,7 +629,7 @@ mod tests {
 
     #[test]
     fn the_uninstaller_is_the_installer_left_beside_the_program() {
-        assert_eq!(uninstall_string(Path::new("D:/Apps/Tutor")), "\"D:/Apps/Tutor\\tutor-setup.exe\" --uninstall");
+        assert_eq!(uninstall_string(Path::new("D:/Apps/Daimo")), "\"D:/Apps/Daimo\\daimo-setup.exe\" --uninstall");
     }
 }
 
@@ -607,7 +644,7 @@ mod shortcut_tests {
         let programs = d.path().join("Test's Start Menu");
         let program = d.path().join("Test's installation");
         std::fs::create_dir_all(&program).unwrap();
-        let launcher = program.join("tutor-setup.exe");
+        let launcher = program.join("daimo-setup.exe");
         std::fs::copy(std::env::current_exe().unwrap(), &launcher).unwrap();
 
         write_shortcut(&programs, &launcher).unwrap();
@@ -629,10 +666,10 @@ mod shortcut_tests {
     #[test]
     fn an_update_puts_the_shortcut_on_the_desktop_once() {
         let d = tempfile::tempdir().unwrap();
-        let (root, programs, desktop) = (d.path().join("Tutor"), d.path().join("Start"), d.path().join("Desktop"));
+        let (root, programs, desktop) = (d.path().join("Daimo"), d.path().join("Start"), d.path().join("Desktop"));
         std::fs::create_dir_all(&root).unwrap();
         std::fs::create_dir_all(&desktop).unwrap();
-        let launcher = root.join("tutor-setup.exe");
+        let launcher = root.join("daimo-setup.exe");
         std::fs::copy(std::env::current_exe().unwrap(), &launcher).unwrap();
 
         assert_eq!(shortcuts_once(&root, &programs, &desktop, &launcher), Ok(true), "the first start of the new version");
@@ -645,12 +682,37 @@ mod shortcut_tests {
     }
 
     #[test]
+    fn the_launcher_of_an_older_installation_goes_and_the_desktop_shortcut_follows() {
+        let d = tempfile::tempdir().unwrap();
+        let (root, desktop, bare) = (d.path().join("Tutor"), d.path().join("Desktop"), d.path().join("No shortcut"));
+        for folder in [&root, &desktop, &bare] {
+            std::fs::create_dir_all(folder).unwrap();
+        }
+        let (old, launcher) = (root.join("tutor-setup.exe"), root.join("daimo-setup.exe"));
+        std::fs::copy(std::env::current_exe().unwrap(), &old).unwrap();
+        std::fs::copy(std::env::current_exe().unwrap(), &launcher).unwrap();
+        write_shortcut(&desktop, &old).unwrap();
+
+        retire_old_launcher(&root, &desktop, &launcher);
+        assert!(!old.exists(), "the old launcher is gone");
+        let test = "if ((New-Object -ComObject WScript.Shell).CreateShortcut($env:DAIMO_LINK).TargetPath -ne $env:DAIMO_EXE) { exit 1 }";
+        assert!(hidden("powershell").args(["-NoProfile", "-Command", test])
+            .env("DAIMO_LINK", desktop.join("Daimo.lnk")).env("DAIMO_EXE", &launcher)
+            .status().unwrap().success(), "the shortcut on the desktop starts the new launcher");
+
+        std::fs::write(&old, "").unwrap();
+        retire_old_launcher(&root, &bare, &launcher);
+        assert!(!old.exists());
+        assert!(!bare.join("Daimo.lnk").exists(), "no shortcut is made where the person has none");
+    }
+
+    #[test]
     fn a_fresh_installation_counts_as_made_and_an_update_adds_nothing() {
         let d = tempfile::tempdir().unwrap();
-        let root = d.path().join("Tutor");
+        let root = d.path().join("Daimo");
         std::fs::create_dir_all(&root).unwrap();
         std::fs::write(root.join(SHORTCUTS_MADE), "").unwrap(); // the installer, with the checkbox unticked
-        let launcher = root.join("tutor-setup.exe");
+        let launcher = root.join("daimo-setup.exe");
         assert_eq!(shortcuts_once(&root, &d.path().join("Start"), &d.path().join("Desktop"), &launcher), Ok(false));
         assert!(!d.path().join("Desktop").join("Daimo.lnk").exists());
     }

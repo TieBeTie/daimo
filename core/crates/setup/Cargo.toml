@@ -5,7 +5,7 @@ version.workspace = true
 publish.workspace = true
 
 [[bin]]
-name = "tutor-setup"
+name = "daimo-setup"
 path = "src/main.rs"
 
 [dependencies]

@@ -1,4 +1,4 @@
-//! The browsers Daimo knows, in one table that tutor-core and tutor-browser-host both read (this file needs nothing of
+//! The browsers Daimo knows, in one table that daimo-core and daimo-browser-host both read (this file needs nothing of
 //! either). A browser on Chromium takes Daimo's unpacked extension and its native messaging host; Firefox opens links
 //! only (an unsigned extension stays in Firefox's release only until the browser closes).
 //!

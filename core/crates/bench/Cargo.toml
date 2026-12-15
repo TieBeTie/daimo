@@ -6,7 +6,7 @@ version.workspace = true
 publish.workspace = true
 
 [[bin]]
-name = "tutor-bench"
+name = "daimo-bench"
 path = "src/main.rs"
 
 [dependencies]

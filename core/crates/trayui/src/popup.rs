@@ -1176,7 +1176,7 @@ const DOT_PERIOD_S: f32 = 1.2;
 const SMALL_PX: i32 = 12;
 /// The square of a sign at the right end of a row, at 100 % scale: the 24-unit box of Lucide, its lines about 13 px.
 const SIGN_PX: i32 = 16;
-const CLASS: &str = "TutorPopupMenu";
+const CLASS: &str = "DaimoPopupMenu";
 
 struct State<C: Act, S: Slide<Act = C>> {
     entries: Vec<Entry<C, S>>,
@@ -1780,11 +1780,11 @@ pub fn column_dragged(x: i32, client: i32, scale: f32) -> i32 {
     x.min(client - px(PAGE_MIN_W)).max(px(NAV_MIN_W))
 }
 const TITLE_PX: i32 = 20;
-const SETTINGS_CLASS: &str = "TutorSettings";
+const SETTINGS_CLASS: &str = "DaimoSettings";
 
 /// The main window at 100 % scale: its inside. Its column is that of the settings window.
 const MAIN_SIZE: (i32, i32) = (1040, 700);
-const MAIN_CLASS: &str = "TutorMain";
+const MAIN_CLASS: &str = "DaimoMain";
 
 /// Whether the settings window is on the screen.
 pub fn settings_open() -> bool {
@@ -4820,7 +4820,7 @@ mod tests {
 
     fn installer() -> Vec<Entry> {
         vec![
-            Entry::Field { label: "Программа".into(), value: "D:/Apps/Tutor".into(), command: T::Quit },
+            Entry::Field { label: "Программа".into(), value: "D:/Apps/Daimo".into(), command: T::Quit },
             Entry::Progress { label: "Модели: 3 / 40".into(), figure: "47%".into(), permille: 470, note: "1.5 из 3.2 ГБ".into(), moving: false },
             Entry::Stage { label: "Скачать программу".into(), phase: crate::model::Phase::Done, note: "166 МБ".into() },
             Entry::Stage { label: "Скачать модели".into(), phase: crate::model::Phase::Now, note: String::new() },
@@ -4832,7 +4832,7 @@ mod tests {
         let rows = flatten(&installer(), &HashSet::new(), &M);
         let tops: Vec<_> = rows.iter().map(|r| (r.top, r.height)).collect();
         assert_eq!(tops, [(6, 30 + 16 - 4), (48, 30 + 14 + 16), (108, 26), (134, 26)]);
-        assert_eq!(rows[0].label, "D:/Apps/Tutor", "the value is the row's text, its name sits above it");
+        assert_eq!(rows[0].label, "D:/Apps/Daimo", "the value is the row's text, its name sits above it");
         assert!(matches!(&rows[0].kind, RowKind::Field { label, command: T::Quit } if label == "Программа"));
     }
 

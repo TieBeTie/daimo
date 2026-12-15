@@ -17,7 +17,7 @@ pub struct Wizard {
     pub step: Step,
     /// the folder the program goes into; None is the usual place of Windows (drive C:)
     pub install_into: Option<PathBuf>,
-    /// the folder of notes; None is Documents\Tutor
+    /// the folder of notes; None is Documents\Daimo
     pub notes: Option<PathBuf>,
     /// files fetched of files to fetch
     pub fetched: usize,

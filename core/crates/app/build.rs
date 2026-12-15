@@ -21,9 +21,9 @@ fn main() {
             }
         }
         for name in &late {
-            println!("cargo:rustc-link-arg-bin=tutor-core=/DELAYLOAD:{name}");
+            println!("cargo:rustc-link-arg-bin=daimo-core=/DELAYLOAD:{name}");
         }
-        println!("cargo:rustc-link-arg-bin=tutor-core=delayimp.lib");
+        println!("cargo:rustc-link-arg-bin=daimo-core=delayimp.lib");
     }
     println!("cargo:rustc-env=CUDA_LATE_LIBRARIES={}", late.join(";"));
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {

@@ -974,9 +974,9 @@ pub(crate) fn user_of(standard: &Path) -> PathBuf {
     USER_FILE.get().cloned().unwrap_or_else(|| standard.to_path_buf())
 }
 
-/// %APPDATA%\Tutor\config.json: what this user changed, the standard config stays as it came with the program.
+/// %APPDATA%\Daimo\config.json (in Tutor for an installation made up to 0.1.45): what this user changed, the standard config stays as it came with the program.
 pub fn user_file() -> PathBuf {
-    std::env::var_os("APPDATA").map(PathBuf::from).unwrap_or_else(|| home().join(".config")).join("Tutor").join("config.json")
+    spawn::names::folder_in(&std::env::var_os("APPDATA").map(PathBuf::from).unwrap_or_else(|| home().join(".config"))).join("config.json")
 }
 
 /// The keys whose empty text in the user's file means «not set»: the receiver of the journals ships in every build,
@@ -1145,7 +1145,7 @@ pub(crate) fn home() -> PathBuf {
     std::env::var_os("USERPROFILE").or_else(|| std::env::var_os("HOME")).map(PathBuf::from).unwrap_or_default()
 }
 
-/// Where a library or a small model is: in the folder of a user it lies next to the program (tutor-dist puts it
+/// Where a library or a small model is: in the folder of a user it lies next to the program (daimo-dist puts it
 /// there), on the author's machine in voice\.venv, where Python packages brought it. The first that is there.
 pub fn first_there(shipped: PathBuf, dev: PathBuf) -> PathBuf {
     if shipped.exists() {
@@ -1195,7 +1195,9 @@ mod tests {
     fn the_state_stays_where_it_was_and_a_new_user_gets_the_windows_place() {
         let d = tempfile::tempdir().unwrap();
         let (home, local) = (d.path().join("home"), d.path().join("local"));
-        assert_eq!(crate::state::state_in(&home, Some(&local)), local.join("Tutor"), "a new user: %LOCALAPPDATA%\\Tutor");
+        assert_eq!(crate::state::state_in(&home, Some(&local)), local.join("Daimo"), "a new user: %LOCALAPPDATA%\\Daimo");
+        std::fs::create_dir_all(local.join("Tutor")).unwrap();
+        assert_eq!(crate::state::state_in(&home, Some(&local)), local.join("Tutor"), "installed up to 0.1.45: the talks stay where they are");
         std::fs::create_dir_all(home.join(".tutor-mcp")).unwrap();
         assert_eq!(crate::state::state_in(&home, Some(&local)), home.join(".tutor-mcp"), "the author's talks stay where they are");
         assert_eq!(crate::state::state_in(&d.path().join("x"), None), d.path().join("x").join(".tutor-mcp"), "no LOCALAPPDATA");

@@ -1,4 +1,4 @@
-//! tutor-dist <out folder> [build folder]: the folder a user gets, see the dist library.
+//! daimo-dist <out folder> [build folder]: the folder a user gets, see the dist library.
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let repo = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
@@ -35,9 +35,9 @@ fn main() {
         return;
     }
     if args.get(1).map(String::as_str) == Some("--release") {
-        // tutor-dist --release <folder of builds> <out>: the three builds, each assembled and zipped as tutor-<level>.zip
+        // daimo-dist --release <folder of builds> <out>: the three builds, each assembled and zipped as daimo-<level>.zip
         let (Some(builds), Some(out)) = (args.get(2), args.get(3)) else {
-            eprintln!("usage: tutor-dist --release <folder of builds> <out folder> [level] [--public]");
+            eprintln!("usage: daimo-dist --release <folder of builds> <out folder> [level] [--public]");
             std::process::exit(2);
         };
         let level = args.iter().skip(4).find(|arg| !arg.starts_with("--")).map(String::as_str);
@@ -49,7 +49,7 @@ fn main() {
         return;
     }
     let Some(out) = args.get(1) else {
-        eprintln!("usage: tutor-dist <out folder> [build folder, core/target/release by default]");
+        eprintln!("usage: daimo-dist <out folder> [build folder, core/target/release by default]");
         std::process::exit(2);
     };
     let build = args.get(2).map(std::path::PathBuf::from).unwrap_or_else(|| repo.join("core/target/release"));
@@ -97,7 +97,7 @@ const SOURCES: [(&str, &str); 6] = [
 ];
 
 /// Builds the program for each level in its own folder under `builds`, assembles the folder of a user from each
-/// and zips it to `out`/tutor-<level>.zip (tar of Windows writes zip).
+/// and zips it to `out`/daimo-<level>.zip (tar of Windows writes zip).
 fn release(repo: &std::path::Path, builds: &std::path::Path, out: &std::path::Path, only: Option<&str>, public: bool) -> Result<(), String> {
     let core = repo.join("core");
     std::fs::create_dir_all(out).map_err(|e| e.to_string())?;
@@ -116,25 +116,25 @@ fn release(repo: &std::path::Path, builds: &std::path::Path, out: &std::path::Pa
         if !ok.success() {
             return Err(format!("the build of {level} failed"));
         }
-        let folder = out.join(format!("Tutor-{level}"));
+        let folder = out.join(format!("{}-{level}", spawn::names::FOLDER));
         let _ = std::fs::remove_dir_all(&folder);
         let layout = dist::Layout { repo: repo.to_path_buf(), build: target.join(TRIPLE).join("release"), system: system32() };
-        let program = folder.join("Tutor");
+        let program = folder.join(spawn::names::FOLDER);
         let n = if public { dist::assemble_public(&layout, &program)? } else { dist::assemble(&layout, &program)? };
         // the plugins Daimo shows and selects with, installed by «Мастер» with the person's yes (app plugins.rs)
-        ship_plugins(repo, &folder.join("Tutor").join("voice").join("plugins"))?;
+        ship_plugins(repo, &folder.join(spawn::names::FOLDER).join("voice").join("plugins"))?;
         // the build of this folder, read by Daimo to fetch the zip of its own build when it updates itself (app update.rs)
-        std::fs::write(folder.join("Tutor").join("level.txt"), level).map_err(|e| e.to_string())?;
+        std::fs::write(folder.join(spawn::names::FOLDER).join("level.txt"), level).map_err(|e| e.to_string())?;
         // the terms of use beside the program: all rights reserved (LICENSE at the root of the repository)
-        std::fs::copy(repo.join("LICENSE"), folder.join("Tutor").join("LICENSE.txt")).map_err(|e| format!("LICENSE: {e}"))?;
-        // the launcher in the release, in bin (an installer of 0.1.3–0.1.6 runs as Tutor	utor-setup.exe while it
+        std::fs::copy(repo.join("LICENSE"), folder.join(spawn::names::FOLDER).join("LICENSE.txt")).map_err(|e| format!("LICENSE: {e}"))?;
+        // the launcher in the release, in bin (an installer of 0.1.3–0.1.6 runs as Tutor\tutor-setup.exe while it
         // unpacks over the program, and could not write that file): Daimo puts it in place of an old one before it unpacks a new version beside
-        // (the installers of the first versions know no --stage); it is the tutor-setup built beside this tutor-dist
-        let setup = std::env::current_exe().map_err(|e| e.to_string())?.with_file_name("tutor-setup.exe");
+        // (the installers of the first versions know no --stage); it is the daimo-setup built beside this daimo-dist
+        let setup = std::env::current_exe().map_err(|e| e.to_string())?.with_file_name(spawn::names::LAUNCHER);
         if setup.is_file() {
-            std::fs::copy(&setup, folder.join("Tutor").join("bin").join("tutor-setup.exe")).map_err(|e| format!("tutor-setup: {e}"))?;
+            std::fs::copy(&setup, folder.join(spawn::names::FOLDER).join("bin").join(spawn::names::LAUNCHER)).map_err(|e| format!("daimo-setup: {e}"))?;
         }
-        let zip = out.join(format!("tutor-{level}.zip"));
+        let zip = out.join(spawn::names::zip(level));
         let _ = std::fs::remove_file(&zip);
         // the tar of Windows (bsdtar) writes zip; another tar first on PATH, as Git's, would not
         let tar = std::path::Path::new(&std::env::var("SystemRoot").unwrap_or_else(|_| r"C:\Windows".into())).join(r"System32\tar.exe");
@@ -143,7 +143,7 @@ fn release(repo: &std::path::Path, builds: &std::path::Path, out: &std::path::Pa
             .arg(&zip)
             .arg("-C")
             .arg(&folder)
-            .arg("Tutor")
+            .arg(spawn::names::FOLDER)
             .status()
             .map_err(|e| format!("tar: {e}"))?;
         if !ok.success() {

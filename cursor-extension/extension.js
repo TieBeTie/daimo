@@ -6,9 +6,11 @@ const path = require("path");
 const {lineRanges,tokenRanges}=require('./highlight');
 const {context: windowContext} = require('./context');
 
-// the one place the tutor keeps its own data: ~/.tutor-mcp on an older install, else %LOCALAPPDATA%\Tutor (core state.rs)
+// the one place Daimo keeps its own data, the same choice as core state.rs: ~/.tutor-mcp of the first installs, else
+// %LOCALAPPDATA%\Daimo, or the folder Tutor an installation up to 0.1.45 left there
 const OLD_STATE_DIR = path.join(os.homedir(), ".tutor-mcp");
-const STATE_DIR = fs.existsSync(OLD_STATE_DIR) || !process.env.LOCALAPPDATA ? OLD_STATE_DIR : path.join(process.env.LOCALAPPDATA, "Tutor");
+const stateIn = (local) => { const [now, before] = [path.join(local, "Daimo"), path.join(local, "Tutor")]; return !fs.existsSync(now) && fs.existsSync(before) ? before : now; };
+const STATE_DIR = fs.existsSync(OLD_STATE_DIR) || !process.env.LOCALAPPDATA ? OLD_STATE_DIR : stateIn(process.env.LOCALAPPDATA);
 const STATE_FILE = path.join(STATE_DIR, "active.json");
 const WINDOW_FILE = path.join(STATE_DIR, `window-cursor-${process.pid}.json`);
 // Daimo names here the version it copied into the extension's folder (core plugin_update.rs); another version than

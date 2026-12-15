@@ -1,17 +1,17 @@
-//! tutor-setup: installs the tutor for one user, no administrator rights needed. Without arguments it opens the
+//! daimo-setup: installs the tutor for one user, no administrator rights needed. Without arguments it opens the
 //! installer window; the arguments run it in the console, for a test or a script.
-//!     tutor-setup                 the window: where to install, the folder of notes, the progress
-//!     tutor-setup --console       the same without the window, with the questions as dialogs
-//!     tutor-setup --from <zip>    the program from a zip at hand (a test in Windows Sandbox), in the window too
-//!     tutor-setup --try           a trial: nothing at logon, not in the list of programs, nothing started (window too)
-//!     tutor-setup --workspace <d> the folder of notes, without a question
-//!     tutor-setup --dir <d>       the folder the program goes into (as Tutor inside it, about 4 GB with the models)
-//!     tutor-setup --update <zip>  apply an update Daimo fetched: wait for it to end, unpack, fetch new models, start it
+//!     daimo-setup                 the window: where to install, the folder of notes, the progress
+//!     daimo-setup --console       the same without the window, with the questions as dialogs
+//!     daimo-setup --from <zip>    the program from a zip at hand (a test in Windows Sandbox), in the window too
+//!     daimo-setup --try           a trial: nothing at logon, not in the list of programs, nothing started (window too)
+//!     daimo-setup --workspace <d> the folder of notes, without a question
+//!     daimo-setup --dir <d>       the folder the program goes into (as Daimo inside it, about 4 GB with the models)
+//!     daimo-setup --update <zip>  apply an update Daimo fetched: wait for it to end, unpack, fetch new models, start it
 //!                                 (--stay-off: not started again, the update of a Daimo that was quit)
-//!     tutor-setup --launch        start the newest complete version (Start and logon run this), remove the older
+//!     daimo-setup --launch        start the newest complete version (Start and logon run this), remove the older
 //!                                 (--chat: the shortcuts, which open the chat of a started or a running Daimo)
-//!     tutor-setup --stage <zip> <tag>  unpack a release beside the running version, ready for the next start
-//!     tutor-setup --uninstall     remove the program (kept beside it); --purge also its settings and data
+//!     daimo-setup --stage <zip> <tag>  unpack a release beside the running version, ready for the next start
+//!     daimo-setup --uninstall     remove the program (kept beside it); --purge also its settings and data
 #![windows_subsystem = "windows"]
 
 use std::path::PathBuf;
@@ -59,7 +59,7 @@ fn main() {
     // Daimo fetched a release: unpacked beside the running version, ready for the next start
     if let Some(i) = args.iter().position(|a| a == "--stage") {
         let (Some(zip), Some(tag)) = (args.get(i + 1), args.get(i + 2)) else {
-            eprintln!("usage: tutor-setup --stage <zip> <tag>");
+            eprintln!("usage: daimo-setup --stage <zip> <tag>");
             std::process::exit(2);
         };
         if let Err(e) = install::stage(std::path::Path::new(zip), tag) {

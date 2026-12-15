@@ -236,7 +236,7 @@ fn view_of(shared: &Mutex<Shared>, default_program: &PathBuf, default_notes: &Pa
     let frac = if w.bytes_total > 0 { (w.bytes_done as f32 / w.bytes_total as f32).min(1.0) } else { w.fraction() };
     View {
         step: w.step,
-        program: w.install_into.clone().map(|d| d.join("Tutor")).unwrap_or_else(|| default_program.clone()).display().to_string(),
+        program: w.install_into.clone().map(|d| spawn::names::folder_in(&d)).unwrap_or_else(|| default_program.clone()).display().to_string(),
         notes: w.notes.clone().unwrap_or_else(|| default_notes.clone()).display().to_string(),
         stage: w.stage,
         file: s.file.clone(),
@@ -428,7 +428,7 @@ mod tests {
     fn view(step: Step) -> View {
         View {
             step,
-            program: "D:/Apps/Tutor".into(),
+            program: "D:/Apps/Daimo".into(),
             notes: "D:/Notes".into(),
             stage: Stage::Models,
             file: "whisper/ggml-base.bin".into(),
@@ -468,7 +468,7 @@ mod tests {
         let e = entries(&view(Step::Welcome));
         assert_eq!(
             labels(&e),
-            ["Программа и модели: D:/Apps/Tutor", "Папка заметок: D:/Notes", "Около 3 ГБ. Настройки остаются в профиле.", "Ярлык на рабочем столе", "—", "Установить", "Отмена"]
+            ["Программа и модели: D:/Apps/Daimo", "Папка заметок: D:/Notes", "Около 3 ГБ. Настройки остаются в профиле.", "Ярлык на рабочем столе", "—", "Установить", "Отмена"]
         );
         assert!(matches!(&e[0], Entry::Field { command: Cmd::ChooseFolder, .. }));
         assert!(matches!(&e[1], Entry::Field { command: Cmd::ChooseNotes, .. }));

@@ -650,7 +650,7 @@ impl Session {
             let folder = extension::loaded_folder(&self.talk.state_dir());
             let _ = extension::sync(&extension::folder(voice), &folder);
             let id = extension::id_of(&folder).ok_or("extension.missing_files")?;
-            let program = crate::config::exe_dir().join("tutor-browser-host.exe");
+            let program = crate::config::exe_dir().join(spawn::names::HOST);
             if !program.is_file() {
                 return Err("extension.missing_files");
             }

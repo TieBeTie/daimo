@@ -1,11 +1,11 @@
-//! tutor-core: the voice tutor without Python on its hot path.
+//! daimo-core: the voice tutor without Python on its hot path.
 //!
-//!     tutor-core                   the voice tutor with its icon, the microphone closed until F9
-//!     tutor-core --listen          the same with the microphone open from the start
-//!     tutor-core --text            messages from stdin, the answer spoken
+//!     daimo-core                   the voice tutor with its icon, the microphone closed until F9
+//!     daimo-core --listen          the same with the microphone open from the start
+//!     daimo-core --text            messages from stdin, the answer spoken
 //!
-//!     tutor-core --replay rec.wav --silent   a recorded talk in place of the microphone, the answers not heard
-//!     tutor-core --draw "what to draw" [--to dir]   one figure, as [[draw]] makes it; prints the path of the PNG
+//!     daimo-core --replay rec.wav --silent   a recorded talk in place of the microphone, the answers not heard
+//!     daimo-core --draw "what to draw" [--to dir]   one figure, as [[draw]] makes it; prints the path of the PNG
 //!
 //! Options: --mode tutor|assistant|director, --no-remote (no Remote Control session). TUTOR_STATE_DIR moves the saved
 //! conversation elsewhere, so that a check does not continue the real talk.
@@ -116,7 +116,7 @@ fn main() {
     // voice/config.json is the standard config and is only read; what the user changes goes to %APPDATA%\Tutor
     let config_file = voice_dir.join("config.json");
     config::use_user_file(config::user_file());
-    // the numbers of the talk, from journals: tutor-core --metrics voice/sessions/2026-11-21.jsonl ... (--barge-metrics too)
+    // the numbers of the talk, from journals: daimo-core --metrics voice/sessions/2026-11-21.jsonl ... (--barge-metrics too)
     if flag("--metrics") || flag("--barge-metrics") {
         for path in args.iter().skip_while(|a| *a != "--metrics" && *a != "--barge-metrics").skip(1) {
             match metrics::read(Path::new(path)) {
@@ -1642,9 +1642,9 @@ fn main() {
 fn other_build() -> PathBuf {
     let core = config::voice_dir().unwrap_or_default().join("../core/target");
     if cfg!(feature = "debug") {
-        core.join("release/tutor-core.exe")
+        core.join("release/daimo-core.exe")
     } else {
-        core.join("debug-tools/release/tutor-core.exe")
+        core.join("debug-tools/release/daimo-core.exe")
     }
 }
 
@@ -1687,7 +1687,7 @@ fn build_other(voice_dir: &Path) -> bool {
 fn restart_other(voice_dir: &Path) {
     let script = voice_dir.join("autostart.ps1");
     let flag = if cfg!(feature = "debug") { "" } else { " -DebugBuild" };
-    let line = format!("$t = 0; while ((Get-Process tutor-core -EA 0) -and $t -lt 50) {{ Start-Sleep -Milliseconds 200; $t++ }}; & '{}' -NoDelay{flag}", script.display());
+    let line = format!("$t = 0; while ((Get-Process daimo-core -EA 0) -and $t -lt 50) {{ Start-Sleep -Milliseconds 200; $t++ }}; & '{}' -NoDelay{flag}", script.display());
     let started = spawn::command("powershell")
         .args(["-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-Command", &line])
         .current_dir(voice_dir)
@@ -1898,9 +1898,9 @@ mod tests {
     fn the_other_build_is_the_one_this_is_not() {
         let p = super::other_build();
         let want = if cfg!(feature = "debug") {
-            "target/release/tutor-core.exe"
+            "target/release/daimo-core.exe"
         } else {
-            "target/debug-tools/release/tutor-core.exe"
+            "target/debug-tools/release/daimo-core.exe"
         };
         assert!(p.to_string_lossy().replace('\\', "/").ends_with(want), "{}", p.display());
     }

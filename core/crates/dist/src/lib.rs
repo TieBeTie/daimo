@@ -28,7 +28,7 @@ pub const VC_RUNTIME: [&str; 8] = [
 const RUNTIME_BESIDE: [&str; 2] = ["bin", "voice/models/whisper-cpp/bin/Release"];
 
 /// The programs of a build that go to the user; the libraries (*.dll) beside them go too.
-const PROGRAMS: [&str; 2] = ["tutor-core.exe", "tutor-browser-host.exe"];
+const PROGRAMS: [&str; 2] = [spawn::names::CORE, spawn::names::HOST];
 /// What the program reads from voice/, files and whole folders.
 const VOICE_FILES: [&str; 4] = ["actions.json", "config.json", "catalog.json", "wait_phrases.json"];
 const VOICE_FOLDERS: [&str; 4] = ["grammar", "phrases", "prompts", "sounds"];
@@ -192,9 +192,9 @@ mod tests {
             "voice/recordings/a.wav",
             "voice/test-audio/p1.wav",
             "voice/core.log",
-            "core/target/release/tutor-core.exe",
-            "core/target/release/tutor-core.old2.exe",
-            "core/target/release/tutor-browser-host.exe",
+            "core/target/release/daimo-core.exe",
+            "core/target/release/daimo-core.old2.exe",
+            "core/target/release/daimo-browser-host.exe",
             "core/target/release/onnxruntime_providers_cuda.dll",
             "voice/.venv/Lib/site-packages/openvino/libs/openvino.dll",
             "voice/.venv/Lib/site-packages/openvino/libs/plugins.xml",
@@ -231,12 +231,12 @@ mod tests {
         assert_eq!(
             dsts(&plan(&l).unwrap()).into_iter().filter(|p| !VC_RUNTIME.iter().any(|r| p.ends_with(r))).collect::<Vec<_>>(),
             [
+                "bin/daimo-browser-host.exe",
+                "bin/daimo-core.exe",
                 "bin/libLiteRt.dll",
                 "bin/onnxruntime_providers_cuda.dll",
                 "bin/openvino/openvino.dll",
                 "bin/openvino/plugins.xml",
-                "bin/tutor-browser-host.exe",
-                "bin/tutor-core.exe",
                 "browser-extension/background.js",
                 "browser-extension/manifest.json",
                 "browser-extension/tabs.js",
@@ -267,7 +267,7 @@ mod tests {
         let (_d, l) = fake();
         let d = dsts(&plan(&l).unwrap());
         for dll in ["vcruntime140.dll", "msvcp140.dll"] {
-            assert!(d.contains(&format!("bin/{dll}")), "beside tutor-core and the libraries it loads: {dll}");
+            assert!(d.contains(&format!("bin/{dll}")), "beside daimo-core and the libraries it loads: {dll}");
             assert!(d.contains(&format!("voice/models/whisper-cpp/bin/Release/{dll}")), "beside whisper-server: {dll}");
         }
     }
@@ -275,19 +275,19 @@ mod tests {
     #[test]
     fn a_build_without_the_program_is_refused_by_name() {
         let (_d, l) = fake();
-        fs::remove_file(l.build.join("tutor-core.exe")).unwrap();
+        fs::remove_file(l.build.join("daimo-core.exe")).unwrap();
         let e = plan(&l).unwrap_err();
-        assert!(e.contains("tutor-core.exe"), "{e}");
+        assert!(e.contains("daimo-core.exe"), "{e}");
     }
 
     #[test]
     fn the_folder_is_written_where_asked() {
         let (d, l) = fake();
-        let out = d.path().join("Tutor");
+        let out = d.path().join("Daimo");
         assert_eq!(assemble(&l, &out).unwrap(), 18 + 2 * VC_RUNTIME.len(), "the runtime beside the tutor and beside whisper-server, the extension");
         assert!(out.join("browser-extension/manifest.json").is_file() && !out.join("browser-extension/native-host.json").exists());
         assert_eq!(fs::read_to_string(out.join("voice/config.json")).unwrap(), "voice/config.json");
-        assert!(out.join("bin/tutor-core.exe").is_file());
+        assert!(out.join("bin/daimo-core.exe").is_file());
     }
 }
 

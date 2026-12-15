@@ -4,9 +4,11 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-// the one place the tutor keeps its own data: ~/.tutor-mcp on an older install, else %LOCALAPPDATA%\Tutor (core state.rs)
+// the one place Daimo keeps its own data, the same choice as core state.rs: ~/.tutor-mcp of the first installs, else
+// %LOCALAPPDATA%\Daimo, or the folder Tutor an installation up to 0.1.45 left there
 const OLD_STATE_DIR = path.join(os.homedir(), ".tutor-mcp");
-const STATE_DIR = fs.existsSync(OLD_STATE_DIR) || !process.env.LOCALAPPDATA ? OLD_STATE_DIR : path.join(process.env.LOCALAPPDATA, "Tutor");
+const stateIn = (local) => { const [now, before] = [path.join(local, "Daimo"), path.join(local, "Tutor")]; return !fs.existsSync(now) && fs.existsSync(before) ? before : now; };
+const STATE_DIR = fs.existsSync(OLD_STATE_DIR) || !process.env.LOCALAPPDATA ? OLD_STATE_DIR : stateIn(process.env.LOCALAPPDATA);
 const STATE_FILE = path.join(STATE_DIR, "active.json");
 const PDF_OPEN_FILE = path.join(STATE_DIR, "pdf-open");
 // How long the frame stays around the place the tutor points at (styles.css gives it its look).

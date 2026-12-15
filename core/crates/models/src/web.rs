@@ -104,13 +104,13 @@ mod tests {
             asked.lock().unwrap().push((release.to_string(), name.to_string()));
             Ok(42)
         };
-        let a = ask("https://github.com/TieBeTie/daimo/releases/download/v0.1.44/tutor-x86-64-v3.zip", Some("t0k"), &id).unwrap();
+        let a = ask("https://github.com/TieBeTie/daimo/releases/download/v0.1.44/daimo-x86-64-v3.zip", Some("t0k"), &id).unwrap();
         assert_eq!(a.url, "https://api.github.com/repos/TieBeTie/daimo/releases/assets/42");
         assert_eq!(a.headers, [("Authorization", "Bearer t0k".to_string()), ("Accept", "application/octet-stream".to_string())]);
-        assert_eq!(*asked.lock().unwrap(), [("https://api.github.com/repos/TieBeTie/daimo/releases/tags/v0.1.44".to_string(), "tutor-x86-64-v3.zip".to_string())]);
-        let latest = ask("https://github.com/o/r/releases/latest/download/tutor-x.zip", Some("t0k"), &id).unwrap();
+        assert_eq!(*asked.lock().unwrap(), [("https://api.github.com/repos/TieBeTie/daimo/releases/tags/v0.1.44".to_string(), "daimo-x86-64-v3.zip".to_string())]);
+        let latest = ask("https://github.com/o/r/releases/latest/download/daimo-x.zip", Some("t0k"), &id).unwrap();
         assert_eq!(latest.url, "https://api.github.com/repos/o/r/releases/assets/42");
-        assert_eq!(asked.lock().unwrap()[1], ("https://api.github.com/repos/o/r/releases/latest".to_string(), "tutor-x.zip".to_string()), "the setup takes the newest release");
+        assert_eq!(asked.lock().unwrap()[1], ("https://api.github.com/repos/o/r/releases/latest".to_string(), "daimo-x.zip".to_string()), "the setup takes the newest release");
         let missing = |_: &str, name: &str| Err(format!("no asset {name}"));
         assert!(ask("https://github.com/o/r/releases/download/v1/a.zip", Some("t"), &missing).unwrap_err().contains("no asset a.zip"));
     }

@@ -50,7 +50,7 @@ impl Release {
     }
 
     fn archive(&self, level: &str) -> Result<Archive, String> {
-        let name = format!("tutor-{level}.zip");
+        let name = spawn::names::zip(level);
         let asset = self.assets.iter().find(|asset| asset.name == name && asset.size > 0)
             .ok_or_else(|| format!("missing archive {name} in {}", self.tag_name))?;
         let sha256 = asset.digest.as_deref().and_then(|digest| digest.strip_prefix("sha256:"))
@@ -128,7 +128,7 @@ pub fn run(first: std::time::Duration, every: std::time::Duration, wake: std::sy
 pub struct Source {
     /// the newest release, as GitHub answers it
     pub latest: String,
-    /// the folder of the downloads: `<download>/<tag>/tutor-<level>.zip`
+    /// the folder of the downloads: `<download>/<tag>/daimo-<level>.zip`
     pub download: String,
 }
 
@@ -138,7 +138,7 @@ impl Source {
     }
 
     fn zip(&self, tag: &str, level: &str) -> String {
-        format!("{}/{tag}/tutor-{level}.zip", self.download)
+        format!("{}/{tag}/{}", self.download, spawn::names::zip(level))
     }
 }
 
@@ -259,11 +259,11 @@ pub fn apply_now(silent: bool, ready: bool, m: &Moment, idle: std::time::Duratio
 }
 
 /// The restart into the new version: a hidden PowerShell waits for the process `pid` (this Daimo) to end, then runs
-/// the launcher (`tutor-setup --launch`), which starts the newest ready version and removes the old folder.
+/// the launcher (`daimo-setup --launch`), which starts the newest ready version and removes the old folder.
 pub fn restart_command(program: &Path, pid: u32) -> std::process::Command {
     let script = format!("Wait-Process -Id {pid} -Timeout 60 -ErrorAction SilentlyContinue; & $env:DAIMO_LAUNCHER --launch");
     let mut c = spawn::command("powershell");
-    c.args(["-NoProfile", "-Command", &script]).env("DAIMO_LAUNCHER", program.join("tutor-setup.exe"));
+    c.args(["-NoProfile", "-Command", &script]).env("DAIMO_LAUNCHER", spawn::names::launcher_in(program));
     c
 }
 
@@ -276,32 +276,32 @@ fn newest_staged(program: &Path, running: &str) -> Option<String> {
 }
 
 /// The one way an update is applied, the confirmed one (the menu row, «да») and the silent one alike: when this Daimo
-/// is installed and a version newer than `running` is unpacked and ready beside it (`Tutor\app-<version>`), the
+/// is installed and a version newer than `running` is unpacked and ready beside it (`Daimo\app-<version>`), the
 /// restart that waits for this process `pid` and runs the launcher of the program folder. None otherwise.
 pub fn restart_into(exe: &Path, tag: &str, running: &str, pid: u32) -> Option<std::process::Command> {
     let (program, _) = installed(exe)?;
     staged(&program, tag, running).then(|| restart_command(&program, pid))
 }
 
-/// Whether a version newer than `running` is unpacked and ready beside it (tutor-setup --stage).
+/// Whether a version newer than `running` is unpacked and ready beside it (daimo-setup --stage).
 pub fn staged(program: &Path, tag: &str, running: &str) -> bool {
     newer(running, tag) && program.join(format!("app-{}", tag.trim_start_matches('v'))).join("ready").is_file()
 }
 
-/// The program folder and its build, when this Daimo was installed by the installer (bin\tutor-core.exe, with
-/// level.txt written by the release and tutor-setup.exe kept beside); None for one run from its sources.
+/// The program folder and its build, when this Daimo was installed by the installer (bin\daimo-core.exe, with
+/// level.txt written by the release and daimo-setup.exe kept beside); None for one run from its sources.
 pub fn installed(exe: &Path) -> Option<(PathBuf, String)> {
     let version = exe.parent()?.parent()?;
     let level = std::fs::read_to_string(version.join("level.txt")).ok()?.trim().to_string();
     // versions side by side (setup versions.rs): the launcher lies in the program folder above app-<version>
     let in_versions = version.file_name().is_some_and(|n| n.to_string_lossy().starts_with("app-"));
     let program = if in_versions { version.parent()? } else { version };
-    (!level.is_empty() && program.join("tutor-setup.exe").is_file()).then(|| (program.to_path_buf(), level))
+    (!level.is_empty() && spawn::names::launcher_in(&program).is_file()).then(|| (program.to_path_buf(), level))
 }
 
 /// Where the zip of a release waits until it is applied.
 pub fn zip_path(dir: &Path, tag: &str, level: &str) -> PathBuf {
-    dir.join(format!("tutor-{tag}-{level}.zip"))
+    dir.join(format!("daimo-{tag}-{level}.zip"))
 }
 
 fn file_size(path: &Path) -> io::Result<Option<u64>> {
@@ -421,7 +421,7 @@ fn cleanup_downloads(dir: &Path, tag: &str, level: &str, used: bool) -> io::Resu
         if !entry.file_type()?.is_file() { continue }
         let name = entry.file_name();
         let Some((stem, "zip" | "part")) = name.to_str().and_then(|name| name.rsplit_once('.')) else { continue };
-        let Some(version) = stem.strip_prefix("tutor-v").and_then(|s| s.strip_suffix(&suffix)).and_then(numbers) else { continue };
+        let Some(version) = stem.strip_prefix("daimo-v").and_then(|s| s.strip_suffix(&suffix)).and_then(numbers) else { continue };
         if version.len() == 3 && (version < current || used && version == current) {
             remove_file(&entry.path())?;
         }
@@ -429,7 +429,7 @@ fn cleanup_downloads(dir: &Path, tag: &str, level: &str, used: bool) -> io::Resu
     Ok(())
 }
 
-/// Puts the launcher a release carries (Tutor\tutor-setup.exe of its zip) in place of the one in the program folder:
+/// Puts the launcher a release carries (Daimo\bin\daimo-setup.exe of its zip) in place of the one in the program folder:
 /// the installers of the first versions know no --stage. Whether the zip had one.
 pub fn launcher_from_zip(zip: &Path, root: &Path) -> Result<bool, String> {
     let tmp = root.join(".launcher-new");
@@ -452,21 +452,21 @@ fn clean_launcher(root: &Path) -> Result<(), String> {
 fn extract_launcher(zip: &Path, root: &Path, tmp: &Path) -> Result<bool, String> {
     let tar = Path::new(&std::env::var("SystemRoot").unwrap_or_else(|_| r"C:\Windows".into())).join("System32").join("tar.exe");
     let mut c = spawn::command(tar);
-    c.arg("-x").arg("-f").arg(zip).arg("-C").arg(&tmp).arg("Tutor/bin/tutor-setup.exe");
+    c.arg("-x").arg("-f").arg(zip).arg("-C").arg(&tmp).arg(format!("{}/bin/{}", spawn::names::FOLDER, spawn::names::LAUNCHER));
     let _ = c.status();
-    let new = tmp.join("Tutor").join("bin").join("tutor-setup.exe");
+    let new = tmp.join(spawn::names::FOLDER).join("bin").join(spawn::names::LAUNCHER);
     let had = new.is_file();
     if had {
-        std::fs::copy(&new, root.join("tutor-setup.exe")).map_err(|e| format!("launcher: {e}"))?;
+        std::fs::copy(&new, root.join(spawn::names::LAUNCHER)).map_err(|e| format!("launcher: {e}"))?;
     }
     Ok(had)
 }
 
-/// Unpacks a fetched release beside the running version through the launcher (`tutor-setup --stage`): the next start
+/// Unpacks a fetched release beside the running version through the launcher (`daimo-setup --stage`): the next start
 /// is the new version, nothing is asked and nothing stops.
 pub fn stage(root: &Path, zip: &Path, tag: &str) -> Result<(), String> {
     launcher_from_zip(zip, root)?;
-    let mut c = spawn::command(root.join("tutor-setup.exe"));
+    let mut c = spawn::command(root.join(spawn::names::LAUNCHER));
     c.arg("--stage").arg(zip).arg(tag);
     let out = c.output().map_err(|e| format!("the launcher did not start: {e}"))?;
     if out.status.success() {
@@ -596,24 +596,24 @@ mod tests {
     #[test]
     fn the_launcher_of_a_release_replaces_the_old_one_before_it_unpacks_the_rest() {
         let d = tempfile::tempdir().unwrap();
-        let src = d.path().join("src").join("Tutor");
+        let src = d.path().join("src").join("Daimo");
         std::fs::create_dir_all(src.join("bin")).unwrap();
         // in bin, not beside bin: the installer of 0.1.3–0.1.6 unpacks a release over the program while it runs as
-        // Tutor	utor-setup.exe, and a zip writing that file would fail its whole update
-        std::fs::write(src.join("bin").join("tutor-setup.exe"), "new launcher").unwrap();
-        std::fs::write(src.join("bin").join("tutor-core.exe"), "core").unwrap();
+        // Tutor\tutor-setup.exe, and a zip writing that file would fail its whole update
+        std::fs::write(src.join("bin").join("daimo-setup.exe"), "new launcher").unwrap();
+        std::fs::write(src.join("bin").join("daimo-core.exe"), "core").unwrap();
         let zip = d.path().join("r.zip");
         let tar = Path::new(&std::env::var("SystemRoot").unwrap()).join("System32").join("tar.exe");
-        assert!(spawn::command(tar).args(["-a", "-c", "-f"]).arg(&zip).arg("-C").arg(d.path().join("src")).arg("Tutor").status().unwrap().success());
+        assert!(spawn::command(tar).args(["-a", "-c", "-f"]).arg(&zip).arg("-C").arg(d.path().join("src")).arg("Daimo").status().unwrap().success());
         let root = d.path().join("program");
         std::fs::create_dir_all(&root).unwrap();
-        std::fs::write(root.join("tutor-setup.exe"), "old launcher, no --stage").unwrap();
+        std::fs::write(root.join("daimo-setup.exe"), "old launcher, no --stage").unwrap();
         assert!(launcher_from_zip(&zip, &root).unwrap());
-        assert_eq!(std::fs::read_to_string(root.join("tutor-setup.exe")).unwrap(), "new launcher");
+        assert_eq!(std::fs::read_to_string(root.join("daimo-setup.exe")).unwrap(), "new launcher");
         assert!(!root.join("bin").exists(), "only the launcher, the rest is unpacked beside by it");
         assert!(!root.join(".launcher-new").exists());
-        std::fs::remove_file(root.join("tutor-setup.exe")).unwrap();
-        std::fs::create_dir(root.join("tutor-setup.exe")).unwrap();
+        std::fs::remove_file(root.join("daimo-setup.exe")).unwrap();
+        std::fs::create_dir(root.join("daimo-setup.exe")).unwrap();
         assert!(launcher_from_zip(&zip, &root).is_err(), "the replacement cannot overwrite a directory");
         assert!(!root.join(".launcher-new").exists(), "failed replacements also clean up their staging files");
     }
@@ -630,37 +630,37 @@ mod tests {
 
     #[test]
     fn the_tag_and_the_zip_of_ones_own_build() {
-        let release = Release::parse(r#"{"tag_name":"v0.1.4","assets":[{"name":"tutor-x86-64-v3.zip","size":42}]}"#).unwrap();
+        let release = Release::parse(r#"{"tag_name":"v0.1.4","assets":[{"name":"daimo-x86-64-v3.zip","size":42}]}"#).unwrap();
         assert_eq!(release.tag_name, "v0.1.4");
         assert_eq!(release.archive("x86-64-v3").unwrap().size, 42);
         assert!(release.archive("x86-64").is_err());
         assert!(Release::parse(r#"{"tag_name":"v0.1.4/../bad","assets":[]}"#).is_err());
-        assert_eq!(Source::github().zip("v0.1.4", "x86-64-v3"), "https://github.com/TieBeTie/daimo/releases/download/v0.1.4/tutor-x86-64-v3.zip");
+        assert_eq!(Source::github().zip("v0.1.4", "x86-64-v3"), "https://github.com/TieBeTie/daimo/releases/download/v0.1.4/daimo-x86-64-v3.zip");
     }
 
     #[test]
     fn only_an_installed_daimo_updates_itself() {
         let d = tempfile::tempdir().unwrap();
-        let program = d.path().join("Tutor");
+        let program = d.path().join("Daimo");
         std::fs::create_dir_all(program.join("bin")).unwrap();
-        let exe = program.join("bin").join("tutor-core.exe");
+        let exe = program.join("bin").join("daimo-core.exe");
         assert_eq!(installed(&exe), None, "run from the sources: no level.txt, no installer beside");
         std::fs::write(program.join("level.txt"), "x86-64-v3\n").unwrap();
         assert_eq!(installed(&exe), None, "no installer beside to apply it");
-        std::fs::write(program.join("tutor-setup.exe"), "").unwrap();
+        std::fs::write(program.join("daimo-setup.exe"), "").unwrap();
         assert_eq!(installed(&exe), Some((program.clone(), "x86-64-v3".into())));
-        assert_eq!(zip_path(d.path(), "v0.1.4", "x86-64-v3"), d.path().join("tutor-v0.1.4-x86-64-v3.zip"));
+        assert_eq!(zip_path(d.path(), "v0.1.4", "x86-64-v3"), d.path().join("daimo-v0.1.4-x86-64-v3.zip"));
     }
 
     #[test]
     fn a_version_beside_others_updates_through_the_launcher_of_the_program_folder() {
         let d = tempfile::tempdir().unwrap();
-        let root = d.path().join("Tutor");
+        let root = d.path().join("Daimo");
         let version = root.join("app-0.1.7");
         std::fs::create_dir_all(version.join("bin")).unwrap();
         std::fs::write(version.join("level.txt"), "x86-64").unwrap();
-        std::fs::write(root.join("tutor-setup.exe"), "").unwrap();
-        assert_eq!(installed(&version.join("bin").join("tutor-core.exe")), Some((root.clone(), "x86-64".into())), "the launcher is in the program folder, above the version");
+        std::fs::write(root.join("daimo-setup.exe"), "").unwrap();
+        assert_eq!(installed(&version.join("bin").join("daimo-core.exe")), Some((root.clone(), "x86-64".into())), "the launcher is in the program folder, above the version");
     }
 }
 
@@ -818,7 +818,7 @@ mod start_tests {
     const DIGEST: &str = "bef57ec7f53a6d40beb640a780a639c83bc29ac8a9816f1fc6c5c6dcd93c4721"; // sha256("abcdef")
 
     fn release() -> String {
-        let body = format!(r#"{{"tag_name":"v9.0.0","assets":[{{"name":"tutor-x86-64.zip","size":6,"digest":"sha256:{DIGEST}"}}]}}"#);
+        let body = format!(r#"{{"tag_name":"v9.0.0","assets":[{{"name":"daimo-x86-64.zip","size":6,"digest":"sha256:{DIGEST}"}}]}}"#);
         format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len())
     }
 
@@ -827,14 +827,14 @@ mod start_tests {
     #[test]
     fn the_next_start_goes_on_with_the_same_part_from_where_it_stopped() {
         let d = tempfile::tempdir().unwrap();
-        let (program, dir) = (d.path().join("Tutor"), d.path().join("update"));
+        let (program, dir) = (d.path().join("Daimo"), d.path().join("update"));
         std::fs::create_dir_all(&program).unwrap();
         let cut = "HTTP/1.1 200 OK\r\nContent-Length: 6\r\nConnection: close\r\n\r\nabc".to_string();
         let (url, first) = serve(vec![release(), cut]);
         let source = Source { latest: format!("{url}/latest"), download: format!("{url}/download") };
         assert!(fetch_newer(&source, &program, "x86-64", &dir, "0.1.11", &|_| {}).is_err(), "closed in the middle");
         let asked = first.join().unwrap();
-        assert!(asked[1].starts_with("get /download/v9.0.0/tutor-x86-64.zip"), "{asked:?}");
+        assert!(asked[1].starts_with("get /download/v9.0.0/daimo-x86-64.zip"), "{asked:?}");
         let zip = zip_path(&dir, "v9.0.0", "x86-64");
         assert_eq!(std::fs::read(zip.with_extension("part")).unwrap(), b"abc");
 
@@ -853,7 +853,7 @@ mod start_tests {
     #[test]
     fn a_check_reports_the_share_of_its_download() {
         let d = tempfile::tempdir().unwrap();
-        let (program, dir) = (d.path().join("Tutor"), d.path().join("update"));
+        let (program, dir) = (d.path().join("Daimo"), d.path().join("update"));
         std::fs::create_dir_all(&program).unwrap();
         let whole = "HTTP/1.1 200 OK\r\nContent-Length: 6\r\nConnection: close\r\n\r\nabcdef".to_string();
         let (url, _asked) = serve(vec![release(), whole]);
@@ -922,7 +922,7 @@ mod start_tests {
     #[test]
     fn nothing_newer_is_nothing_and_a_ready_one_is_told_at_once() {
         let d = tempfile::tempdir().unwrap();
-        let (program, dir) = (d.path().join("Tutor"), d.path().join("update"));
+        let (program, dir) = (d.path().join("Daimo"), d.path().join("update"));
         std::fs::create_dir_all(program.join("app-9.0.0")).unwrap();
         let (url, asked) = serve(vec![release()]);
         let source = Source { latest: format!("{url}/latest"), download: format!("{url}/download") };
@@ -960,15 +960,15 @@ mod start_tests {
     }
 
     /// Daimo ends, and a hidden PowerShell waits for its process to end, then runs the launcher, which starts the newest
-    /// ready version and removes the old folder (tutor-setup --launch).
+    /// ready version and removes the old folder (daimo-setup --launch).
     #[test]
     fn the_restart_waits_for_this_process_then_runs_the_launcher() {
-        let c = restart_command(Path::new("C:/P/Tutor"), 4242);
+        let c = restart_command(Path::new("C:/P/Daimo"), 4242);
         assert!(c.get_program().to_string_lossy().to_lowercase().contains("powershell"));
         let script: Vec<String> = c.get_args().map(|a| a.to_string_lossy().into_owned()).collect();
         assert!(script.iter().any(|a| a.contains("Wait-Process -Id 4242") && a.contains("--launch")), "{script:?}");
         let env: Vec<_> = c.get_envs().filter_map(|(k, v)| Some((k.to_string_lossy().into_owned(), v?.to_string_lossy().into_owned()))).collect();
-        assert!(env.contains(&("DAIMO_LAUNCHER".into(), Path::new("C:/P/Tutor").join("tutor-setup.exe").display().to_string())), "{env:?}");
+        assert!(env.contains(&("DAIMO_LAUNCHER".into(), Path::new("C:/P/Daimo").join("daimo-setup.exe").display().to_string())), "{env:?}");
     }
 }
 
@@ -1007,18 +1007,18 @@ mod apply_tests {
     #[test]
     fn the_confirmed_and_the_silent_update_restart_into_the_version_beside() {
         let d = tempfile::tempdir().unwrap();
-        let root = d.path().join("Tutor");
+        let root = d.path().join("Daimo");
         let running = root.join("app-0.1.11");
         std::fs::create_dir_all(running.join("bin")).unwrap();
         std::fs::write(running.join("level.txt"), "x86-64").unwrap();
-        std::fs::write(root.join("tutor-setup.exe"), "").unwrap();
-        let exe = running.join("bin").join("tutor-core.exe");
+        std::fs::write(root.join("daimo-setup.exe"), "").unwrap();
+        let exe = running.join("bin").join("daimo-core.exe");
         assert!(restart_into(&exe, "v0.1.12", "0.1.11", 7).is_none(), "nothing unpacked beside yet");
         std::fs::create_dir_all(root.join("app-0.1.12")).unwrap();
         std::fs::write(root.join("app-0.1.12").join("ready"), "").unwrap();
         let c = restart_into(&exe, "v0.1.12", "0.1.11", 7).expect("the version beside is ready");
         let launcher: Vec<String> = c.get_envs().filter_map(|(k, v)| (k == "DAIMO_LAUNCHER").then(|| v.map(|v| v.to_string_lossy().into_owned())).flatten()).collect();
-        assert_eq!(launcher, [root.join("tutor-setup.exe").display().to_string()], "the launcher of the program folder, not of a version");
-        assert!(restart_into(&d.path().join("src/bin/tutor-core.exe"), "v0.1.12", "0.1.11", 7).is_none(), "run from the sources: no update");
+        assert_eq!(launcher, [root.join("daimo-setup.exe").display().to_string()], "the launcher of the program folder, not of a version");
+        assert!(restart_into(&d.path().join("src/bin/daimo-core.exe"), "v0.1.12", "0.1.11", 7).is_none(), "run from the sources: no update");
     }
 }

@@ -63,9 +63,9 @@ mod tests {
 }
 use std::io::{self, Read, Write};
 
-// the one place the program keeps its own data, the same as tutor-core's
+// the one place the program keeps its own data, the same as daimo-core's
 mod state;
-// the browsers Daimo knows, the same table as tutor-core's
+// the browsers Daimo knows, the same table as daimo-core's
 mod browsers;
 
 /// The browser that started this host: the nearest browser on Chromium among the processes above it, else the one its

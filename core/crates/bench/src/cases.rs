@@ -257,7 +257,7 @@ struct ParakeetCase {
 impl ParakeetCase {
     fn new(voice: &Path) -> Result<Self, String> {
         let (model, libs) = asr::default_paths(voice);
-        let cache = std::env::temp_dir().join("tutor-bench-parakeet-cache");
+        let cache = std::env::temp_dir().join("daimo-bench-parakeet-cache");
         // the plan of app::cpu::resolve with no topology known: every core, one thread less than the processors
         let threads = std::thread::available_parallelism().map_or(1, |n| n.get() as u32).saturating_sub(1).max(1);
         let model = asr::Parakeet::load(&model, &libs, &cache, asr::Cores::Any, threads)?;

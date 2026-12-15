@@ -2,7 +2,7 @@
   "name": "active-tab-reporter",
   "displayName": "Active Tab Reporter",
   "description": "Writes the path and cursor line of the active editor tab to ~/.tutor-mcp/active.json",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "publisher": "local",
   "license": "MIT",
   "repository": { "type": "git", "url": "https://localhost/tutor-mcp" },

@@ -369,7 +369,7 @@ pub fn ask(caption: &str, labels: [&str; 2], buttons: [&str; 2], now: &Fields, p
     unsafe {
         SetThreadDpiAwarenessContext(-4isize as *mut core::ffi::c_void);
         let hinst = GetModuleHandleW(std::ptr::null());
-        let class = wide("TutorOwnModel");
+        let class = wide("DaimoOwnModel");
         let wc = WNDCLASSW {
             style: CS_DROPSHADOW,
             lpfnWndProc: Some(proc),
@@ -569,14 +569,14 @@ mod tests {
 }
 
 /// Opens the window for a few seconds, to look at it (a screenshot is taken meanwhile), then closes it.
-///     cargo test --release -p app --bin tutor-core own_model_window -- --ignored
+///     cargo test --release -p app --bin daimo-core own_model_window -- --ignored
 #[cfg(all(test, windows))]
 #[test]
 #[ignore = "opens a window on the desktop"]
 fn own_model_window_opens_in_the_menus_look() {
     std::thread::spawn(|| {
         std::thread::sleep(std::time::Duration::from_secs(6));
-        let class: Vec<u16> = "TutorOwnModel".encode_utf16().chain(std::iter::once(0)).collect();
+        let class: Vec<u16> = "DaimoOwnModel".encode_utf16().chain(std::iter::once(0)).collect();
         // SAFETY: plain Win32 calls with a valid class name
         unsafe {
             use windows_sys::Win32::UI::WindowsAndMessaging::{FindWindowW, PostMessageW, WM_CLOSE};

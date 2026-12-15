@@ -1,16 +1,16 @@
 [package]
 name = "app"
-description = "tutor-core: the voice tutor's process, the layers put together"
+description = "daimo-core: the voice tutor's process, the layers put together"
 edition.workspace = true
 version.workspace = true
 publish.workspace = true
 
 [[bin]]
-name = "tutor-core"
+name = "daimo-core"
 path = "src/main.rs"
 
 [[bin]]
-name = "tutor-browser-host"
+name = "daimo-browser-host"
 path = "src/browser_host.rs"
 
 [features]

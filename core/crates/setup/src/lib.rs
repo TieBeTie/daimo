@@ -97,12 +97,12 @@ pub const RELEASES: &str = "https://github.com/TieBeTie/daimo/releases/latest/do
 
 /// The zip of the program for a level.
 pub fn program_url(level: Level) -> String {
-    format!("{RELEASES}tutor-{}.zip", level.name())
+    format!("{RELEASES}{}", spawn::names::zip(level.name()))
 }
 
 /// Where a user's program goes, its settings and its own data, as Windows keeps them for a program installed
-/// without administrator rights (as VS Code and Discord): %LOCALAPPDATA%\Programs\Tutor, %APPDATA%\Tutor,
-/// %LOCALAPPDATA%\Tutor.
+/// without administrator rights (as VS Code and Discord): %LOCALAPPDATA%\Programs\Daimo, %APPDATA%\Daimo,
+/// %LOCALAPPDATA%\Daimo. A folder Tutor that an installation up to 0.1.45 left in one of those places is used as it is.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Places {
     pub program: std::path::PathBuf,
@@ -111,16 +111,17 @@ pub struct Places {
 }
 
 pub fn places(local: &std::path::Path, roaming: &std::path::Path) -> Places {
-    Places { program: local.join("Programs").join("Tutor"), settings: roaming.join("Tutor"), data: local.join("Tutor") }
+    use spawn::names::folder_in;
+    Places { program: folder_in(&local.join("Programs")), settings: folder_in(roaming), data: folder_in(local) }
 }
 
-/// The same, with the folder the program goes into chosen by the user (it unpacks as Tutor inside it, and its models,
+/// The same, with the folder the program goes into chosen by the user (it unpacks as Daimo inside it, and its models,
 /// about 4 GB, lie inside the program), for those who keep heavy things off drive C:. Settings and data stay in the
 /// profile: they are small.
 pub fn places_in(chosen: Option<&std::path::Path>, local: &std::path::Path, roaming: &std::path::Path) -> Places {
     let mut p = places(local, roaming);
     if let Some(dir) = chosen {
-        p.program = dir.join("Tutor");
+        p.program = spawn::names::folder_in(dir);
     }
     p
 }
@@ -139,28 +140,44 @@ mod install_tests {
     use std::path::Path;
 
     #[test]
+    fn an_installation_made_before_the_rename_keeps_its_folders() {
+        let d = tempfile::tempdir().unwrap();
+        let (local, roaming) = (d.path().join("Local"), d.path().join("Roaming"));
+        for old in [local.join("Programs").join("Tutor"), roaming.join("Tutor"), local.join("Tutor")] {
+            std::fs::create_dir_all(old).unwrap();
+        }
+        let p = places(&local, &roaming);
+        assert_eq!(p.program, local.join("Programs").join("Tutor"), "the program stays where its shortcuts point");
+        assert_eq!(p.settings, roaming.join("Tutor"), "the person's settings are read where they are");
+        assert_eq!(p.data, local.join("Tutor"), "and their chats");
+        let other = d.path().join("Apps");
+        std::fs::create_dir_all(other.join("Tutor")).unwrap();
+        assert_eq!(places_in(Some(&other), &local, &roaming).program, other.join("Tutor"), "a chosen folder that holds the old one");
+    }
+
+    #[test]
     fn the_program_of_a_level_comes_from_the_latest_release() {
         assert_eq!(
             program_url(Level::V3),
-            "https://github.com/TieBeTie/daimo/releases/latest/download/tutor-x86-64-v3.zip"
+            "https://github.com/TieBeTie/daimo/releases/latest/download/daimo-x86-64-v3.zip"
         );
     }
 
     #[test]
     fn the_program_settings_and_data_go_where_windows_keeps_them() {
         let p = places(Path::new("C:/Users/u/AppData/Local"), Path::new("C:/Users/u/AppData/Roaming"));
-        assert_eq!(p.program, Path::new("C:/Users/u/AppData/Local/Programs/Tutor"));
-        assert_eq!(p.settings, Path::new("C:/Users/u/AppData/Roaming/Tutor"));
-        assert_eq!(p.data, Path::new("C:/Users/u/AppData/Local/Tutor"));
+        assert_eq!(p.program, Path::new("C:/Users/u/AppData/Local/Programs/Daimo"));
+        assert_eq!(p.settings, Path::new("C:/Users/u/AppData/Roaming/Daimo"));
+        assert_eq!(p.data, Path::new("C:/Users/u/AppData/Local/Daimo"));
     }
 
     #[test]
     fn a_chosen_folder_takes_the_program_and_its_models_and_leaves_settings_and_data_in_the_profile() {
         let (local, roaming) = (Path::new("C:/Users/u/AppData/Local"), Path::new("C:/Users/u/AppData/Roaming"));
         let p = places_in(Some(Path::new("D:/Apps")), local, roaming);
-        assert_eq!(p.program, Path::new("D:/Apps/Tutor"), "the zip unpacks as a folder Tutor inside the chosen one");
-        assert_eq!(p.settings, Path::new("C:/Users/u/AppData/Roaming/Tutor"));
-        assert_eq!(p.data, Path::new("C:/Users/u/AppData/Local/Tutor"));
+        assert_eq!(p.program, Path::new("D:/Apps/Daimo"), "the zip unpacks as a folder Daimo inside the chosen one");
+        assert_eq!(p.settings, Path::new("C:/Users/u/AppData/Roaming/Daimo"));
+        assert_eq!(p.data, Path::new("C:/Users/u/AppData/Local/Daimo"));
         assert_eq!(places_in(None, local, roaming), places(local, roaming), "no choice: the usual place");
     }
 

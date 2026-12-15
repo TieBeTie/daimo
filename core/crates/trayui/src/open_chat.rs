@@ -1,5 +1,5 @@
 //! «Open the chat», asked of a running Daimo by its launcher (a click on its shortcut): a named event of Windows that
-//! the running Daimo waits on. Shared by tutor-core, which listens, and tutor-setup, which asks.
+//! the running Daimo waits on. Shared by daimo-core, which listens, and daimo-setup, which asks.
 
 /// The event of the person's own session (Local\): another user's Daimo on the same computer is not woken.
 pub const EVENT: &str = "Local\\Daimo.OpenChat";

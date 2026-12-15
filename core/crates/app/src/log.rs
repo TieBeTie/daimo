@@ -2,7 +2,7 @@
 //!
 //! The program is a window of Windows, so a tester sees no console. Where the lines go: to the standard output when
 //! someone gives one (the author's autostart redirects it into voice/core.log, a terminal attached to), else to
-//! core.log in the tutor's own data folder (%LOCALAPPDATA%\Tutor), which nothing else would ever show.
+//! core.log in the tutor's own data folder (%LOCALAPPDATA%\Daimo), which nothing else would ever show.
 
 use std::io::Write;
 use std::path::PathBuf;

@@ -1,5 +1,5 @@
 //! Daimo's browser extension (browser-extension/, Chromium MV3) and its native messaging host
-//! (tutor-browser-host.exe). There is no Chrome Web Store entry: «Мастер» sets it up with the person.
+//! (daimo-browser-host.exe). There is no Chrome Web Store entry: «Мастер» sets it up with the person.
 //!
 //! 1. The host is registered once for every browser on Chromium (browsers.rs; testers use many) under HKCU, which
 //!    needs no rights of an administrator: a manifest beside the state (`native-host.json`) names the host's program
@@ -403,7 +403,7 @@ mod tests {
         let (a, b) = (format!("{root}\\A\\NativeMessagingHosts"), format!("{root}\\B\\NativeMessagingHosts"));
         let keys: [(&'static str, &str); 2] = [("chrome", &a), ("edge", &b)];
         assert!(registered(&manifest, &keys).is_empty(), "nothing before");
-        let program = dir.path().join("bin/tutor-browser-host.exe");
+        let program = dir.path().join("bin/daimo-browser-host.exe");
         assert_eq!(register(&manifest, &program, "abc", &keys), Ok(vec!["chrome", "edge"]));
         let written: Value = serde_json::from_str(&std::fs::read_to_string(&manifest).unwrap()).unwrap();
         assert_eq!(written, host_manifest(&program, "abc"));

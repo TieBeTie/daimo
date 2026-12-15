@@ -1,4 +1,4 @@
-//! tutor-bench <config>: a config of kind "speed" times the hot path and gates the version (bench::speed), any other
+//! daimo-bench <config>: a config of kind "speed" times the hot path and gates the version (bench::speed), any other
 //! is the recognition bench below.
 //!
 //! Recognition of my recordings by the tutor's Whisper. The run is described by its config
@@ -14,7 +14,7 @@ const RATE: u32 = 16_000;
 
 fn main() {
     if let Err(e) = run() {
-        eprintln!("tutor-bench: {e}");
+        eprintln!("daimo-bench: {e}");
         std::process::exit(1);
     }
 }
@@ -34,7 +34,7 @@ fn json_file(p: &Path) -> Result<Value, String> {
 }
 
 fn run() -> Result<(), String> {
-    let arg = std::env::args().nth(1).ok_or("usage: tutor-bench <config.json>")?;
+    let arg = std::env::args().nth(1).ok_or("usage: daimo-bench <config.json>")?;
     let v = voice()?;
     let cfg = json_file(&PathBuf::from(&arg))?;
     if cfg["kind"] == "speed" {
@@ -167,8 +167,8 @@ fn commit() -> String {
 }
 
 fn daimo_running() -> bool {
-    spawn::command("tasklist").args(["/FI", "IMAGENAME eq tutor-core.exe", "/NH"]).output()
-        .is_ok_and(|o| String::from_utf8_lossy(&o.stdout).contains("tutor-core.exe"))
+    spawn::command("tasklist").args(["/FI", "IMAGENAME eq daimo-core.exe", "/NH"]).output()
+        .is_ok_and(|o| String::from_utf8_lossy(&o.stdout).contains("daimo-core.exe"))
 }
 
 /// Times the cases of the config, saves the run as voice/<results>/<version>.json and compares it with the version
@@ -285,14 +285,14 @@ fn run_cases(case: &str, v: Vec<f64>) -> bench::speed::Run {
     r
 }
 
-/// The tutor-bench of a commit, built once in a worktree of its own beside the target folder; reused when there.
+/// The daimo-bench of a commit, built once in a worktree of its own beside the target folder; reused when there.
 fn build_at(commit: &str) -> Result<PathBuf, String> {
     if commit.ends_with("-dirty") || commit == "unknown" {
         return Err(format!("the version before was timed at {commit}, which no commit holds: its build cannot be made again"));
     }
     let core = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
     let tree = core.join("target/bench-before").join(commit);
-    let exe = tree.join("core/target/release/tutor-bench.exe");
+    let exe = tree.join("core/target/release/daimo-bench.exe");
     if exe.is_file() {
         return Ok(exe);
     }
@@ -303,8 +303,8 @@ fn build_at(commit: &str) -> Result<PathBuf, String> {
     if !tree.is_dir() {
         git(&["worktree", "add", "--detach", &tree.display().to_string(), commit])?;
     }
-    eprintln!("building tutor-bench of {commit} in {}", tree.display());
-    let s = spawn::command("cargo").args(["build", "--release", "-p", "bench", "--bin", "tutor-bench"])
+    eprintln!("building daimo-bench of {commit} in {}", tree.display());
+    let s = spawn::command("cargo").args(["build", "--release", "-p", "bench", "--bin", "daimo-bench"])
         .current_dir(tree.join("core")).status().map_err(|e| e.to_string())?;
     if !s.success() || !exe.is_file() {
         return Err(format!("the build of {commit} failed: {s}"));

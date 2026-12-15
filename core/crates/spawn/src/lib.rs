@@ -3,6 +3,8 @@
 
 use std::ffi::OsStr;
 
+pub mod names;
+
 /// CREATE_NO_WINDOW of the process creation flags of Windows: a console program gets no console window. A program
 /// with windows of its own (Notepad, Cursor) shows them as before. Source: Microsoft, «Process Creation Flags»,
 /// https://learn.microsoft.com/en-us/windows/win32/procthread/process-creation-flags

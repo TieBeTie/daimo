@@ -187,7 +187,7 @@ pub fn table(before: &Run, now: &Run, rows: &[Row]) -> String {
 /// timing that case in turns with the build of the version before (`before_exe`), on the same machine at the same time.
 pub fn bisect_line(before: &Run, now: &Run, case: &str, config: &str, before_exe: &str) -> String {
     format!(
-        "git bisect start {} {} && git bisect run cargo run --release -p bench --bin tutor-bench -- {config} --case {case} --ab {before_exe} --no-save",
+        "git bisect start {} {} && git bisect run cargo run --release -p bench --bin daimo-bench -- {config} --case {case} --ab {before_exe} --no-save",
         now.commit, before.commit
     )
 }
@@ -349,9 +349,9 @@ mod tests {
         before.commit = "aaa111".into();
         let mut now = run("0.1.45", vec![]);
         now.commit = "bbb222".into();
-        let l = bisect_line(&before, &now, "vad", "voice/bench/configs/speed.json", "D:/b/aaa111/tutor-bench.exe");
-        assert_eq!(l, "git bisect start bbb222 aaa111 && git bisect run cargo run --release -p bench --bin tutor-bench -- \
-voice/bench/configs/speed.json --case vad --ab D:/b/aaa111/tutor-bench.exe --no-save");
+        let l = bisect_line(&before, &now, "vad", "voice/bench/configs/speed.json", "D:/b/aaa111/daimo-bench.exe");
+        assert_eq!(l, "git bisect start bbb222 aaa111 && git bisect run cargo run --release -p bench --bin daimo-bench -- \
+voice/bench/configs/speed.json --case vad --ab D:/b/aaa111/daimo-bench.exe --no-save");
     }
 
     #[test]

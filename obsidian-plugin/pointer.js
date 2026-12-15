@@ -129,7 +129,7 @@ function installPointerIn(plugin, MarkdownView, document) {
       if (!box) return null;
       const out = document.createElement('canvas'); out.width = box.sw; out.height = box.sh;
       out.getContext('2d').drawImage(canvas, box.sx, box.sy, box.sw, box.sh, 0, 0, box.sw, box.sh);
-      const old = path.join(os.homedir(), '.tutor-mcp'); const dir = path.join(fs.existsSync(old) || !process.env.LOCALAPPDATA ? old : path.join(process.env.LOCALAPPDATA, 'Tutor'), 'crops'); fs.mkdirSync(dir, {recursive:true});
+      const old = path.join(os.homedir(), '.tutor-mcp'); const now = path.join(process.env.LOCALAPPDATA || '', 'Daimo'), before = path.join(process.env.LOCALAPPDATA || '', 'Tutor'); const dir = path.join(fs.existsSync(old) || !process.env.LOCALAPPDATA ? old : (!fs.existsSync(now) && fs.existsSync(before) ? before : now), 'crops'); fs.mkdirSync(dir, {recursive:true});
       const file = path.join(dir, `${Date.now()}.png`);
       fs.writeFileSync(file, Buffer.from(out.toDataURL('image/png').split(',')[1], 'base64'));
       return file;

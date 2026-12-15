@@ -1,8 +1,8 @@
 //! Versions side by side, as Chrome and Discord keep them: each version of Daimo lives in its own folder
-//! `Tutor\app-<version>`, a new one is unpacked beside the running one and marked ready last, and the launcher
-//! (`tutor-setup --launch`, what Start and logon run) starts the newest ready one and removes the older ones. A version
+//! `Daimo\app-<version>`, a new one is unpacked beside the running one and marked ready last, and the launcher
+//! (`daimo-setup --launch`, what Start and logon run) starts the newest ready one and removes the older ones. A version
 //! cut by a power failure has no mark and is never started. What is the person's (the models, memory, journals,
-//! recordings) lives once in `Tutor\shared`, reached from each version's voice folder by a junction.
+//! recordings) lives once in `Daimo\shared`, reached from each version's voice folder by a junction.
 
 use std::path::{Path, PathBuf};
 
@@ -86,7 +86,7 @@ fn junction(link: &Path, target: &Path) -> Result<(), String> {
     }
 }
 
-/// Unpacks the zip of a release (its files under Tutor\) into the folder of `version` beside the running one: a
+/// Unpacks the zip of a release (its files under Daimo\) into the folder of `version` beside the running one: a
 /// folder left by a cut unpacking is cleared first, the shared folders are linked before the files come, so what the
 /// zip has in models\ lands in shared\. Not ready until [`mark_ready`].
 pub fn unpack(root: &Path, zip: &Path, version: &str) -> Result<PathBuf, String> {
@@ -107,7 +107,7 @@ pub fn unpack(root: &Path, zip: &Path, version: &str) -> Result<PathBuf, String>
     let mut c = spawn::command(tar);
     c.arg("-x").arg("-f").arg(zip).arg("--strip-components=1").arg("-C").arg(&dir);
     let ok = c.status().map_err(|e| e.to_string())?;
-    if !ok.success() || !dir.join("bin").join("tutor-core.exe").is_file() {
+    if !ok.success() || !spawn::names::core_in(&dir).is_file() {
         return Err(format!("{} did not unpack into {}", zip.display(), dir.display()));
     }
     Ok(dir)
@@ -153,11 +153,11 @@ pub fn remove(dirs: &[PathBuf]) {
     }
 }
 
-/// The program folder of the first versions (bin\ and voice\ right in Tutor\): the person's folders move into shared\
+/// The program folder of the first versions (bin\ and voice\ right in Daimo\): the person's folders move into shared\
 /// (done by the launcher, while no Daimo runs), and the old program files go.
 pub fn migrate_flat(root: &Path) -> Result<bool, String> {
     let voice = root.join("voice");
-    if !root.join("bin").join("tutor-core.exe").is_file() {
+    if !spawn::names::core_in(root).is_file() {
         return Ok(false);
     }
     for name in SHARED {
@@ -219,25 +219,25 @@ mod tests {
     fn zip_of(dir: &Path, files: &[(&str, &str)]) -> PathBuf {
         let src = dir.join("src");
         for (p, text) in files {
-            let f = src.join("Tutor").join(p);
+            let f = src.join("Daimo").join(p);
             std::fs::create_dir_all(f.parent().unwrap()).unwrap();
             std::fs::write(f, text).unwrap();
         }
         let zip = dir.join("tutor.zip");
         let tar = Path::new(&std::env::var("SystemRoot").unwrap()).join(r"System32\tar.exe");
-        assert!(spawn::command(tar).args(["-a", "-c", "-f"]).arg(&zip).arg("-C").arg(&src).arg("Tutor").status().unwrap().success());
+        assert!(spawn::command(tar).args(["-a", "-c", "-f"]).arg(&zip).arg("-C").arg(&src).arg("Daimo").status().unwrap().success());
         zip
     }
 
     #[test]
     fn a_new_version_is_unpacked_beside_the_running_one_and_marked_ready_last() {
         let d = tempfile::tempdir().unwrap();
-        let root = d.path().join("Tutor");
-        let zip = zip_of(d.path(), &[("bin/tutor-core.exe", "new"), ("voice/models/silero_vad.onnx", "vad"), ("voice/catalog.json", "{\"base_url\":\"x\",\"files\":[]}"), ("level.txt", "x86-64-v3")]);
+        let root = d.path().join("Daimo");
+        let zip = zip_of(d.path(), &[("bin/daimo-core.exe", "new"), ("voice/models/silero_vad.onnx", "vad"), ("voice/catalog.json", "{\"base_url\":\"x\",\"files\":[]}"), ("level.txt", "x86-64-v3")]);
         version(&root, "0.1.6", true);
         let dir = unpack(&root, &zip, "0.1.7").unwrap();
         assert_eq!(dir, root.join("app-0.1.7"));
-        assert_eq!(std::fs::read_to_string(dir.join("bin/tutor-core.exe")).unwrap(), "new");
+        assert_eq!(std::fs::read_to_string(spawn::names::core_in(&dir)).unwrap(), "new");
         assert!(root.join("shared/models/silero_vad.onnx").is_file(), "what the zip has in models lands in the shared folder");
         assert!(!dir.join(READY).exists(), "not ready before its models are in");
         mark_ready(&dir).unwrap();
@@ -248,10 +248,10 @@ mod tests {
     #[test]
     fn a_new_version_beside_a_flat_install_reuses_its_models_without_fetching_them_again() {
         let d = tempfile::tempdir().unwrap();
-        let root = d.path().join("Tutor");
+        let root = d.path().join("Daimo");
         std::fs::create_dir_all(root.join("voice/models/whisper")).unwrap();
         std::fs::write(root.join("voice/models/whisper/big.bin"), "3 GB").unwrap();
-        let zip = zip_of(d.path(), &[("bin/tutor-core.exe", "new"), ("voice/catalog.json", "{}")]);
+        let zip = zip_of(d.path(), &[("bin/daimo-core.exe", "new"), ("voice/catalog.json", "{}")]);
         unpack(&root, &zip, "0.1.9").unwrap();
         assert_eq!(std::fs::read_to_string(root.join("shared/models/whisper/big.bin")).unwrap(), "3 GB", "linked, not fetched");
         assert!(root.join("voice/models/whisper/big.bin").is_file(), "the running flat version keeps its file");
@@ -260,8 +260,8 @@ mod tests {
     #[test]
     fn a_cut_unpacking_is_started_over() {
         let d = tempfile::tempdir().unwrap();
-        let root = d.path().join("Tutor");
-        let zip = zip_of(d.path(), &[("bin/tutor-core.exe", "new"), ("voice/catalog.json", "{}")]);
+        let root = d.path().join("Daimo");
+        let zip = zip_of(d.path(), &[("bin/daimo-core.exe", "new"), ("voice/catalog.json", "{}")]);
         std::fs::create_dir_all(root.join("app-0.1.7/bin")).unwrap();
         std::fs::write(root.join("app-0.1.7/bin/half.dll"), "cut").unwrap();
         let dir = unpack(&root, &zip, "0.1.7").unwrap();
@@ -310,6 +310,7 @@ mod tests {
     fn the_first_flat_install_moves_its_folders_into_shared_and_drops_its_program() {
         let d = tempfile::tempdir().unwrap();
         std::fs::create_dir_all(d.path().join("bin")).unwrap();
+        // the first installs were made when the program was still named after the product's first name
         std::fs::write(d.path().join("bin").join("tutor-core.exe"), "").unwrap();
         std::fs::create_dir_all(d.path().join("voice").join("models").join("silero")).unwrap();
         std::fs::write(d.path().join("voice").join("models").join("silero").join("a.bin"), "model").unwrap();

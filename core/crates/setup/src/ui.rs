@@ -181,7 +181,7 @@ pub fn run(shared: Arc<Mutex<Shared>>, start: Start, default_program: PathBuf, d
     unsafe {
         SetThreadDpiAwarenessContext(-4isize as *mut c_void);
         let hinst = GetModuleHandleW(null());
-        let class = wide("TutorSetupWindow");
+        let class = wide("DaimoSetupWindow");
         let wc = WNDCLASSW {
             style: 0,
             lpfnWndProc: Some(proc),
@@ -195,7 +195,7 @@ pub fn run(shared: Arc<Mutex<Shared>>, start: Start, default_program: PathBuf, d
             lpszClassName: class.as_ptr(),
         };
         RegisterClassW(&wc);
-        let title = wide("Tutor setup");
+        let title = wide("Daimo setup");
         let hwnd = CreateWindowExW(
             WS_EX_TOOLWINDOW | WS_EX_TOPMOST,
             class.as_ptr(),
@@ -375,12 +375,12 @@ unsafe fn click(hwnd: HWND, x: i32, y: i32) {
     match (btn, step) {
         (Btn::Back, _) => ui.shared.lock().unwrap().wiz.back(),
         (Btn::Change, Step::Folder) => {
-            if let Some(d) = ask_folder("Tutor: where to install it (about 3 GB with the models). Pick another drive to keep drive C: free.") {
+            if let Some(d) = ask_folder("Daimo: where to install it (about 3 GB with the models). Pick another drive to keep drive C: free.") {
                 ui.shared.lock().unwrap().wiz.install_into = Some(d);
             }
         }
         (Btn::Change, Step::Notes) => {
-            if let Some(d) = ask_folder("Tutor: the folder of your notes (an Obsidian vault or any folder of notes and PDFs)") {
+            if let Some(d) = ask_folder("Daimo: the folder of your notes (an Obsidian vault or any folder of notes and PDFs)") {
                 ui.shared.lock().unwrap().wiz.notes = Some(d);
             }
         }
@@ -463,13 +463,13 @@ unsafe fn draw(dc: *mut c_void, ui: &Ui, cw: i32, ch: i32) {
         DrawIconEx(dc, px(PAD - 4, sc), px(12, sc), head, px(40, sc), px(40, sc), 0, null_mut(), DI_NORMAL);
         DestroyIcon(head);
     }
-    text(dc, "Tutor", rect(PAD + 44, 12, W - 50, 34, sc), TEXT, title, DT_LEFT | DT_SINGLELINE | DT_VCENTER);
+    text(dc, "Daimo", rect(PAD + 44, 12, W - 50, 34, sc), TEXT, title, DT_LEFT | DT_SINGLELINE | DT_VCENTER);
     text(dc, step_name(step), rect(PAD + 44, 34, W - 50, 52, sc), DIM, small, DT_LEFT | DT_SINGLELINE | DT_VCENTER);
     fill(dc, &rect(0, HEAD_H, W, HEAD_H + 1, sc), BORDER);
 
     // the page
     let page = |top: i32, bottom: i32| rect(PAD, top, W - PAD, bottom, sc);
-    let program = shared.wiz.install_into.clone().map(|d| d.join("Tutor")).unwrap_or_else(|| ui.default_program.clone());
+    let program = shared.wiz.install_into.clone().map(|d| spawn::names::folder_in(&d)).unwrap_or_else(|| ui.default_program.clone());
     let notes = shared.wiz.notes.clone().unwrap_or_else(|| ui.default_notes.clone());
     let path_box = |label: &str, path: &str| {
         let box_rect = rect(PAD, 196, W - PAD, 228, sc);
@@ -486,7 +486,7 @@ unsafe fn draw(dc: *mut c_void, ui: &Ui, cw: i32, ch: i32) {
             text(dc, "Your voice assistant", page(80, 104), TEXT, mid, DT_LEFT | DT_SINGLELINE | DT_VCENTER);
             text(
                 dc,
-                "Tutor listens when you press F9 and answers by voice. It works with your notes and files.\n\nThe installation takes a few minutes: about 3 GB with the speech models, fetched once. It can go on hidden by the clock.",
+                "Daimo listens when you press F9 and answers by voice. It works with your notes and files.\n\nThe installation takes a few minutes: about 3 GB with the speech models, fetched once. It can go on hidden by the clock.",
                 page(112, 330),
                 TEXT,
                 normal,
@@ -509,7 +509,7 @@ unsafe fn draw(dc: *mut c_void, ui: &Ui, cw: i32, ch: i32) {
             text(dc, "Your notes", page(80, 104), TEXT, mid, DT_LEFT | DT_SINGLELINE | DT_VCENTER);
             text(
                 dc,
-                "The folder Tutor works in: an Obsidian vault or any folder of notes and PDFs. It is made if it does not exist.",
+                "The folder Daimo works in: an Obsidian vault or any folder of notes and PDFs. It is made if it does not exist.",
                 page(110, 170),
                 DIM,
                 small,
@@ -560,10 +560,10 @@ unsafe fn draw(dc: *mut c_void, ui: &Ui, cw: i32, ch: i32) {
             }
         }
         Step::Done => {
-            text(dc, "Tutor is ready", page(80, 104), TEXT, mid, DT_LEFT | DT_SINGLELINE | DT_VCENTER);
+            text(dc, "Daimo is ready", page(80, 104), TEXT, mid, DT_LEFT | DT_SINGLELINE | DT_VCENTER);
             text(
                 dc,
-                "It is running: its icon is by the clock. Press F9 to open the microphone and speak. A click on the icon opens its menu.\n\nTutor starts with Windows. Remove it in Windows settings, Installed apps.",
+                "It is running: its icon is by the clock. Press F9 to open the microphone and speak. A click on the icon opens its menu.\n\nDaimo starts with Windows. Remove it in Windows settings, Installed apps.",
                 page(112, 330),
                 TEXT,
                 normal,
@@ -621,11 +621,11 @@ unsafe fn tray_show(hwnd: HWND, ui: &mut Ui) {
         let done = w.step == Step::Done;
         let secs = s.stage_started.map(|t| t.elapsed().as_secs_f64()).unwrap_or(0.0);
         let tip = if done {
-            "Tutor is ready".to_string()
+            "Daimo is ready".to_string()
         } else if installing {
-            format!("Tutor: {}", transfer_line(w.bytes_done, w.bytes_total, secs))
+            format!("Daimo: {}", transfer_line(w.bytes_done, w.bytes_total, secs))
         } else {
-            "Tutor setup".to_string()
+            "Daimo setup".to_string()
         };
         (frac, done, tip, installing)
     };

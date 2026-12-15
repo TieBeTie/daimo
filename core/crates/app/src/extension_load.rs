@@ -523,7 +523,7 @@ mod tests {
 
     fn run(screen: &mut Fake) -> (Result<(), String>, Vec<(String, bool)>) {
         let mut steps = Vec::new();
-        let r = load(screen, "chrome://extensions", Path::new(r"C:\Users\t\AppData\Local\Tutor\browser-extension"), WAITS, |name, ok, _| steps.push((name.to_string(), ok)));
+        let r = load(screen, "chrome://extensions", Path::new(r"C:\Users\t\AppData\Local\Daimo\browser-extension"), WAITS, |name, ok, _| steps.push((name.to_string(), ok)));
         (r, steps)
     }
 
@@ -534,7 +534,7 @@ mod tests {
         let (r, steps) = run(&mut s);
         assert_eq!(r, Ok(()));
         assert_eq!(s.clicks, 0, "no mouse where the pattern works");
-        assert_eq!(s.typed.get(&1152).map(String::as_str), Some(r"C:\Users\t\AppData\Local\Tutor\browser-extension"));
+        assert_eq!(s.typed.get(&1152).map(String::as_str), Some(r"C:\Users\t\AppData\Local\Daimo\browser-extension"));
         assert!(s.pressed_select);
         let names: Vec<&str> = steps.iter().map(|(n, _)| n.as_str()).collect();
         assert_eq!(s.opened.as_deref(), Some("chrome://extensions"), "Chrome opens no page of its own from the command line: it is typed");
@@ -610,7 +610,7 @@ mod tests {
 }
 
 /// The real screen on a throwaway profile of each Chromium browser here: run by hand, since it opens windows.
-/// `cargo test -p app --bin tutor-core live_ -- --ignored --nocapture`
+/// `cargo test -p app --bin daimo-core live_ -- --ignored --nocapture`
 #[cfg(all(test, windows))]
 mod live {
     use super::*;
