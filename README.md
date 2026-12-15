@@ -21,18 +21,17 @@ One program in Rust (`tutor-core.exe`). Speech recognition, end-of-turn detectio
 | Memory | Daimo keeps what you ask it to remember between talks, in plain files you can read and edit. |
 | Modes | Assistant, Tutor (Socratic, does not hand you the answer), Coder, English practice, and your own: a folder with a prompt and a `mode.json`. |
 
-## Daimo and HeyClicky
+## Daimo, Skydive and HeyClicky
 
-[HeyClicky](https://www.heyclicky.com/) is the best known voice buddy for the computer, with an [open first version](https://github.com/farzaa/clicky). Daimo keeps your voice on your machine and all of its code open. The HeyClicky column describes its open version and follows the README of farzaa/clicky on 2026-12-15. The current app may differ.
+OpenAI Skydive runs a Mac by voice from the ChatGPT app. [HeyClicky](https://www.heyclicky.com/) is a voice buddy for Mac and Windows with an [open first version](https://github.com/farzaa/clicky). Daimo does this on Windows, keeps your voice on your machine and all of its code open. The Skydive column follows press reports of its launch on 2026-12-14. The HeyClicky column describes its open version and follows the README of farzaa/clicky on 2026-12-15. Both products may differ today.
 
-| | Daimo | HeyClicky |
-|---|---|---|
-| System | Windows 10 and 11 | Mac and Windows, the open version is for macOS |
-| Speech recognition | Parakeet or Whisper, on your machine | AssemblyAI, in the cloud |
-| Voice answer | local voices on your machine, or an online one | ElevenLabs, in the cloud |
-| Agent | Claude Code, Codex CLI or any OpenAI-compatible API, a local model included | Claude through an Anthropic API key |
-| What you set up | nothing for speech, only a sign-in to the agent you already use | three API keys behind your own Cloudflare Worker |
-| Source | everything, Apache-2.0 | the first version under MIT, new work is private |
+| | Daimo | OpenAI Skydive | HeyClicky |
+|---|---|---|---|
+| System | Windows 10 and 11 | macOS, Windows is planned | Mac and Windows |
+| Your voice | recognized on your machine by Parakeet or Whisper | sent to OpenAI as audio, with a live video of your screen | sent to AssemblyAI in the cloud |
+| Agent | Claude Code, Codex CLI or any OpenAI-compatible API, a local model included | ChatGPT only | Claude |
+| Access | free, with the agent you already use | ChatGPT Pro or Business Premium | free download |
+| Source | everything, Apache-2.0 | closed | the first version under MIT, new work is private |
 
 ## Install
 
