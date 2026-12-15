@@ -1,6 +1,6 @@
 # Daimo
 
-Open-source voice computer use for Windows. You talk, Daimo listens on your own machine, an LLM agent decides what to do, and Daimo does it: opens the note, the line of code or the page, edits files, runs commands, clicks on the screen, and answers aloud.
+Daimo is a voice assistant that controls your PC and gets used to you. Your voice never leaves your machine. Open source, for Windows.
 
 One program in Rust (`tutor-core.exe`). Speech recognition, end-of-turn detection, echo cancellation, the voice and the screen model all run locally. Only the agent itself is remote, and you choose which one.
 
