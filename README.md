@@ -27,12 +27,12 @@ One program in Rust (`tutor-core.exe`). Speech recognition, end-of-turn detectio
 
 | | Daimo | HeyClicky |
 |---|---|---|
-| System | Windows 10 and 11 | Mac and Windows; the open version is for macOS |
+| System | Windows 10 and 11 | Mac and Windows, the open version is for macOS |
 | Speech recognition | Parakeet or Whisper, on your machine | AssemblyAI, in the cloud |
 | Voice answer | local voices on your machine, or an online one | ElevenLabs, in the cloud |
 | Agent | Claude Code, Codex CLI or any OpenAI-compatible API, a local model included | Claude through an Anthropic API key |
-| What you set up | nothing for speech; sign in to the agent you already use | three API keys behind your own Cloudflare Worker |
-| Source | everything, Apache-2.0 | the first version under MIT; new work is private |
+| What you set up | nothing for speech, only a sign-in to the agent you already use | three API keys behind your own Cloudflare Worker |
+| Source | everything, Apache-2.0 | the first version under MIT, new work is private |
 
 ## Install
 
