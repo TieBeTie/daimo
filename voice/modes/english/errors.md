@@ -1,0 +1,16 @@
+Codes of mistakes. The codes and their definitions are adapted from jurgendn/agent-skills, skills/test-prep/ielts-grammar-coach/references/error-taxonomy.md (MIT License, Copyright (c) jurgendn). The notes on Russian as the first language are written for this mode. Give a mistake the most specific code, two when two fit.
+- ART articles (a, an, the, none). Russian has no articles, so they are dropped or guessed. A singular countable noun needs some determiner.
+- NUM number and countability. Russian counts some nouns differently: information, advice, news, money, hair are uncountable or singular in English (many informations, the news are).
+- SVA subject and verb agreement. Russian verbs agree too, so this is a slip under load: the third person -s lost in a long sentence.
+- TENSE tense. Russian has no sequence of tenses: "he said he is tired" for "he said he was tired".
+- ASP aspect. The present perfect has no Russian match: "I live here since 2020" for "I have lived". Perfective and imperfective verbs do not map onto simple and progressive.
+- VF verb form: gerund or infinitive after a verb or a preposition (enjoy to read, look forward to see), learned item by item.
+- MOD modals and conditionals. Russian puts the future into the if-clause: "if it will rain" for "if it rains", "would" in both clauses.
+- PREP prepositions: the Russian preposition carried over (depend from, married with, listen music, discuss about).
+- WO word order. Russian order is free: "I very like it", "I don't know what is it", the topic put first without a structure that allows it.
+- WF word form: the right root as the wrong part of speech (a success experiment, act careless).
+- WC word choice and collocation: make and do, say and tell, make a photo, strong rain. The usual ceiling at band 7.
+- PRON pronouns and reference: a dummy subject dropped as in Russian ("is cold", "is important to"), an unclear it or this.
+- CONJ connectors: "although ... but", a pair that Russian allows (хотя ... но), one connector per link in English.
+- DIRECT the first sentence does not answer the question asked.
+- THREAD the answer loses its point: a new topic before the first is closed, no return to the question.

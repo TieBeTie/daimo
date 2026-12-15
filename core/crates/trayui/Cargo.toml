@@ -1,0 +1,14 @@
+[package]
+name = "trayui"
+description = "The tutor's face by the clock, shared by the tutor and its installer: the icon (ring and core), the palette, the words of the interface"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp"] }
+resvg = { version = "0.45.1", default-features = false }
+serde_json = "1"
+tiny-skia = "0.11"
+tokio = { version = "1", features = ["sync"] }
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm", "Win32_System_DataExchange", "Win32_System_LibraryLoader", "Win32_System_Memory", "Win32_Security", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_Controls_Dialogs", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }

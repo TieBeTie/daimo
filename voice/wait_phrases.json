@@ -1,0 +1,39 @@
+{
+  "tick_ms": 200,
+  "after_ms": 32000,
+  "every_ms": 48000,
+  "phrases": {
+    "ru": {
+      "think": ["Думаю.", "Секунду, думаю.", "Сейчас соображу.", "Ещё думаю."],
+      "command": ["Запускаю.", "Команда ещё идёт.", "Жду, пока досчитается.", "Ещё работает."],
+      "open_obsidian": ["Открываю {file}.", "Открываю Obsidian.", "Obsidian ещё открывается.", "Сейчас покажу {file}."],
+      "open_cursor": ["Открываю {file}.", "Открываю {project} в Cursor.", "Cursor ещё открывается.", "Сейчас покажу код."],
+      "open_brave": ["Открываю страницу.", "Браузер ещё грузится.", "Сейчас откроется."],
+      "start_search": ["Ищу по файлам.", "Сейчас поищу.", "Поищу в папках.", "Ищу."],
+      "start_read": ["Смотрю {file}.", "Открываю {file}.", "Читаю {file}."],
+      "start_web": ["Ищу в интернете.", "Сейчас посмотрю в интернете.", "Ищу в сети."],
+      "start_run": ["Запускаю.", "Сейчас запущу.", "Выполняю."],
+      "start_mail": ["Смотрю почту.", "Открываю почту.", "Сейчас проверю почту."],
+      "start_calendar": ["Смотрю календарь.", "Открываю календарь.", "Сейчас гляну в календарь."],
+      "start_docs": ["Открываю документ.", "Смотрю документы.", "Сейчас открою таблицу."],
+      "start_agent": ["Поручаю это помощнику.", "Отдаю помощнику.", "Сейчас подключу помощника."],
+      "start_tool": ["Сейчас сделаю.", "Секунду, делаю.", "Делаю."]
+    },
+    "en": {
+      "think": ["Thinking.", "One second, thinking.", "Let me think.", "Still thinking."],
+      "command": ["Running it.", "The command is still going.", "Waiting for it to finish.", "Still running."],
+      "open_obsidian": ["Opening {file}.", "Opening Obsidian.", "Obsidian is still opening.", "I'll show {file} in a moment."],
+      "open_cursor": ["Opening {file}.", "Opening {project} in Cursor.", "Cursor is still opening.", "I'll show the code in a moment."],
+      "open_brave": ["Opening the page.", "The browser is still loading.", "It's opening."],
+      "start_search": ["Searching the files.", "Let me search.", "Looking through the folders.", "Searching."],
+      "start_read": ["Looking at {file}.", "Opening {file}.", "Reading {file}."],
+      "start_web": ["Searching the web.", "Let me look online.", "Looking it up."],
+      "start_run": ["Running it.", "Starting it now.", "Running."],
+      "start_mail": ["Checking the mail.", "Opening the mail.", "Let me check the mail."],
+      "start_calendar": ["Checking the calendar.", "Opening the calendar.", "Let me look at the calendar."],
+      "start_docs": ["Opening the document.", "Looking at the documents.", "Opening the sheet."],
+      "start_agent": ["Handing this to a helper.", "Passing it to a helper.", "Bringing in a helper."],
+      "start_tool": ["Doing it now.", "One second, doing it.", "On it."]
+    }
+  }
+}

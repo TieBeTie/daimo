@@ -1,0 +1,10 @@
+{
+  "title": {"ru": "Английский", "en": "English"},
+  "base": "assistant",
+  "prompt": "prompt.txt",
+  "blocks": [{"file": "reminder.txt", "from": 0, "every": 8000}, {"file": "cards.txt", "from": 6000, "every": 6000}],
+  "tools": [],
+  "live_window": false,
+  "gpu_busy": false,
+  "steps": false
+}

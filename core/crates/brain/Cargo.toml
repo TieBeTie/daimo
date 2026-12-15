@@ -1,0 +1,18 @@
+[package]
+name = "brain"
+description = "The model behind the tutor: Claude Code run as `claude -p` in stream-json, its prompt and its saved conversation"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+spawn = { path = "../spawn", features = ["tokio"] }
+regex.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "process", "io-util"] }
+ureq = "3"
+
+[dev-dependencies]
+tempfile = "3"

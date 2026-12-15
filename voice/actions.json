@@ -1,0 +1,22 @@
+{
+  "default": {"to_model": "errors", "now": false, "card": true, "wait": false},
+  "kinds": {
+    "set": {"to_model": "errors"},
+    "remember": {"to_model": "errors"},
+    "plugin": {"to_model": "always"},
+    "connector": {"to_model": "always"},
+    "edit": {
+      "to_model": "next_user",
+      "wait": false
+    },
+    "tool": {"to_model": "always", "wait": true},
+    "action": {"now": true, "card": false}
+  },
+  "by": {
+    "chat": {"card": false, "to_model": "never"},
+    "hand": {"card": false, "to_model": "next_user"},
+    "voice": {"to_model": "next_user"},
+    "model": {},
+    "played_step": {"to_model": "errors"}
+  }
+}

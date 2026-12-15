@@ -1,0 +1,59 @@
+[package]
+name = "app"
+description = "tutor-core: the voice tutor's process, the layers put together"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "tutor-core"
+path = "src/main.rs"
+
+[[bin]]
+name = "tutor-browser-host"
+path = "src/browser_host.rs"
+
+[features]
+# what only debugging needs, left out of the tutor as built by default: each phrase kept as wav and text
+# (record_input), the likeness of every piece in the journal. cargo build --release --features debug
+debug = []
+# Zoey (Phonon) and Parakeet (candle) on the NVIDIA card too: needs the CUDA Toolkit to build (CUDA_PATH, nvcc, the MSVC compiler); the
+# program starts without it, its CUDA libraries are linked late (build.rs) and the card is used only where they are
+cuda = ["voice/cuda", "asr/cuda", "formula/cuda"]
+
+[dependencies]
+wyoming = { path = "../wyoming" }
+spawn = { path = "../spawn" }
+offload = { git = "https://github.com/TieBeTie/offload", rev = "64abd87d4d118a2f19be48c765a66b03ca877dad" }
+audio = { path = "../audio" }
+brain = { path = "../brain" }
+models = { path = "../models" }
+speech = { path = "../speech" }
+asr = { path = "../asr" }
+turn = { path = "../turn" }
+voice = { path = "../voice" }
+formula = { path = "../formula" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "process", "io-util", "io-std", "net", "signal"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+regex.workspace = true
+pulldown-cmark = { version = "0.13", default-features = false }
+tray-icon = "0.19"
+tiny-skia = "0.11"
+# the eye (eye.rs): where on the screen to click, Holo through llama.cpp
+click = { path = "../click" }
+image = { version = "0.25", default-features = false }
+base64 = "0.23"
+sha2 = "0.10"
+trayui = { path = "../trayui" }
+urlencoding = "2"
+ureq = "3"
+tempfile = "3"
+# UI Automation for loading the browser extension with no hand of the person (extension_load.rs); 0.54 is already built for cpal
+windows = { version = "0.54", features = ["Win32_UI_Accessibility", "Win32_System_Com", "Win32_Foundation"] }
+windows-sys = { version = "0.59", features = ["Win32_Graphics_Gdi", "Win32_Graphics_Dwm", "Win32_System_Registry", "Win32_UI_HiDpi", "Win32_Media_Audio", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse", "Win32_Foundation", "Win32_System_LibraryLoader", "Win32_System_Threading", "Win32_UI_Shell", "Win32_NetworkManagement_IpHelper", "Win32_Networking_WinSock", "Win32_System_SystemInformation", "Win32_Security_Credentials", "Win32_System_Com", "Win32_UI_Controls", "Win32_System_Console", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_System_Diagnostics_ToolHelp", "Win32_System_ProcessStatus"] }
+
+[build-dependencies]
+serde_json = "1"
+winresource = "0.1"

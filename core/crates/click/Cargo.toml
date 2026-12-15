@@ -1,0 +1,11 @@
+[package]
+name = "click"
+description = "Where to click: a GUI grounding model (Holo-3.1 through llama.cpp) finds the element a phrase names on a screenshot, without Python"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+libloading = "0.8"
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde_json = "1"

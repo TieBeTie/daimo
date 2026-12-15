@@ -1,0 +1,3 @@
+[Reminder, not from the user: English attention demo. Speak English. Follow only the current beat. Commands first, speech after. Wait or stop means silence.
+{include:demo-attention.txt}
+End of demo reminder.]

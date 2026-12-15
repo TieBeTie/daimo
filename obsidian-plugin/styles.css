@@ -1,0 +1,93 @@
+/* The frame the tutor puts around the place it points at (main.js): a monocle laid on the page. Four corners, a thin
+   line between them and a soft glow, in the accent colour of the theme, so it belongs to the page instead of
+   shouting over it. What stands inside is magnified a little (main.js does that), and nothing under it is tinted: a
+   picture, a formula or a table row keeps its own colours.
+
+   When the frame appears, its line closes in on the place from a little further out, then the glow breathes. Both
+   are drawn outside the box of the frame (an outline, a shadow) and so take no room on the page: a box that grew
+   for a moment would give the page something to scroll sideways, and a scrollbar would flash under the note. */
+
+.tutor-pointer-trail {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--interactive-accent, #589dff);
+  box-shadow: 0 0 8px var(--interactive-accent, #589dff);
+  animation: tutor-pointer-fade 500ms ease-out forwards;
+}
+.tutor-lasso, .tutor-pointer-line { position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; z-index:10001; }
+.tutor-pointer-line > path { fill:none;stroke:#8b9098;stroke-width:2.5px;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 2px #8b9098) drop-shadow(0 0 6px #8b9098); }
+.tutor-pointer-cursor { animation:none; transform:translate(-50%,-50%); }
+.tutor-lasso polyline { fill:none;stroke:#8b9098;stroke-width:2.5px;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px #8b9098); }
+.tutor-lasso.is-finished { animation:tutor-lasso-dissolve 1500ms ease-out forwards; }
+@keyframes tutor-lasso-dissolve { from {opacity:.8;} to {opacity:0;} }
+.tutor-lasso-hit {
+  --pointer-frame: #8b9098;
+  --corner: min(9px, 30%);
+  --line: 2px;
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+  border: 0;
+  border-radius: 2px;
+  outline: 1px solid color-mix(in srgb, var(--pointer-frame) 25%, transparent);
+  background:
+    linear-gradient(var(--pointer-frame), var(--pointer-frame)) left top / var(--corner) var(--line) no-repeat,
+    linear-gradient(var(--pointer-frame), var(--pointer-frame)) left top / var(--line) var(--corner) no-repeat,
+    linear-gradient(var(--pointer-frame), var(--pointer-frame)) right top / var(--corner) var(--line) no-repeat,
+    linear-gradient(var(--pointer-frame), var(--pointer-frame)) right top / var(--line) var(--corner) no-repeat,
+    linear-gradient(var(--pointer-frame), var(--pointer-frame)) left bottom / var(--corner) var(--line) no-repeat,
+    linear-gradient(var(--pointer-frame), var(--pointer-frame)) left bottom / var(--line) var(--corner) no-repeat,
+    linear-gradient(var(--pointer-frame), var(--pointer-frame)) right bottom / var(--corner) var(--line) no-repeat,
+    linear-gradient(var(--pointer-frame), var(--pointer-frame)) right bottom / var(--line) var(--corner) no-repeat;
+  box-shadow: 0 0 6px color-mix(in srgb, var(--pointer-frame) 15%, transparent);
+}
+@keyframes tutor-pointer-fade {
+  from { opacity: .85; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -50%) scale(.3); }
+}
+.tutor-frame {
+  --tutor: var(--interactive-accent, #ff8c00);
+  --tutor-soft: color-mix(in srgb, var(--tutor) 40%, transparent);
+  --tutor-faint: color-mix(in srgb, var(--tutor) 12%, transparent);
+  --corner: 20px;
+  --line: 3px;
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  border-radius: 2px;
+  outline: 1px solid var(--tutor-soft);
+  background:
+    linear-gradient(var(--tutor), var(--tutor)) left top / var(--corner) var(--line) no-repeat,
+    linear-gradient(var(--tutor), var(--tutor)) left top / var(--line) var(--corner) no-repeat,
+    linear-gradient(var(--tutor), var(--tutor)) right top / var(--corner) var(--line) no-repeat,
+    linear-gradient(var(--tutor), var(--tutor)) right top / var(--line) var(--corner) no-repeat,
+    linear-gradient(var(--tutor), var(--tutor)) left bottom / var(--corner) var(--line) no-repeat,
+    linear-gradient(var(--tutor), var(--tutor)) left bottom / var(--line) var(--corner) no-repeat,
+    linear-gradient(var(--tutor), var(--tutor)) right bottom / var(--corner) var(--line) no-repeat,
+    linear-gradient(var(--tutor), var(--tutor)) right bottom / var(--line) var(--corner) no-repeat;
+  box-shadow: 0 0 14px var(--tutor-soft), inset 0 0 22px var(--tutor-faint);
+  animation:
+    tutor-lock 0.55s cubic-bezier(0.2, 0.9, 0.2, 1),
+    tutor-breathe 1.8s ease-in-out 0.55s infinite;
+}
+
+@keyframes tutor-lock {
+  from {
+    outline-offset: 28px;
+    opacity: 0;
+  }
+  to {
+    outline-offset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes tutor-breathe {
+  50% {
+    box-shadow: 0 0 24px color-mix(in srgb, var(--tutor) 65%, transparent), inset 0 0 28px color-mix(in srgb, var(--tutor) 18%, transparent);
+  }
+}

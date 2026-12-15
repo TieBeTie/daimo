@@ -1,0 +1,11 @@
+faster-whisper
+sounddevice
+numpy
+edge-tts
+keyboard
+nvidia-cublas-cu12
+nvidia-cudnn-cu12
+pystray
+pillow
+ai-edge-litert
+soundcard

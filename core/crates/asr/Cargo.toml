@@ -1,0 +1,34 @@
+[package]
+name = "asr"
+description = "Speech recognition in the core: NVIDIA Parakeet TDT 0.6B v3, its encoder on OpenVINO, features and decoder on onnxruntime"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+spawn = { path = "../spawn" }
+openvino-sys = { version = "0.9", features = ["runtime-linking"] }
+ort = "=2.0.0-rc.10"
+requant = { path = "../requant" }
+card = { path = "../card" }
+protobuf = "=3.4.0"
+ndarray = "0.16"
+rustfft = "6"
+candle-core = "0.11"
+candle-nn = "0.11"
+safetensors = "0.8"
+# the matrix kernel of candle-core, the same version
+gemm = "0.19"
+rayon = "1"
+regex.workspace = true
+serde_json = "1"
+ureq = "3"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_System_LibraryLoader"] }
+
+[features]
+cuda = ["candle-core/cuda", "candle-nn/cuda", "card/cuda"]
+
+[target.'cfg(windows)'.dev-dependencies]
+windows-sys = { version = "0.59", features = ["Win32_System_ProcessStatus", "Win32_System_Threading"] }

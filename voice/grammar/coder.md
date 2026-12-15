@@ -1,0 +1,13 @@
+call: hear.cmd.mode_coder
+[[goto: obsidian | C:/Notes/Model.canvas:#card:3]]
+[[goto: cursor | C:/Code/project | src/file.py:12]]
+[[hint: {prompt.opener_look} | {prompt.opener_yes}]]
+[[set: mode = assistant]]
+[[look]]
+[[wait]]
+[[complaint: the reply was too long]]
+[[read: memory/MEMORY.md | 1 | 40]]
+[[search: TODO | src | 1]]
+[[edit: notes.md | old line | new line]]
+[[run: cargo test]]
+[[remember: memory/MEMORY.md | old line | new line]]

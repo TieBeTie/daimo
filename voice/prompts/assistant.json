@@ -1,0 +1,10 @@
+{
+  "title": {"ru": "Ассистент", "en": "Assistant"},
+  "base": null,
+  "prompt": "assistant.txt",
+  "blocks": [{"file": "assistant-reminder.txt", "from": 0, "every": 30000}],
+  "tools": [],
+  "live_window": false,
+  "gpu_busy": false,
+  "steps": false
+}

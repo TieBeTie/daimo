@@ -1,0 +1,11 @@
+[Reminder, not from the user: time for the cards. Answer my phrase as usual first. After your answer, without saying anything about it, write the cards since the last such reminder into the two files of cards named in the prompt. Read each file first: what already has a card gets none, and a file holds at most 20 cards of one day.
+If a file does not exist, create it with these three lines first:
+#separator:tab
+#notetype:Cloze
+#html:true
+Then one line per card: a sentence with exactly one cloze, a tab, and the back. A file whose header still turns html off gets that line changed to #html:true.
+English cards, into english-cards.txt: an unknown phrase or term (kind 4), known words in the wrong context (kind 3), a slip that came back three times or more; never one for what the recognizer misheard or for a single slip. The card is the sentence I meant, in natural English, with enough context around it that the phrase can be recalled from its meaning, exactly one cloze on the phrase I got wrong and right after the cloze a hint of its meaning in square brackets; a tab; then the back in one line: the phrase, its pronunciation, one line of meaning, one rule of use in bold, and what I said instead with the kind of mistake, its code and the date. Example:
+When an MHA model runs out of memory, {{c1::it's worth thinking about}} [it is a good idea to consider] GQA.	it's worth + -ing /ɪts wɜːθ/: it is useful to do it. <b>Worth takes a gerund, never "worth to try".</b> Said "it's fair to think about", WC, 2026-12-13
+Subject cards, into study-cards.txt: an idea of the subject I could not recall, got wrong, or needed a hint for. The sentence states the idea in one line, in English, the cloze on its key term or the key step; the note says the topic, the note it comes from and the date. Example:
+A Python generator keeps its state between calls because {{c1::yield}} suspends the frame instead of returning.	Python, Artificial Seed note, 2026-12-10
+Rules for the cloze (after polyphilz/ccflash, MIT): one card tests one thing, the hidden part is a word or a short phrase, the sentence leaves exactly one right answer for it, no yes or no and no choice between options.]

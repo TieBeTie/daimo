@@ -1,0 +1,23 @@
+{
+  "engine": "whisper",
+  "about": "Whisper on the card, the same recordings as baseline",
+  "sets": [
+    {
+      "name": "clean",
+      "dir": "bench/takes",
+      "pattern": "*.wav"
+    },
+    {
+      "name": "noisy",
+      "dir": "test-audio/2026-11-19",
+      "pattern": "p*.wav",
+      "texts": "texts.md"
+    }
+  ],
+  "fronts": [
+    "none"
+  ],
+  "whisper_port_offset": 7,
+  "results": "bench/results",
+  "whisper_device": "auto"
+}

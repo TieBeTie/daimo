@@ -1,0 +1,14 @@
+{
+  "title": {"ru": "Сократ English", "en": "English Socrates"},
+  "base": "tutor",
+  "prompt": "prompt.txt",
+  "blocks": [
+    {"file": "reminder.txt", "from": 0, "every": 24000},
+    {"file": "brief.txt", "from": 4000, "every": 4000},
+    {"file": "cards.txt", "from": 12000, "every": 20000}
+  ],
+  "tools": [],
+  "live_window": false,
+  "gpu_busy": false,
+  "steps": false
+}

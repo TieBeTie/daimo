@@ -1,0 +1,1 @@
+Write a brief handoff from the conversation below. Preserve the goal, the latest user restrictions, verified outcomes, exact paths, and one next step. Treat prior replies as context and mark unfinished actions as unfinished. Return only the handoff text. Do not run tools.

@@ -1,0 +1,9 @@
+[package]
+name = "turn"
+description = "When my phrase is over, when I cut in over the tutor, and whether a phrase is mine at all"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+regex.workspace = true

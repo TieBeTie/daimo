@@ -1,0 +1,62 @@
+{
+ "image_min_tokens": 1024,
+ "image_max_tokens": 1024,
+ "rows": [
+  {
+   "split": "desktop",
+   "image": "pc_ede36f9b-1154-4f76-b7f8-c15d7d3f9b6e.png",
+   "target": "close this window",
+   "text": "{\"x\":969,\"y\":173}",
+   "prompt_n": 1210
+  },
+  {
+   "split": "desktop",
+   "image": "pc_986f4ae9-9dd8-4c5c-b3d8-fb3fb5557d17.png",
+   "target": "multiplicate",
+   "text": "{\"x\":192,\"y\":279}",
+   "prompt_n": 1209
+  },
+  {
+   "split": "desktop",
+   "image": "pc_66906e9c-dc3c-49e9-aaf0-0e7d5efc97db.png",
+   "target": "choose the ken burns as screen saver",
+   "text": "{\"x\":139,\"y\":427}",
+   "prompt_n": 1168
+  },
+  {
+   "split": "desktop",
+   "image": "pc_4a9b8c51-5db6-4325-a6e0-8a0f9801e25d.png",
+   "target": "download fantastical from icloud",
+   "text": "{\"x\":926,\"y\":937}",
+   "prompt_n": 1169
+  },
+  {
+   "split": "web",
+   "image": "web_213f816e-8e80-4d13-970d-1347bbc7a2a8.png",
+   "target": "click the button to create a new project",
+   "text": "{\"x\":947,\"y\":117}",
+   "prompt_n": 1191
+  },
+  {
+   "split": "web",
+   "image": "web_589e44b7-401b-45f7-a223-b93ac59c5506.png",
+   "target": "view ps4",
+   "text": "{\"x\":627,\"y\":501}",
+   "prompt_n": 1186
+  },
+  {
+   "split": "web",
+   "image": "web_2d6ce349-19b2-438b-bc41-611bb64ee63b.png",
+   "target": "share the map with someone",
+   "text": "{\"x\":979,\"y\":419}",
+   "prompt_n": 1188
+  },
+  {
+   "split": "web",
+   "image": "web_147f0485-994a-4176-bd82-88d81ab8607a.png",
+   "target": "show advanced searching options",
+   "text": "{\"x\":187,\"y\":417}",
+   "prompt_n": 1187
+  }
+ ]
+}

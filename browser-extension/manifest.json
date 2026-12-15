@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Daimo",
+  "version": "1.2.4",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAotB9MnA073R0EOa1ObojbiQuwaR+OV7J5g3LJeW4QeL60hhS8q1dyqd5YcdNJfDFg2WJpOPsDP38yTD+AeURmGvQ/NwLN8eUWQDck+JVpOMvWlzK7K4m2YYcqYcS/w1R9V2W2wEdah+FoeC5OZUO7NwcC5Rqd9bLcTaf5fL9gRb3rhPP173grOOoLvBKY48jrFoDWI1Acf4DA8DO2j6mGyQaS6IM3X9PTBl00esBbQRjTyRnEq8TAXrT05ISiECHmXBjK6iOzy/yo1McZtPrwod4qFt2P5Ha9s7QDqK3N+D6XNN/3SEVTRhhd4SnebA9HdnbLRr3oiUbqk7urloA0QIDAQAB",
+  "description": "Daimo: lets the voice assistant on this computer see your tabs and selection and open pages.",
+  "permissions": ["tabs", "nativeMessaging", "alarms", "scripting"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["selection.js"] }]
+}

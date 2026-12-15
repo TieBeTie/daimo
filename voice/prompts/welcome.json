@@ -1,0 +1,10 @@
+{
+  "title": {"ru": "Мастер", "en": "Setup guide"},
+  "base": null,
+  "prompt": "welcome.txt",
+  "blocks": [],
+  "tools": [],
+  "live_window": false,
+  "gpu_busy": false,
+  "steps": false
+}

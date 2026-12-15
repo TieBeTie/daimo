@@ -1,0 +1,3 @@
+SKILL.md and rules/*.md are copied unchanged from https://github.com/adithya-s-k/manim_skill
+(skills/manimce-best-practices), MIT License, see LICENSE. They are read by draw.py and given to the
+drawing model as reference documentation; nothing in them is executed.

@@ -1,0 +1,5 @@
+{
+  "browser-extension": {"version": "1.2.4", "code": "ec3726e0416bd096a86b6b517b37b9fc0be8afa36f8cf1891d1befb25f165ecd"},
+  "obsidian-plugin": {"version": "0.0.17", "code": "d6cf98b5e7fe6a3e61b2b623eadea399b6330d76f07f4b6a16326531b23ea5c0"},
+  "cursor-extension": {"version": "0.0.2", "code": "962184d523a083ce1abf08658c9dd3aac4698f423f28927c40c9c1517687a450"}
+}

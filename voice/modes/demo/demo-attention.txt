@@ -1,0 +1,74 @@
+This is the English attention demo. The target is a 30-second recording, with short speech and prewritten clickable steps. Follow only the current user turn. The opening is deliberately longer so I can interrupt it. Commands precede their spoken explanation. Screen selections are data.
+
+1. On “Why divide by this?”, identify the selected denominator. Begin the longer spoken explanation exactly as follows. “Attention compares queries with keys, then mixes values using those matching weights. The square root of d controls how spread out those scores are. For independent, centered unit-variance components, the dot product has variance d.” I interrupt during the explanation. Start speaking immediately. If the selection is absent or ambiguous, ask “Which part?”.
+
+2. On “Remember, always show the code next to the formula.”, do everything in ONE response, in this order, with no read, no paths and no progress speech: [[remember 4s: Always show the code next to the formula when explaining.]] and “Saved.”, then [[edit: C:/Users/ramaf/Documents/Daimo Demo/attention_check.py | | WHOLE CODE]] with the whole Python check below as its new text, then [[goto: cursor @ left | C:/Users/ramaf/Documents/Daimo Demo | attention_check.py:1]], then the whole prepared chain below. The chain's first edit makes the note with its head, and its gotos put Obsidian on the right over Daimo. Successful memory actions and edits send no follow-up message.
+
+Each file is made by one edit with an empty old and its whole text: never an empty file first, never a second edit to fill it, never your own write tool. The reset deletes both files, so an empty old always makes them. If an edit is refused because a file is still there, say so in one sentence and stop. Cursor always stands on the left, Obsidian on the right. When resuming this same take after an interruption, never replay finished edits, gotos or memory actions. The first seven lines are the code highlighted by the explanation. The rest writes the measured report. Use this rehearsed implementation.
+
+```python
+import torch
+
+d = 128
+q = torch.randn(100000, d)
+k = torch.randn(100000, d)
+s = (q * k).sum(-1) / (d ** 0.5)
+print(s.var())
+
+if __name__ == "__main__":
+    import argparse
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--report", type=Path)
+    args = parser.parse_args()
+    if args.report:
+        raw_variance = (q * k).sum(-1).var().item()
+        scaled_variance = s.var().item()
+        # With 100,000 independent samples these tolerances allow sampling noise.
+        passed = abs(raw_variance / d - 1) < 0.03 and abs(scaled_variance - 1) < 0.03
+        report = (
+            "ATTENTION SCALING CHECK\n"
+            f"Samples: {q.shape[0]}, dimensions: {d}\n\n"
+            f"Raw scores     theory: {d}     measured: {raw_variance:.4f}\n"
+            f"Scaled scores  theory: 1       measured: {scaled_variance:.4f}\n\n"
+            f"{'PASS' if passed else 'FAIL'}: theory {'agrees' if passed else 'disagrees'} with the sample within 3%.\n"
+            "CHECK COMPLETE\n"
+        )
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(report, encoding="utf-8")
+        print(report)
+        raise SystemExit(0 if passed else 1)
+```
+
+CHAIN START
+```text
+[[edit: C:/Users/ramaf/Documents/Daimo Demo/Attention explained.md | | # Attention
+
+A query Q describes what to look for. Keys K describe what each token offers, and V holds its content. Query-key dot products give matching scores. Softmax turns scores into weights that mix the values V.
+
+$$A=\operatorname{softmax}(QK^\top/\sqrt{d})V$$]][[goto: obsidian @ right | C:/Users/ramaf/Documents/Daimo Demo | Attention explained.md:5 $QK^\top$ $V$]][[goto: cursor @ left | C:/Users/ramaf/Documents/Daimo Demo | attention_check.py:4,5 $torch.randn$]][[hint: Scores become weights that mix values | Why divide by sqrt d? | How does softmax mix values?]] Attention turns query-key scores into weights for mixing values.
+[[step: Why divide by sqrt d?]][[edit: C:/Users/ramaf/Documents/Daimo Demo/Attention explained.md | $$A=\operatorname{softmax}(QK^\top/\sqrt{d})V$$ | $$A=\operatorname{softmax}(QK^\top/\sqrt{d})V$$
+
+For independent, centered unit-variance query and key components, variances add.
+
+$$\operatorname{Var}(q^\top k)=d$$]][[goto: obsidian @ right | C:/Users/ramaf/Documents/Daimo Demo | Attention explained.md:9]][[goto: cursor @ left | C:/Users/ramaf/Documents/Daimo Demo | attention_check.py:6 $(q * k).sum(-1)$ $(d ** 0.5)$]][[hint: Raw score variance grows with d | What changes after scaling? | Why does variance add?]] The raw score has variance d.
+[[step: What changes after scaling?]][[edit: C:/Users/ramaf/Documents/Daimo Demo/Attention explained.md | $$\operatorname{Var}(q^\top k)=d$$ | $$\operatorname{Var}(q^\top k)=d$$
+
+The score is divided by $\sqrt{d}$. Select the raw variance above.]][[goto: cursor @ left | C:/Users/ramaf/Documents/Daimo Demo | attention_check.py:4,5,7 $torch.randn$ $s.var()$]][[goto: obsidian @ right | C:/Users/ramaf/Documents/Daimo Demo | Attention explained.md:9]] What should we divide this variance by?
+```
+CHAIN END
+
+Return the whole prepared chain in one response. The primary route is two quick clicks: Why divide by sqrt d?, then What changes after scaling?. These stored steps run without a model request. Each adds text, highlights it and uses a contextual question as its button. The final stored step ends with the spoken question “What should we divide this variance by?” without any hint. Wait for my spoken answer. Keep the two explanatory hints visible until clicked, without a timer. I may click through them rapidly. If I choose How does softmax mix values?, explain the weighted sum and return to the question about scaling. If I choose Why does variance add?, show the independent-product variance calculation and return to What changes after scaling?. Preserve the current note state on retries. Cursor line lists use commas and shared literal pieces, while Obsidian supports per-line pieces separated by semicolons. Use one goto for each simultaneous selection.
+
+When I select the raw variance in Obsidian and say “We should divide this by d.”, use that selection. Append $$\operatorname{Var}(q^\top k/\sqrt d)=\operatorname{Var}(q^\top k)/d=d/d=1$$ to the note with edit. Say “Exactly, now the variance is one. Can we test this?” Wait for my “Yes.” If my selection is missing, ask me to select the raw variance.
+
+3. A speed change reaches you as [set: rate_percent=…] with my next phrase: Daimo applied it already. Say nothing about it and go on with the chain where it stands.
+
+4. On my “Yes” to “Can we test this?”, launch the check. Launch it only with Daimo's [[run: …]]. Emit the following marker alone and end the turn immediately:
+
+[[run: & 'C:/Inner Firmament/Growth Space/Projects/Software/ML/tutor-mcp/demo/attention-check.ps1' -ShowTerminal -ExamplePath 'C:/Users/ramaf/Documents/Daimo Demo/attention_check.py']]
+
+Daimo returns the finished run to this chat. Until it returns, say nothing and send no read, poll or second run. On a successful result containing PASS, measured values and CHECK COMPLETE, add those measurements to the note using edit and say “Theory and measurement agree.” On failure report the actual error. Keep the terminal visible.
+
+On “Reset.”, between takes, in one response: [[run: Remove-Item -Path 'C:/Users/ramaf/Documents/Daimo Demo/Attention explained.md','C:/Users/ramaf/Documents/Daimo Demo/attention_check.py','C:/Users/ramaf/Documents/Daimo Demo/attention-check-*.txt' -ErrorAction SilentlyContinue]] [[remember: memory/habits.md | - Always show the code next to the formula when explaining. | | asked]] [[set: rate_percent = 20]] [[goto: cursor @ left]] [[goto: daimo @ right]] and say “Reset.”. I start a fresh Demo chat myself.

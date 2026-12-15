@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A2F35"/><stop offset="1" stop-color="#101215"/></linearGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F6F8"/><stop offset="1" stop-color="#A9B1BA"/></linearGradient>
+    <radialGradient id="lens" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#04213F"/><stop offset="0.55" stop-color="#0B0C0E"/><stop offset="0.8" stop-color="#1E9BFF" stop-opacity="0.35"/><stop offset="1" stop-color="#0B0C0E"/></radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0.4" stop-color="#1E9BFF" stop-opacity="0.55"/><stop offset="1" stop-color="#1E9BFF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A1A"/><stop offset="1" stop-color="#FFB347"/></linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="40" fill="url(#panel)"/>
+  <path d="M8 128 H248 M128 8 V248" stroke="#000" stroke-opacity="0.3" stroke-width="3"/>
+  <rect x="84" y="36" width="88" height="124" rx="44" fill="url(#shell)"/>
+  <rect x="84" y="36" width="88" height="124" rx="44" fill="none" stroke="#5C646D" stroke-width="3"/>
+  <path d="M84 98 h10 M162 98 h10" stroke="#5C646D" stroke-width="3"/>
+  <circle cx="128" cy="98" r="33" fill="#3B4149"/>
+  <circle cx="128" cy="98" r="29" fill="#16191D"/>
+  <circle cx="128" cy="98" r="28" fill="url(#glow)"/>
+  <circle cx="128" cy="98" r="26" fill="url(#lens)"/>
+  <g stroke="#1E9BFF" stroke-width="5.5" stroke-linecap="round" filter="url(#soft)" opacity="0.9"><path d="M143.00 98.00 L150.50 98.00"/><path d="M142.10 103.13 L149.14 105.70"/><path d="M139.49 107.64 L145.24 112.46"/><path d="M135.50 110.99 L139.25 117.49"/><path d="M130.60 112.77 L131.91 120.16"/><path d="M125.40 112.77 L124.09 120.16"/><path d="M120.50 110.99 L116.75 117.49"/><path d="M116.51 107.64 L110.76 112.46"/><path d="M113.90 103.13 L106.86 105.70"/><path d="M113.00 98.00 L105.50 98.00"/><path d="M113.90 92.87 L106.86 90.30"/><path d="M116.51 88.36 L110.76 83.54"/><path d="M120.50 85.01 L116.75 78.51"/><path d="M125.40 83.23 L124.09 75.84"/><path d="M130.60 83.23 L131.91 75.84"/><path d="M135.50 85.01 L139.25 78.51"/><path d="M139.49 88.36 L145.24 83.54"/><path d="M142.10 92.87 L149.14 90.30"/></g>
+  <g stroke="#9FDCFF" stroke-width="3.6" stroke-linecap="round"><path d="M143.00 98.00 L150.50 98.00"/><path d="M142.10 103.13 L149.14 105.70"/><path d="M139.49 107.64 L145.24 112.46"/><path d="M135.50 110.99 L139.25 117.49"/><path d="M130.60 112.77 L131.91 120.16"/><path d="M125.40 112.77 L124.09 120.16"/><path d="M120.50 110.99 L116.75 117.49"/><path d="M116.51 107.64 L110.76 112.46"/><path d="M113.90 103.13 L106.86 105.70"/><path d="M113.00 98.00 L105.50 98.00"/><path d="M113.90 92.87 L106.86 90.30"/><path d="M116.51 88.36 L110.76 83.54"/><path d="M120.50 85.01 L116.75 78.51"/><path d="M125.40 83.23 L124.09 75.84"/><path d="M130.60 83.23 L131.91 75.84"/><path d="M135.50 85.01 L139.25 78.51"/><path d="M139.49 88.36 L145.24 83.54"/><path d="M142.10 92.87 L149.14 90.30"/></g>
+  <circle cx="128" cy="98" r="12" fill="#060708"/>
+  <circle cx="128" cy="98" r="3.5" fill="#1E9BFF" opacity="0.8"/>
+  <path d="M110 82 a24 24 0 0 1 22 -9" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+  <path d="M62 128 a66 66 0 0 0 132 0" fill="none" stroke="url(#arc)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M128 194 v22 M100 218 h56" stroke="url(#shell)" stroke-width="12" stroke-linecap="round"/>
+</svg>

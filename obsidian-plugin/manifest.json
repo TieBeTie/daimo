@@ -1,0 +1,9 @@
+{
+  "id": "tutor-active-tab",
+  "name": "Tutor Active Tab",
+  "version": "0.0.17",
+  "minAppVersion": "1.0.0",
+  "description": "Reports the active note, cursor line and selection to ~/.tutor-mcp/active.json for the local tutor MCP server.",
+  "author": "local",
+  "isDesktopOnly": true
+}

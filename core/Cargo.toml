@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.44"
+publish = false
+
+[workspace.dependencies]
+regex = "1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+

@@ -1,0 +1,10 @@
+{
+  "about": "Recognition of my recordings by Parakeet on candle, its weights from safetensors, on the processor",
+  "engine": "parakeet-candle",
+  "parakeet_candle": {"model": "models/parakeet-tdt-0.6b-v3-int8", "device": "cpu"},
+  "sets": [
+    {"name": "clean", "dir": "bench/takes", "pattern": "*.wav"},
+    {"name": "noisy", "dir": "test-audio/2026-11-19", "pattern": "p*.wav", "texts": "texts.md"}
+  ],
+  "results": "bench/results"
+}

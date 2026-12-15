@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.vsix
+*.log
+connector-url.txt
+demo/*.md
+!demo/Attention scale.md
+!demo/ELBO.md
+!demo/Inequality.md
+voice/sounds/ss2/
+voice/sessions/
+voice/recordings/
+voice/complaints/
+voice/sounds/cache/
+voice/memory/candidates.md
+voice/memory/welcome/
+voice/models/faster-whisper-large-v3-turbo/
+voice/bench/takes/
+voice/models/parakeet-tdt-0.6b-v3-int8/
+voice/models/
+
+core/target*/
+voice/test-audio/
+voice/bench/cache/

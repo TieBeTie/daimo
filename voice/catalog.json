@@ -1,0 +1,461 @@
+{
+  "base_url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/",
+  "ear": [
+    {"id": "parakeet", "label": "Parakeet (CPU)", "engine": "parakeet", "files": "models/parakeet-tdt-0.6b-v3-int8", "cache": "openvino-cache-rs"},
+    {"id": "whisper", "label": "Whisper (GPU)", "engine": "whisper", "files": "models/whisper-cpp", "cache": "cuda-cache/whisper"}
+  ],
+  "mouth": [
+    {"id": "microsoft", "label": "Microsoft", "engine": "edge"},
+    {"id": "silero", "label": "Silero v5", "engine": "silero", "files": "models/silero-v5-ru", "voices": ["kseniya", "baya", "xenia", "aidar", "eugene"]}
+  ],
+  "eye": [
+    {"id": "holo-3.1-0.8b", "label": "Holo 3.1 0.8B", "engine": "holo", "files": "models/holo-3.1-0.8b"}
+  ],
+  "modes": [],
+  "files": [
+    {
+      "path": "models/parakeet-tdt-0.6b-v3-int8/config.json",
+      "size": 97,
+      "sha256": "666903c76b9798caf2c210afd4f6cd60b08a8dbf9800ec8d7a3bc0d2148ac466",
+      "url": "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/main/config.json"
+    },
+    {
+      "path": "models/parakeet-tdt-0.6b-v3-int8/decoder_joint-model.int8.onnx",
+      "size": 18202004,
+      "sha256": "eea7483ee3d1a30375daedc8ed83e3960c91b098812127a0d99d1c8977667a70",
+      "url": "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/main/decoder_joint-model.int8.onnx"
+    },
+    {
+      "path": "models/parakeet-tdt-0.6b-v3-int8/encoder-model.int8.onnx",
+      "size": 652183999,
+      "sha256": "6139d2fa7e1b086097b277c7149725edbab89cc7c7ae64b23c741be4055aff09",
+      "url": "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/main/encoder-model.int8.onnx"
+    },
+    {
+      "path": "models/parakeet-tdt-0.6b-v3-int8/nemo128.onnx",
+      "size": 138824,
+      "sha256": "5b4a84c52eeaa615dc46d781cc7e4598f9b432184831d57493c48adcd01371a9",
+      "url": "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/main/nemo128.onnx"
+    },
+    {
+      "path": "models/parakeet-tdt-0.6b-v3-int8/vocab.txt",
+      "size": 93939,
+      "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--parakeet-tdt-0.6b-v3-int8--vocab.txt"
+    },
+    {
+      "path": "models/smart-turn-v3/smart-turn-v3.2-cpu.onnx",
+      "size": 8679182,
+      "sha256": "2bb026316b14a660486a75b1733cd3fbab8c2fd0314dc9af7be49f8cca967e4f",
+      "url": "https://huggingface.co/pipecat-ai/smart-turn-v3/resolve/f766f81d3cfdf7737ac64aad813d91bbfd56bf93/smart-turn-v3.2-cpu.onnx"
+    },
+    {
+      "path": "models/whisper-cpp/bin/Release/cublas64_12.dll",
+      "size": 100033536,
+      "sha256": "e40202fe4223c1cd2d2dce7beec59e1ed61c7801bd827309183be9b50e358f4c",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--whisper-cpp--bin--Release--cublas64_12.dll"
+    },
+    {
+      "path": "models/whisper-cpp/bin/Release/cublasLt64_12.dll",
+      "size": 473551360,
+      "sha256": "2a896460bef60ed57ef32b0875812f355a6984e671d638bb632f5e8c1d7a831f",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--whisper-cpp--bin--Release--cublasLt64_12.dll"
+    },
+    {
+      "path": "models/whisper-cpp/bin/Release/cudart64_12.dll",
+      "size": 553984,
+      "sha256": "d28e42265da7462162a54da6b7a99ea4fa2caf8139d862bb500db875d0b32dfc",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--whisper-cpp--bin--Release--cudart64_12.dll"
+    },
+    {
+      "path": "models/whisper-cpp/bin/Release/ggml-base.dll",
+      "size": 677376,
+      "sha256": "c1913240deccc0e3129b10c9fa1abca72a3cd26dc613329b90e936eab95e486e",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--whisper-cpp--bin--Release--ggml-base.dll"
+    },
+    {
+      "path": "models/whisper-cpp/bin/Release/ggml-cpu-alderlake.dll",
+      "size": 1004544,
+      "sha256": "425d2501d54b143e980f2b36a3457d2da6a7a6087e31c4ed012587fc5614a238",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--whisper-cpp--bin--Release--ggml-cpu-alderlake.dll"
+    },
+    {
+      "path": "models/whisper-cpp/bin/Release/ggml-cpu-cannonlake.dll",
+      "size": 1047040,
+      "sha256": "883c4cc45121823621ab284d0d5d4749f60aa3961ad30bf5faafaacd07ebd82f",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--whisper-cpp--bin--Release--ggml-cpu-cannonlake.dll"
+    },
+    {
+      "path": "models/whisper-cpp/bin/Release/ggml-cpu-cascadelake.dll",
+      "size": 1045504,
+      "sha256": "5d7873ecee4195b04be94b3844c5463fbaae794207abd4cd5d16538fa8f72d97",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--whisper-cpp--bin--Release--ggml-cpu-cascadelake.dll"
+    },
+    {
+      "path": "models/whisper-cpp/bin/Release/ggml-cpu-haswell.dll",
+      "size": 1005568,
+      "sha256": "51fdc42862b5d928e098ffac393b0bfb26a889ac794e5194bf44eb14d503b9c5",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--whisper-cpp--bin--Release--ggml-cpu-haswell.dll"
+    },
+    {
+      "path": "models/whisper-cpp/bin/Release/ggml-cpu-icelake.dll",
+      "size": 1045504,
+      "sha256": "f058b6a05fc5f0db3bbc0f0c699d4d9b1d98e4d7bb4a2b6bdc7cd85171a90b5c",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--whisper-cpp--bin--Release--ggml-cpu-icelake.dll"
+    },
+    {
+      "path": "models/whisper-cpp/bin/Release/ggml-cpu-sandybridge.dll",
+      "size": 1001472,
+      "sha256": "33824adeabfaef0c7daea1e7c1dd754488a52a225a4f2386deb5ba9a419c60ce",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--whisper-cpp--bin--Release--ggml-cpu-sandybridge.dll"
+    },
+    {
+      "path": "models/whisper-cpp/bin/Release/ggml-cpu-skylakex.dll",
+      "size": 1047040,
+      "sha256": "2f5e7687e5a014b2b6c5a1eaca243be4ca9d77910f5cb956c20343cdf4749903",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--whisper-cpp--bin--Release--ggml-cpu-skylakex.dll"
+    },
+    {
+      "path": "models/whisper-cpp/bin/Release/ggml-cpu-sse42.dll",
+      "size": 838656,
+      "sha256": "bffa72877d666493dfbed2e28667c90f06177a537b0d119580bbe55c18e6ea1e",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--whisper-cpp--bin--Release--ggml-cpu-sse42.dll"
+    },
+    {
+      "path": "models/whisper-cpp/bin/Release/ggml-cpu-x64.dll",
+      "size": 839168,
+      "sha256": "9ae1c396a439e2d060dc779199434a47944ec08d5f973b98a4babee43499965e",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--whisper-cpp--bin--Release--ggml-cpu-x64.dll"
+    },
+    {
+      "path": "models/whisper-cpp/bin/Release/ggml-cuda.dll",
+      "size": 569981440,
+      "sha256": "e728ca1baad3ce9cee8b1e96fdc4d7e033ba558ef219c7e4594b007e32570ccc",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--whisper-cpp--bin--Release--ggml-cuda.dll"
+    },
+    {
+      "path": "models/whisper-cpp/bin/Release/ggml.dll",
+      "size": 60928,
+      "sha256": "3f1e7f8deb26a37b44280e9b0286e4061b5a582484beb3002e13f8cb7bde219b",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--whisper-cpp--bin--Release--ggml.dll"
+    },
+    {
+      "path": "models/whisper-cpp/bin/Release/nvrtc-builtins64_124.dll",
+      "size": 5367808,
+      "sha256": "79888dba26c51475ea21fc7b47d2b9dd5b1ffaecc8e5ea22a49fa5f5a722eb43",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--whisper-cpp--bin--Release--nvrtc-builtins64_124.dll"
+    },
+    {
+      "path": "models/whisper-cpp/bin/Release/nvrtc64_120_0.dll",
+      "size": 44738048,
+      "sha256": "3aa3cd8aa10437e212760c0e1ed730807811ec3bc330216dbfde4b26211d2243",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--whisper-cpp--bin--Release--nvrtc64_120_0.dll"
+    },
+    {
+      "path": "models/whisper-cpp/bin/Release/parakeet.dll",
+      "size": 571904,
+      "sha256": "5b541fcfba4004b76218ab1c951ea2cc7ae63b9ae9c8967c6b8ed5e5ad9f959a",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--whisper-cpp--bin--Release--parakeet.dll"
+    },
+    {
+      "path": "models/whisper-cpp/bin/Release/whisper-server.exe",
+      "size": 728576,
+      "sha256": "77f90f930174702b45e546ffad6b1bbc1226b566775f291237a44e713a80b924",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--whisper-cpp--bin--Release--whisper-server.exe"
+    },
+    {
+      "path": "models/whisper-cpp/bin/Release/whisper.dll",
+      "size": 1312256,
+      "sha256": "ef910400009cbb62ae3dbd115a080bfb039f8138eac3785bb657effdfc235dc2",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--whisper-cpp--bin--Release--whisper.dll"
+    },
+    {
+      "path": "models/whisper-cpp/ggml-large-v3-turbo.bin",
+      "size": 1624555275,
+      "sha256": "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69",
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo.bin"
+    },
+    {
+      "path": "models/silero-v5-ru/accentor.safetensors",
+      "size": 8244620,
+      "sha256": "f449b315e310cfa565136a01f12d9c5477d4fa711d7ce919460f35422b5ee0cb",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--silero-v5-ru--accentor.safetensors"
+    },
+    {
+      "path": "models/silero-v5-ru/acoustic.safetensors",
+      "size": 91338104,
+      "sha256": "6410cc4468f5e1bd1814050cfd941336467569ae3cd9c19108036c47727a9c7b",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--silero-v5-ru--acoustic.safetensors"
+    },
+    {
+      "path": "models/silero-v5-ru/bert_vocab.txt",
+      "size": 1164512,
+      "sha256": "e2f6eb639d58a270c76707167c43a2ecae956d17644360b031c69af2f54c71b0",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--silero-v5-ru--bert_vocab.txt"
+    },
+    {
+      "path": "models/silero-v5-ru/config.json",
+      "size": 2219,
+      "sha256": "d797a70cf8d58deec28eefd1880584eb12d7aa5ade469d07c4f577ecc9d01be6",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--silero-v5-ru--config.json"
+    },
+    {
+      "path": "models/silero-v5-ru/exceptions.tsv",
+      "size": 461275,
+      "sha256": "34a9208aacf500201034a713012190bc8a8d82be8056c8005adb7f80593da0c1",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--silero-v5-ru--exceptions.tsv"
+    },
+    {
+      "path": "models/silero-v5-ru/homodict.json",
+      "size": 118641,
+      "sha256": "edf133d2c7c1bc5d3d423be7d4cc7b3fb1e2af99ee67e1051c8f90b378d14eac",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--silero-v5-ru--homodict.json"
+    },
+    {
+      "path": "models/silero-v5-ru/homosolver.safetensors",
+      "size": 117458260,
+      "sha256": "7c69c8e8eefe8aa2ed16a74032ff2ec9fca581573e4da1195742946ede3c104d",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--silero-v5-ru--homosolver.safetensors"
+    },
+    {
+      "path": "models/silero-v5-ru/istft_window.safetensors",
+      "size": 9680,
+      "sha256": "3287d860801668979fb8f2bb10736fbae2c8e273b50c5220f75c903050b5177d",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--silero-v5-ru--istft_window.safetensors"
+    },
+    {
+      "path": "models/silero-v5-ru/ngrams.txt",
+      "size": 1214025,
+      "sha256": "49949f5ceee6c0a4a35849b1e6ebf1d64761e6dbfc5e2c21672f7aaba836c881",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--silero-v5-ru--ngrams.txt"
+    },
+    {
+      "path": "models/speaker/3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx",
+      "size": 28281164,
+      "sha256": "aa3cfc16963a10586a9393f5035d6d6b57e98d358b347f80c2a30bf4f00ceba2",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--speaker--3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx"
+    },
+    {
+      "path": "models/phonon-31m-en/LICENSE",
+      "size": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--phonon-31m-en--LICENSE"
+    },
+    {
+      "path": "models/phonon-31m-en/config.json",
+      "size": 4634,
+      "sha256": "b5d0f88353638370d94035b7d73d7d6577c0554d78f8d7ecfd40490aae39ae85",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--phonon-31m-en--config.json"
+    },
+    {
+      "path": "models/phonon-31m-en/default-voice.safetensors",
+      "size": 256136,
+      "sha256": "dc537478eaadc1a5257fcda2e3501ab81e14c111a5d95a5838f350db2afd0f1a",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--phonon-31m-en--default-voice.safetensors"
+    },
+    {
+      "path": "models/phonon-31m-en/model.q8.gguf",
+      "size": 64512352,
+      "sha256": "a7d9aad2cd6dc66473f24a08bc6d2939030ef4d751ef82349361fbef3272dbae",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--phonon-31m-en--model.q8.gguf"
+    },
+    {
+      "path": "models/phonon-31m-en/tokenizer.json",
+      "size": 277967,
+      "sha256": "691a00068fa7b989f2f3e5ae5daa2d1a5bb319f2d5360deafcfb19a8bb6e7936",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--phonon-31m-en--tokenizer.json"
+    },
+    {
+      "path": "models/phonon-31m-en/voices/Zoey.safetensors",
+      "size": 256136,
+      "sha256": "97c7f8c253413574406ab80dd23f49c3ebb2517163b00a9bf86b9c4cf43e7e23",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--phonon-31m-en--voices--Zoey.safetensors"
+    },
+    {
+      "path": "models/dtln_aec/LICENSE",
+      "size": 1075,
+      "sha256": "aa95acd8c8a7341bfcdb2823694dcbb27a2a4143e860bb52db1ff0f29c85e5a1",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--dtln_aec--LICENSE"
+    },
+    {
+      "path": "models/dtln_aec/dtln_aec_128_1.tflite",
+      "size": 1996600,
+      "sha256": "8d241b3a732af8ca140b2e30043e56a6c3c7800c46e22c26f4eea2f70974ad1e",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--dtln_aec--dtln_aec_128_1.tflite"
+    },
+    {
+      "path": "models/dtln_aec/dtln_aec_128_2.tflite",
+      "size": 5277012,
+      "sha256": "350bb01a1152ae3cabe09fe5e868ef2f7d8b988a9f22aae44f140195f6493126",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-v1/models--dtln_aec--dtln_aec_128_2.tflite"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/holo-3.1-0.8b-q8_0.gguf",
+      "size": 1082013376,
+      "sha256": "1f06f8b89e67c0fc3629a99f2c878313421b431050f56238baf5fcb19b38ee58",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-3.1-0.8b-q8_0.gguf"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/holo-3.1-0.8b-mmproj-f16.gguf",
+      "size": 204986656,
+      "sha256": "f021d3dffdfac3559689777465b90e56bbed9a1bbb91912db2b12e9cd1e1176c",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-3.1-0.8b-mmproj-f16.gguf"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/holo.json",
+      "size": 954,
+      "sha256": "3a931411e1343e2393c4c0017ad25f56c97e071b5f04c5ad7deb6ef1d7f30b5e",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo.json"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/LICENSE-LLVM-OpenMP",
+      "size": 19741,
+      "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-LICENSE-LLVM-OpenMP"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/LICENSE-llama.cpp",
+      "size": 1099,
+      "sha256": "bcd8ec749126d45cb06737d0690295d73df4b6e7e194205bcf91190368f27285",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-LICENSE-llama.cpp"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/cublas64_12.dll",
+      "size": 100033536,
+      "sha256": "e40202fe4223c1cd2d2dce7beec59e1ed61c7801bd827309183be9b50e358f4c",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-cublas64_12.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/cublasLt64_12.dll",
+      "size": 473551360,
+      "sha256": "2a896460bef60ed57ef32b0875812f355a6984e671d638bb632f5e8c1d7a831f",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-cublasLt64_12.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/cudart64_12.dll",
+      "size": 553984,
+      "sha256": "d28e42265da7462162a54da6b7a99ea4fa2caf8139d862bb500db875d0b32dfc",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-cudart64_12.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/ggml-base.dll",
+      "size": 857600,
+      "sha256": "98b61e5f1fa447c1805d7599ab1ddcccd70251c82079d5c3f27f7fbef0a7cac9",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-ggml-base.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/ggml-cpu-alderlake.dll",
+      "size": 1521664,
+      "sha256": "a549250affa980778027b7111c26324e6e68e53caf3c57ca28e32f6b97c07686",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-ggml-cpu-alderlake.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/ggml-cpu-cannonlake.dll",
+      "size": 1756672,
+      "sha256": "906ba35ce7df2ab5b47a387229c1ebc69caaf5d1d025ddcdf8f8abeac6dd5740",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-ggml-cpu-cannonlake.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/ggml-cpu-cascadelake.dll",
+      "size": 1726464,
+      "sha256": "b8d527157d9e842aba89430868cd6b6d27b24cc2a6d30fdf56cba7761ef214ba",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-ggml-cpu-cascadelake.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/ggml-cpu-cooperlake.dll",
+      "size": 1735168,
+      "sha256": "a1c0213789442dcf66f43755a73bcbc42354adef2a545de2b5fb38c2d9c0c508",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-ggml-cpu-cooperlake.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/ggml-cpu-haswell.dll",
+      "size": 1528320,
+      "sha256": "e1be941ade1082d8b04b3aedc382348d9be19ce0d21f505c12596bc9d200670d",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-ggml-cpu-haswell.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/ggml-cpu-icelake.dll",
+      "size": 1735168,
+      "sha256": "94ec674c20a8cae73b556791fdcf557a9d801de0c7575c51a1dc92c2e057050a",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-ggml-cpu-icelake.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/ggml-cpu-ivybridge.dll",
+      "size": 1393664,
+      "sha256": "0ad30830ba11692cbc985875037a1600b892aec90380782e71430f5c3157e17f",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-ggml-cpu-ivybridge.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/ggml-cpu-piledriver.dll",
+      "size": 1389056,
+      "sha256": "b6904559a6e1cd644557bd0e6047aa88f1fa3105c9de74c058461e6929f00aac",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-ggml-cpu-piledriver.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/ggml-cpu-sandybridge.dll",
+      "size": 1364992,
+      "sha256": "6ca06a8b28d010af5880e3ee9f7214974281b79f94de7aaf562ac5ca3d602fd5",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-ggml-cpu-sandybridge.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/ggml-cpu-sapphirerapids.dll",
+      "size": 2013696,
+      "sha256": "8e24c7977d6252b2271c9f27c286817241546c9654d4d60020d470fd8fbedb5c",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-ggml-cpu-sapphirerapids.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/ggml-cpu-skylakex.dll",
+      "size": 1747968,
+      "sha256": "cae807d6d236aa286a7a4f1a6f8a411c4774561d2f3057308fd47d16d6d70acf",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-ggml-cpu-skylakex.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/ggml-cpu-sse42.dll",
+      "size": 988160,
+      "sha256": "20529e3d659ec44e8edb0f577788e6f264d04a35a17b7bbafd0ecf8f583079f1",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-ggml-cpu-sse42.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/ggml-cpu-x64.dll",
+      "size": 979968,
+      "sha256": "fd4957f8306ae6fbf67282a1cad9ba0cd9a74630e7763f1296a85d8931e7bfa8",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-ggml-cpu-x64.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/ggml-cpu-zen4.dll",
+      "size": 1743872,
+      "sha256": "b64fe9d85be2c679e486901a8149afee27fbbaa636b49f540908c91d5f3c30bc",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-ggml-cpu-zen4.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/ggml-cuda.dll",
+      "size": 815746560,
+      "sha256": "7004162334c173f78375801ef0ad1bc2ab1d9abdc143bef66d7c01cd1464a8df",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-ggml-cuda.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/ggml.dll",
+      "size": 78848,
+      "sha256": "5287c4d70ff6b95af6fa4404657f4ecd703090b22d37edf84c3cb03860239a55",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-ggml.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/libomp.dll",
+      "size": 856064,
+      "sha256": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-libomp.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/llama.dll",
+      "size": 4367872,
+      "sha256": "487bdf111f932819f892907f4b66c0dac21a4bb8380374ed1f42b931cecd10c2",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-llama.dll"
+    },
+    {
+      "path": "models/holo-3.1-0.8b/bin/mtmd.dll",
+      "size": 3096064,
+      "sha256": "6567296e0f8560075027600ba4c76231148f07d2bcc4d29941b0c12c099bde88",
+      "url": "https://github.com/TieBeTie/daimo/releases/download/models-holo-1/holo-bin-mtmd.dll"
+    }
+  ]
+}

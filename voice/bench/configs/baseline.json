@@ -1,0 +1,11 @@
+{
+  "engine": "whisper",
+  "about": "Recognition of my recordings as they are, by the tutor's Whisper",
+  "sets": [
+    {"name": "clean", "dir": "bench/takes", "pattern": "*.wav"},
+    {"name": "noisy", "dir": "test-audio/2026-11-19", "pattern": "p*.wav", "texts": "texts.md"}
+  ],
+  "fronts": ["none"],
+  "whisper_port_offset": 7,
+  "results": "bench/results"
+}

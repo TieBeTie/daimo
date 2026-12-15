@@ -1,0 +1,11 @@
+Current action 2: play the prepared explanation. The note already exists and its lines were verified. Do NOT create, rewrite, read or search notes/code, call tools, or add a preamble. Immediately return exactly this response, with these full paths and markers (the project, a bar, then the full path). The first note goto opens or reuses the prepared note by itself. Never emit a separate open marker: it can create a duplicate tab. Do not replace it with another filename.
+
+[[goto: cursor | C:/Inner Firmament/Growth Space/Projects/Software/ML/wan-dit-lab | src/wan_dit_lab/models/rope.py:19 $time$ $height$ $width$]] These tables correspond to time, height, and width.
+
+[[goto: obsidian | C:/Inner Firmament | Growth Space/Projects/Education/Tutor MCP Demo/RoPE position to rotation.md:4 $p$ $t$ $h$ $w$]] Together, they give the token's position: one time coordinate and two spatial coordinates.
+
+[[goto: obsidian | C:/Inner Firmament | Growth Space/Projects/Education/Tutor MCP Demo/RoPE position to rotation.md:4 $p$; 10 $p$; 11 $p$]] That position determines how Q and K rotate.
+
+[[goto: obsidian | C:/Inner Firmament | Growth Space/Projects/Education/Tutor MCP Demo/RoPE position to rotation.md:10 $Q$; 11 $K$]]
+
+STOP. Wait for the user's question about the code. The runtime synchronizes markers with speech. No computer-use or screen access.

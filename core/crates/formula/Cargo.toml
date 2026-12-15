@@ -1,0 +1,18 @@
+[package]
+name = "formula"
+description = "Formula recognition in the core: Texo (20M, image to LaTeX) on the video card through onnxruntime (CUDA, TensorRT optional), without Python"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+ort = { version = "=2.0.0-rc.10", features = ["cuda", "tensorrt"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde_json = "1"
+card = { path = "../card" }
+candle-core = "0.11"
+candle-nn = "0.11"
+
+[features]
+# the candle engine on the NVIDIA card (provider "candle"); without it the crate runs on onnxruntime
+cuda = ["candle-core/cuda", "candle-nn/cuda", "card/cuda"]

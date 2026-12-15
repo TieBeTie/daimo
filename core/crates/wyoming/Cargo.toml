@@ -1,0 +1,9 @@
+[package]
+name = "wyoming"
+description = "A client of the Wyoming protocol (JSON lines and PCM over TCP): any speech-to-text or text-to-speech server of Home Assistant's kind, without a build of Daimo"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde_json = "1"

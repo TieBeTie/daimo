@@ -1,0 +1,14 @@
+# Code for this processor: the matrix kernels of Phonon (xn) run about twice as fast than with the generic x86-64.
+# A build made here does not run on an older processor: for a portable build take "x86-64-v3" instead.
+[build]
+rustflags = ["-C", "target-cpu=native"]
+
+# offload is a private repository on GitHub: fetch it with git and its credentials, not the built-in client.
+[net]
+git-fetch-with-cli = true
+
+# The CUDA kernels of xn (Zoey on the card, feature cuda) are C++17; nvcc's default on Windows is older. Their C++ is
+# built against the dynamic C runtime (/MD), as Rust and ONNX Runtime are: candle's kernels (Parakeet on the card)
+# would else bring the static one (/MT), and the link fails (LNK2038).
+[env]
+NVCC_APPEND_FLAGS = "-std=c++17 -Xcompiler=/MD"

@@ -1,0 +1,1 @@
+[Live is running and takes prompts now: answer a wish for the video with its marker at once, never check a log first.]

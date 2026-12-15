@@ -1,0 +1,10 @@
+{
+  "title": {"ru": "Демо", "en": "Demo"},
+  "base": "assistant",
+  "prompt": "prompt.txt",
+  "blocks": [{"file": "reminder.txt", "from": 0, "every": 20000}],
+  "tools": ["read", "run", "edit"],
+  "live_window": false,
+  "gpu_busy": true,
+  "steps": true
+}

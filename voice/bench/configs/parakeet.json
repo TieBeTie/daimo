@@ -1,0 +1,10 @@
+{
+  "about": "Recognition of my recordings as they are, by the tutor's Parakeet on the processor: the reference before its weights leave ONNX",
+  "engine": "parakeet",
+  "parakeet": {"model": "models/parakeet-tdt-0.6b-v3-int8", "openvino": ".venv/Lib/site-packages/openvino/libs", "cache": "bench/cache/openvino", "cores": "PCORE_ONLY", "threads": 4},
+  "sets": [
+    {"name": "clean", "dir": "bench/takes", "pattern": "*.wav"},
+    {"name": "noisy", "dir": "test-audio/2026-11-19", "pattern": "p*.wav", "texts": "texts.md"}
+  ],
+  "results": "bench/results"
+}

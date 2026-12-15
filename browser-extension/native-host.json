@@ -1,0 +1,7 @@
+{
+  "name": "local.tutor.browser",
+  "description": "Local browser context for the voice tutor",
+  "path": "C:\\Inner Firmament\\Growth Space\\Projects\\Software\\ML\\tutor-mcp\\core\\target\\release\\tutor-browser-host.exe",
+  "type": "stdio",
+  "allowed_origins": ["chrome-extension://blpgdaneolemjpjnclkekgdglkmkdhbd/"]
+}

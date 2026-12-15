@@ -1,0 +1,28 @@
+[package]
+name = "voice"
+description = "The tutor's voice: Microsoft's online speech service (edge-tts protocol) and native mp3 playback"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+wyoming = { path = "../wyoming" }
+offload = { git = "https://github.com/TieBeTie/offload", rev = "64abd87d4d118a2f19be48c765a66b03ca877dad" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+tokio-tungstenite = { version = "0.24", features = ["native-tls"] }
+futures-util = "0.3"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+thiserror = "2"
+symphonia = { version = "0.5", default-features = false, features = ["mp3", "wav", "pcm"] }
+silero = { path = "../silero" }
+ptts = { version = "0.7.1", features = ["hf"] }   # Phonon: English speech in the process
+cpal = "0.15"
+ureq = "3"
+fancy-regex = "0.14"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[features]
+# Zoey on the NVIDIA card too: ptts's CUDA backend. Building it needs the CUDA Toolkit (nvcc) and the MSVC compiler
+cuda = ["ptts/cuda"]

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2B3036"/><stop offset="1" stop-color="#15181C"/>
+    </linearGradient>
+    <radialGradient id="blueglow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.55" stop-color="#0A2A4A"/><stop offset="0.82" stop-color="#1E9BFF"/><stop offset="1" stop-color="#1E9BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orangeglow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.55" stop-color="#4A2400"/><stop offset="0.82" stop-color="#FF8A00"/><stop offset="1" stop-color="#FF8A00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mic" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2F4F6"/><stop offset="1" stop-color="#B9C0C8"/>
+    </linearGradient>
+    <clipPath id="blueclip"><ellipse cx="128" cy="96" rx="44" ry="66"/></clipPath>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="40" fill="url(#panel)"/>
+  <path d="M88 8 V248 M168 8 V248 M8 88 H248 M8 168 H248" stroke="#000" stroke-opacity="0.35" stroke-width="3"/>
+  <path d="M90 8 V248 M170 8 V248 M8 90 H248 M8 170 H248" stroke="#FFF" stroke-opacity="0.05" stroke-width="2"/>
+  <ellipse cx="128" cy="96" rx="58" ry="80" fill="url(#blueglow)"/>
+  <ellipse cx="128" cy="96" rx="44" ry="66" fill="none" stroke="#7CCBFF" stroke-width="5"/>
+  <g clip-path="url(#blueclip)">
+    <rect x="104" y="44" width="48" height="84" rx="24" fill="url(#mic)"/>
+    <path d="M112 70 h32 M112 86 h32 M112 102 h32" stroke="#8A939C" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <ellipse cx="128" cy="214" rx="54" ry="16" fill="url(#orangeglow)"/>
+  <ellipse cx="128" cy="214" rx="42" ry="10" fill="none" stroke="#FFC070" stroke-width="4"/>
+  <path d="M128 162 v44" stroke="url(#mic)" stroke-width="12" stroke-linecap="round"/>
+</svg>

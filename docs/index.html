@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daimo: open-source voice computer use for Windows</title>
+<meta name="description" content="Talk to your computer. Daimo listens locally, an LLM agent decides, and Daimo opens, edits, runs and clicks. Open source, in Rust, for Windows.">
+<meta property="og:title" content="Daimo: open-source voice computer use for Windows">
+<meta property="og:description" content="Local speech, your own agent, real actions on your desktop. Apache-2.0.">
+<style>
+  :root { --bg: #0e1116; --panel: #161b22; --line: #2a313c; --text: #e6edf3; --dim: #9aa7b4; --blue: #2f9bff; --orange: #ff8a00; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 28px 0; display: flex; justify-content: space-between; align-items: center; }
+  .mark { font-weight: 700; font-size: 22px; letter-spacing: 0.5px; }
+  .mark span { background: linear-gradient(90deg, var(--blue), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  nav a { margin-left: 22px; color: var(--dim); }
+  .hero { padding: 64px 0 48px; }
+  h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.08; margin: 0 0 20px; letter-spacing: -0.5px; }
+  .lead { font-size: 21px; color: var(--dim); max-width: 720px; margin: 0 0 32px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+  .button { display: inline-block; padding: 13px 24px; border-radius: 10px; font-weight: 600; border: 1px solid var(--line); color: var(--text); }
+  .button.main { background: var(--blue); border-color: var(--blue); color: #04121f; }
+  .button:hover { text-decoration: none; filter: brightness(1.1); }
+  .note { color: var(--dim); font-size: 14px; margin-top: 14px; }
+  h2 { font-size: 28px; margin: 56px 0 20px; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--dim); font-size: 15px; }
+  .step { color: var(--orange); font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 15px; }
+  th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--dim); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { color: var(--dim); width: 26%; }
+  kbd { background: #0b0e12; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 2px 8px; font: 14px Consolas, monospace; }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; overflow-x: auto; font: 14px/1.5 Consolas, monospace; }
+  footer { margin: 72px 0 40px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+  @media (max-width: 760px) { .flow, .grid { grid-template-columns: 1fr; } nav a { margin-left: 14px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark"><span>Daimo</span></div>
+    <nav>
+      <a href="https://github.com/TieBeTie/daimo">GitHub</a>
+      <a href="https://github.com/TieBeTie/daimo/releases/latest">Releases</a>
+      <a href="https://github.com/TieBeTie/daimo/blob/main/THIRD_PARTY.md">Licenses</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Talk to your computer.<br>It does the work.</h1>
+    <p class="lead">Daimo is open-source voice computer use for Windows. It listens on your own machine, hands your words to the agent you choose, and then opens, edits, runs and clicks for you, answering aloud.</p>
+    <div class="buttons">
+      <a class="button main" href="https://github.com/TieBeTie/daimo/releases/latest">Download for Windows</a>
+      <a class="button" href="https://github.com/TieBeTie/daimo">Source on GitHub</a>
+    </div>
+    <p class="note">Windows 10 and 11, x64. Apache-2.0. Written in Rust.</p>
+  </section>
+
+  <h2>How a phrase becomes an action</h2>
+  <div class="flow">
+    <div class="card"><div class="step">1 Hear</div><h3>Local speech</h3><p>Parakeet or Whisper turns your voice into text on your machine. A small network decides when you have finished.</p></div>
+    <div class="card"><div class="step">2 Think</div><h3>Your agent</h3><p>Claude Code, Codex or any OpenAI-compatible API. A subscription is enough for the first two.</p></div>
+    <div class="card"><div class="step">3 Act</div><h3>Real actions</h3><p>Opens the note, the line or the page and highlights it. Edits files, runs commands, clicks on the screen.</p></div>
+    <div class="card"><div class="step">4 Speak</div><h3>Local voice</h3><p>Answers aloud with a local voice. Speak over it and it stops.</p></div>
+  </div>
+
+  <h2>What is inside</h2>
+  <div class="grid">
+    <div class="card"><h3>Audio stays with you</h3><p>Recognition, end of turn, echo cancellation, voice print and speech all run locally. Only text goes to the agent.</p></div>
+    <div class="card"><h3>Interrupt at any moment</h3><p>Echo cancellation and a voice print let Daimo tell you from itself and from other people in the room.</p></div>
+    <div class="card"><h3>Shows while it explains</h3><p>Plugins for Obsidian, Cursor, VS Code and the browser highlight the exact place Daimo is talking about.</p></div>
+    <div class="card"><h3>An eye for the screen</h3><p>A small local vision model finds where to click from a screenshot and a phrase.</p></div>
+    <div class="card"><h3>Modes</h3><p>Assistant, Socratic tutor, coder, English practice. Your own mode is a folder with a prompt.</p></div>
+    <div class="card"><h3>Memory in plain files</h3><p>What you ask Daimo to remember lives in files you can read and edit.</p></div>
+  </div>
+
+  <h2>Daimo and Open-SkyDive</h2>
+  <table>
+    <tr><th></th><th>Daimo</th><th><a href="https://github.com/Steelman-Labs/open-skydive">Open-SkyDive</a></th></tr>
+    <tr><td>System</td><td>Windows 10 and 11</td><td>macOS</td></tr>
+    <tr><td>Written in</td><td>Rust, one executable</td><td>Python</td></tr>
+    <tr><td>Speech recognition</td><td>Parakeet or Whisper, local</td><td>Parakeet, local, streaming</td></tr>
+    <tr><td>Agent</td><td>Claude Code, Codex or an OpenAI-compatible API</td><td>an OpenAI-compatible API</td></tr>
+    <tr><td>Acting</td><td>file and window actions, editor and browser plugins, clicks through a local screen model</td><td>Dexter-1</td></tr>
+    <tr><td>License</td><td>Apache-2.0</td><td>Apache-2.0</td></tr>
+  </table>
+  <p class="note">The Open-SkyDive column follows its authors' description on 2026-12-15.</p>
+
+  <h2>Keys</h2>
+  <table>
+    <tr><td><kbd>F9</kbd></td><td>everything on or off</td></tr>
+    <tr><td><kbd>F6</kbd></td><td>only the microphone</td></tr>
+    <tr><td><kbd>F10</kbd></td><td>be quiet</td></tr>
+    <tr><td><kbd>F7</kbd> <kbd>F8</kbd></td><td>speak slower or faster</td></tr>
+  </table>
+
+  <h2>Build it yourself</h2>
+<pre>winget install Rustlang.Rustup
+git clone https://github.com/TieBeTie/daimo
+cd daimo/core
+cargo test
+cargo build --release</pre>
+
+  <footer>
+    Made by Ramazan Kozhagulov. The code is under Apache-2.0. The models Daimo downloads keep their own licenses, see <a href="https://github.com/TieBeTie/daimo/blob/main/THIRD_PARTY.md">THIRD_PARTY.md</a>.
+  </footer>
+</div>
+</body>
+</html>

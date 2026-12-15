@@ -1,0 +1,10 @@
+{
+  "title": {"ru": "Режиссёр (Live)", "en": "Director (Live)"},
+  "base": null,
+  "prompt": "prompt.txt",
+  "blocks": [{"file": "reminder.txt", "from": 0, "every": 20000}],
+  "tools": [],
+  "live_window": true,
+  "gpu_busy": true,
+  "steps": false
+}

@@ -1,0 +1,10 @@
+{
+  "title": {"ru": "Сократ", "en": "Socrates"},
+  "base": null,
+  "prompt": "tutor.txt",
+  "blocks": [{"file": "tutor-reminder.txt", "from": 0, "every": 6000}],
+  "tools": [],
+  "live_window": false,
+  "gpu_busy": false,
+  "steps": false
+}

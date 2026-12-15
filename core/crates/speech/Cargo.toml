@@ -1,0 +1,9 @@
+[package]
+name = "speech"
+description = "The model's answer as it streams: cut into pieces to speak, with the [[...]] markers taken out as actions"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+regex.workspace = true

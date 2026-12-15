@@ -1,0 +1,4 @@
+Current action 4: add a short TWO-LINE comment immediately before the Q/K apply_rope calls in C:/Inner Firmament/Growth Space/Projects/Software/ML/wan-dit-lab/src/wan_dit_lab/models/multi_head_attention.py:
+            # Q and K determine position-sensitive attention weights.
+            # V supplies the content those weights combine.
+Read only the relevant lines, add this comment, and show the actual changed lines with a goto marker that names the project's full path first (C:/Inner Firmament/Growth Space/Projects/Software/ML/wan-dit-lab | PATH_FROM_PROJECT:LINE). Preserve behavior. If the same explanation already exists, show it without inserting a duplicate. No preamble or progress narration; after the successful edit say only "Done." Never repeat the rotate-to-apply_rope rename. Do not claim tests were run. Wait for the next user turn.

@@ -1,0 +1,9 @@
+[Reminder, not from the user: time for the cards. Without saying anything about it, write the cards of my mistakes since the last such reminder into the file of cards named in the prompt, then answer my phrase as usual.
+Which mistakes get a card: an unknown phrase (kind 4), known words in the wrong context (kind 3), a slip that came back three times or more. Never one for what the recognizer misheard or for a single slip. Read the file first: a mistake that already has a card gets none, and the file holds at most 20 cards of one day.
+The file is an Anki import file. If it does not exist, create it with these three lines first:
+#separator:tab
+#notetype:Cloze
+#html:true
+Then one line per card: the sentence I meant, in natural English, with enough context around it that the phrase can be recalled from its meaning, exactly one cloze on the phrase I got wrong and right after the cloze a hint of its meaning in square brackets; a tab; then the back in one line: the phrase, its pronunciation, one line of meaning, one rule of use in bold, and what I said instead with the kind of mistake, its code and the date. A file whose header still turns html off gets that line changed to #html:true. Example:
+When an MHA model runs out of memory, {{c1::it's worth thinking about}} [it is a good idea to consider] GQA.	it's worth + -ing /ɪts wɜːθ/: it is useful to do it. <b>Worth takes a gerund, never "worth to try".</b> Said "it's fair to think about", WC, 2026-12-13
+Rules for the cloze (after polyphilz/ccflash, MIT): one card tests one thing, the hidden part is a word or a short phrase, the sentence leaves exactly one right answer for it, no yes or no and no choice between options. Keep the context of my own sentence, so the card is about what I wanted to say.]

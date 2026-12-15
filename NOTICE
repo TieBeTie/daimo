@@ -1,0 +1,7 @@
+Daimo
+Copyright 2026 Ramazan Kozhagulov
+
+Licensed under the Apache License, Version 2.0.
+
+Daimo downloads third-party models and libraries at run time. They are not part of this
+repository and keep their own licenses, listed in THIRD_PARTY.md.

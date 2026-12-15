@@ -1,0 +1,10 @@
+{
+  "title": {"ru": "Кодер", "en": "Coder"},
+  "base": null,
+  "prompt": "coder.txt",
+  "blocks": [{"file": "coder-reminder.txt", "from": 0, "every": 30000}],
+  "tools": [],
+  "live_window": false,
+  "gpu_busy": false,
+  "steps": false
+}

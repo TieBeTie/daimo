@@ -1,0 +1,252 @@
+{
+  "config": {
+    "about": "Whisper on the processor, the same recordings as baseline",
+    "fronts": [
+      "none"
+    ],
+    "results": "bench/results",
+    "sets": [
+      {
+        "dir": "bench/takes",
+        "name": "clean",
+        "pattern": "*.wav"
+      },
+      {
+        "dir": "test-audio/2026-11-19",
+        "name": "noisy",
+        "pattern": "p*.wav",
+        "texts": "texts.md"
+      }
+    ],
+    "whisper_device": "cpu",
+    "whisper_port_offset": 7,
+    "whisper_request_timeout_s": 300
+  },
+  "takes": [
+    {
+      "errors": 0,
+      "heard": "Так открой Block.py и посмотри что там с Attention.",
+      "seconds": 19.0163501,
+      "set": "clean",
+      "take": "01.wav",
+      "truth": "Так, открой block.py и посмотри, что там с attention.",
+      "words": 10
+    },
+    {
+      "errors": 1,
+      "heard": "Ну, короче, почему у меня RMSNorm возвращает не ту форму?",
+      "seconds": 21.5781653,
+      "set": "clean",
+      "take": "02.wav",
+      "truth": "Ну э короче, почему у меня RMSNorm возвращает не ту форму?",
+      "words": 11
+    },
+    {
+      "errors": 3,
+      "heard": "Подожди, а RoPE в 3D это как бы по трем осям вращается? Да?",
+      "seconds": 18.2326773,
+      "set": "clean",
+      "take": "03.wav",
+      "truth": "Подожди, а RoPE в три дэ, это как бы по трём осям вращается, да?",
+      "words": 14
+    },
+    {
+      "errors": 0,
+      "heard": "Смотри тут softmax по последней оси или по предпоследней.",
+      "seconds": 18.947043,
+      "set": "clean",
+      "take": "04.wav",
+      "truth": "Смотри, тут softmax по последней оси или по предпоследней?",
+      "words": 9
+    },
+    {
+      "errors": 1,
+      "heard": "Я не понимаю, зачем нам AdaLN, если есть просто LayerLow?",
+      "seconds": 18.8867218,
+      "set": "clean",
+      "take": "05.wav",
+      "truth": "Я не понимаю, зачем нам AdaLN, если есть просто LayerNorm.",
+      "words": 10
+    },
+    {
+      "errors": 5,
+      "heard": "Ну вот, опять, CUDA, OutOfMemory. Давай меньше much.",
+      "seconds": 19.6918154,
+      "set": "clean",
+      "take": "06.wav",
+      "truth": "Ну вот, опять CUDA out of memory, давай уменьшим батч.",
+      "words": 10
+    },
+    {
+      "errors": 1,
+      "heard": "Так, patch embedding превращает лотен в токены, правильно?",
+      "seconds": 19.3800783,
+      "set": "clean",
+      "take": "07.wav",
+      "truth": "Так, patch embedding превращает латент в токены, правильно?",
+      "words": 8
+    },
+    {
+      "errors": 1,
+      "heard": "Проверь, пожалуйста, что safetensors грузится со strict, равным true.",
+      "seconds": 19.6910486,
+      "set": "clean",
+      "take": "08.wav",
+      "truth": "Проверь, пожалуйста, что safetensors грузятся со strict равным True.",
+      "words": 9
+    },
+    {
+      "errors": 2,
+      "heard": "А если сделать yin сам вместо матричного умножения будет быстрее?",
+      "seconds": 19.7539997,
+      "set": "clean",
+      "take": "09.wav",
+      "truth": "А если сделать einsum вместо матричного умножения, будет быстрее?",
+      "words": 9
+    },
+    {
+      "errors": 1,
+      "heard": "Короче, давай, сначала сам напишу, а ты потом проверишь.",
+      "seconds": 19.8193567,
+      "set": "clean",
+      "take": "10.wav",
+      "truth": "Короче, давай я сначала сам напишу, а ты потом проверишь.",
+      "words": 10
+    },
+    {
+      "errors": 2,
+      "heard": "Эээээээээм... ну вот этот, как его, чекпоинт, он где лежит?",
+      "seconds": 23.3509988,
+      "set": "clean",
+      "take": "11.wav",
+      "truth": "Эм, ну, вот этот, как его, checkpoint, он где лежит?",
+      "words": 10
+    },
+    {
+      "errors": 2,
+      "heard": "Почему у нас Triton ядро медленнее, чем TorchCompile?",
+      "seconds": 21.4362773,
+      "set": "clean",
+      "take": "12.wav",
+      "truth": "Почему у нас Triton ядро медленнее, чем torch compile?",
+      "words": 9
+    },
+    {
+      "errors": 0,
+      "heard": "Так, стоп, подожди, я запутался в осях, давай ещё раз.",
+      "seconds": 22.4040591,
+      "set": "clean",
+      "take": "13.wav",
+      "truth": "Так, стоп, подожди, я запутался в осях, давай ещё раз.",
+      "words": 10
+    },
+    {
+      "errors": 3,
+      "heard": "модуляция берет шрифт и скейл из эмбеддинга времени",
+      "seconds": 22.5825953,
+      "set": "clean",
+      "take": "14.wav",
+      "truth": "Модуляция берёт shift и scale из эмбеддинга времени.",
+      "words": 8
+    },
+    {
+      "errors": 0,
+      "heard": "Вот это self-attention, а это cross-attention на текст, да?",
+      "seconds": 22.4278898,
+      "set": "clean",
+      "take": "15.wav",
+      "truth": "Вот это self attention, а это cross attention на текст, да?",
+      "words": 11
+    },
+    {
+      "errors": 1,
+      "heard": "Ну и что тут не так? У меня KUK и K разной длины получаются.",
+      "seconds": 22.7337706,
+      "set": "clean",
+      "take": "16.wav",
+      "truth": "Ну и что тут не так, у меня q и k разной длины получаются.",
+      "words": 14
+    },
+    {
+      "errors": 1,
+      "heard": "Объясни еще раз, зачем делить на корень из размерности головы.",
+      "seconds": 22.9009027,
+      "set": "clean",
+      "take": "17.wav",
+      "truth": "Объясни ещё раз, зачем делить на корень из размерности головы.",
+      "words": 10
+    },
+    {
+      "errors": 2,
+      "heard": "Открой заметку про ROPE и покажи формулу Storch Polar.",
+      "seconds": 23.0358471,
+      "set": "clean",
+      "take": "18.wav",
+      "truth": "Открой заметку про RoPE и покажи формулу с torch.polar.",
+      "words": 10
+    },
+    {
+      "errors": 6,
+      "heard": "Ладно, давай на генерацию на 320 на 576",
+      "seconds": 22.2969159,
+      "set": "clean",
+      "take": "19.wav",
+      "truth": "Ладно, давай генерацию на триста двадцать на пятьсот семьдесят шесть.",
+      "words": 10
+    },
+    {
+      "errors": 2,
+      "heard": "слушай, а VAE Decoder можно на процессор вынести, чтоб память освободить?",
+      "seconds": 22.2216998,
+      "set": "clean",
+      "take": "20.wav",
+      "truth": "Слушай, а VAE декодер можно на процессор вынести, чтобы память освободить?",
+      "words": 11
+    },
+    {
+      "errors": 11,
+      "heard": "Сегодня я хочу разобрать 문마 и модель AR. Сначала посмотрим, как устроен RAW, а потом проверим размеры степензеров. Если что не сходится, остановимся и поищем ошибку, а затем запустим тесты.",
+      "seconds": 22.9859241,
+      "set": "noisy",
+      "take": "p1.wav",
+      "truth": "Сегодня я хочу разобрать блок внимания в модели Wan. Сначала посмотрим, как устроен RoPE, а потом проверим размерности тензоров. Если что-то не сходится, остановимся и поищем ошибку. В конце запустим тесты.",
+      "words": 32
+    },
+    {
+      "errors": 16,
+      "heard": "Пожалуйста, запретку про создаваться и найти формулы для формировки. Потом проверим, соблюдает ли она скуток в файле влог.плайке. Если не совпадает, напиши на строке ошибка.",
+      "seconds": 25.271282,
+      "set": "noisy",
+      "take": "p2.wav",
+      "truth": "Открой, пожалуйста, заметку про softmax  и найди в ней формулу нормировки. Потом проверь  совпадает ли она с кодом в файле block.py. Если не совпадает, напиши, в какой строке ошибка.",
+      "words": 30
+    },
+    {
+      "errors": 12,
+      "heard": "Let me explain how the attention flow flows. Equipity and the key are rotated by the equatorial embedding before the dot product. Tense of knobs turns the spores into weights. Finally, we use applied weights by the values and project the resolve back.",
+      "seconds": 24.8374067,
+      "set": "noisy",
+      "take": "p3.wav",
+      "truth": "Let me explain how the attention block works. The query and the key are rotated by the rotary embedding before the dot product. Then the softmax turns the scores into weights. Finally we multiply the weights by the values and project the result back.",
+      "words": 44
+    },
+    {
+      "errors": 19,
+      "heard": "У нас RMStorms trigon 10 минус 6. А в checkpoint стоит другое значение. Один кадр. Попробуй торчком панелы, сравнив время с прошлым замером. Если получится меньше 300 миллисекунд, запиши результат в траплицу.",
+      "seconds": 23.3977583,
+      "set": "noisy",
+      "take": "p4.wav",
+      "truth": "У нас RMSNorm с epsilon десять в минус шестой, а в checkpoint стоит другое значение. Латентная сетка восемьдесят на сорок пять, двадцать один кадр. Попробуй torch compile и сравни время с прошлым замером. Если получится меньше трёхсот миллисекунд, запиши результат в таблицу.",
+      "words": 42
+    },
+    {
+      "errors": 5,
+      "heard": "Open the note about rope, now scroll down to the definition, stop, read the second form of the pevla, ok, that is enough, thank you.",
+      "seconds": 24.1871159,
+      "set": "noisy",
+      "take": "p5.wav",
+      "truth": "Open the note about RoPE. Now scroll down to the definition. Stop. Read the second formula aloud. Okay, that is enough, thank you.",
+      "words": 23
+    }
+  ]
+}

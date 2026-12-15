@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A2F35"/><stop offset="1" stop-color="#101215"/></linearGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F6F8"/><stop offset="1" stop-color="#A9B1BA"/></linearGradient>
+    <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2F36"/><stop offset="1" stop-color="#6B737D"/></linearGradient>
+    <radialGradient id="lens" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1A0A02"/><stop offset="0.4" stop-color="#3A1504"/><stop offset="0.75" stop-color="#8A3A08"/><stop offset="0.92" stop-color="#3A1504"/><stop offset="1" stop-color="#120804"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0.5" stop-color="#FF7A1A" stop-opacity="0.9"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A1A"/><stop offset="1" stop-color="#FFB347"/></linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.8"/></filter>
+    <clipPath id="lensclip"><circle cx="128" cy="98" r="26"/></clipPath>
+  </defs>
+  <g transform="translate(128 128) scale(1.3) translate(-128 -127)">
+  <rect x="84" y="36" width="88" height="124" rx="44" fill="url(#shell)"/>
+  <rect x="84" y="36" width="88" height="124" rx="44" fill="none" stroke="#5C646D" stroke-width="3"/>
+  <path d="M84 98 h10 M162 98 h10" stroke="#5C646D" stroke-width="3"/>
+  <g transform="translate(128 98) scale(1.12) translate(-128 -98)"><circle cx="128" cy="98" r="33" fill="url(#bezel)"/>
+  <circle cx="128" cy="98" r="28.5" fill="#0E0F11"/>
+  <circle cx="128" cy="98" r="26" fill="#0A0B0C"/>
+  <g clip-path="url(#lensclip)">
+    <g fill="#FF7A1A" filter="url(#blur)"><rect transform="rotate(0.0 128 98)" x="138.5" y="95" width="14" height="6" rx="3"/><rect transform="rotate(45.0 128 98)" x="138.5" y="95" width="14" height="6" rx="3"/><rect transform="rotate(90.0 128 98)" x="138.5" y="95" width="14" height="6" rx="3"/><rect transform="rotate(135.0 128 98)" x="138.5" y="95" width="14" height="6" rx="3"/><rect transform="rotate(180.0 128 98)" x="138.5" y="95" width="14" height="6" rx="3"/><rect transform="rotate(225.0 128 98)" x="138.5" y="95" width="14" height="6" rx="3"/><rect transform="rotate(270.0 128 98)" x="138.5" y="95" width="14" height="6" rx="3"/><rect transform="rotate(315.0 128 98)" x="138.5" y="95" width="14" height="6" rx="3"/></g></g>
+    <g fill="#FFD08A"><rect transform="rotate(0.0 128 98)" x="139.5" y="96.4" width="12" height="3.2" rx="1.6"/><rect transform="rotate(45.0 128 98)" x="139.5" y="96.4" width="12" height="3.2" rx="1.6"/><rect transform="rotate(90.0 128 98)" x="139.5" y="96.4" width="12" height="3.2" rx="1.6"/><rect transform="rotate(135.0 128 98)" x="139.5" y="96.4" width="12" height="3.2" rx="1.6"/><rect transform="rotate(180.0 128 98)" x="139.5" y="96.4" width="12" height="3.2" rx="1.6"/><rect transform="rotate(225.0 128 98)" x="139.5" y="96.4" width="12" height="3.2" rx="1.6"/><rect transform="rotate(270.0 128 98)" x="139.5" y="96.4" width="12" height="3.2" rx="1.6"/><rect transform="rotate(315.0 128 98)" x="139.5" y="96.4" width="12" height="3.2" rx="1.6"/></g>
+  </g>
+  <path d="M62 128 a66 66 0 0 0 132 0" fill="none" stroke="url(#arc)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M128 194 v22 M100 218 h56" stroke="url(#shell)" stroke-width="12" stroke-linecap="round"/>
+  </g>
+</svg>
