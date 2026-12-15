@@ -126,7 +126,7 @@ checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
 
 [[package]]
 name = "app"
-version = "0.1.44"
+version = "0.1.45"
 dependencies = [
  "asr",
  "audio",
@@ -174,7 +174,7 @@ checksum = "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56"
 
 [[package]]
 name = "asr"
-version = "0.1.44"
+version = "0.1.45"
 dependencies = [
  "candle-core",
  "candle-nn",
@@ -220,7 +220,7 @@ dependencies = [
 
 [[package]]
 name = "audio"
-version = "0.1.44"
+version = "0.1.45"
 dependencies = [
  "candle-core",
  "cpal",
@@ -263,7 +263,7 @@ checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
 
 [[package]]
 name = "bench"
-version = "0.1.44"
+version = "0.1.45"
 dependencies = [
  "asr",
  "audio",
@@ -366,7 +366,7 @@ dependencies = [
 
 [[package]]
 name = "brain"
-version = "0.1.44"
+version = "0.1.45"
 dependencies = [
  "regex",
  "serde",
@@ -386,7 +386,7 @@ checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
 
 [[package]]
 name = "bus"
-version = "0.1.44"
+version = "0.1.45"
 dependencies = [
  "rtrb",
  "serde",
@@ -532,7 +532,7 @@ dependencies = [
 
 [[package]]
 name = "card"
-version = "0.1.44"
+version = "0.1.45"
 dependencies = [
  "candle-core",
 ]
@@ -620,7 +620,7 @@ dependencies = [
 
 [[package]]
 name = "click"
-version = "0.1.44"
+version = "0.1.45"
 dependencies = [
  "image",
  "libloading 0.8.9",
@@ -1022,7 +1022,7 @@ dependencies = [
 
 [[package]]
 name = "dist"
-version = "0.1.44"
+version = "0.1.45"
 dependencies = [
  "models",
  "serde_json",
@@ -1294,7 +1294,7 @@ checksum = "00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b"
 
 [[package]]
 name = "formula"
-version = "0.1.44"
+version = "0.1.45"
 dependencies = [
  "candle-core",
  "candle-nn",
@@ -2257,7 +2257,7 @@ dependencies = [
 
 [[package]]
 name = "models"
-version = "0.1.44"
+version = "0.1.45"
 dependencies = [
  "serde",
  "serde_json",
@@ -3275,7 +3275,7 @@ checksum = "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
 
 [[package]]
 name = "requant"
-version = "0.1.44"
+version = "0.1.45"
 dependencies = [
  "onnx-protobuf",
  "protobuf",
@@ -3575,7 +3575,7 @@ dependencies = [
 
 [[package]]
 name = "setup"
-version = "0.1.44"
+version = "0.1.45"
 dependencies = [
  "models",
  "serde_json",
@@ -3703,14 +3703,14 @@ dependencies = [
 
 [[package]]
 name = "spawn"
-version = "0.1.44"
+version = "0.1.45"
 dependencies = [
  "tokio",
 ]
 
 [[package]]
 name = "speech"
-version = "0.1.44"
+version = "0.1.45"
 dependencies = [
  "regex",
 ]
@@ -4259,7 +4259,7 @@ dependencies = [
 
 [[package]]
 name = "trayui"
-version = "0.1.44"
+version = "0.1.45"
 dependencies = [
  "image",
  "resvg",
@@ -4290,7 +4290,7 @@ dependencies = [
 
 [[package]]
 name = "turn"
-version = "0.1.44"
+version = "0.1.45"
 dependencies = [
  "regex",
 ]
@@ -4455,7 +4455,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "voice"
-version = "0.1.44"
+version = "0.1.45"
 dependencies = [
  "chrono",
  "cpal",
@@ -4914,7 +4914,7 @@ checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
 
 [[package]]
 name = "wyoming"
-version = "0.1.44"
+version = "0.1.45"
 dependencies = [
  "serde_json",
 ]

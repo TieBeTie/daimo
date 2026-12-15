@@ -594,6 +594,7 @@
   "whatsnew.0.1.42": "Parakeet recognises your speech, the same for everyone: it runs on the processor and stays in memory while Daimo listens. Zoey speaks from an NVIDIA card when CUDA is on the computer.",
   "whatsnew.0.1.43": "In the Microphone settings you can choose the recognition again: Parakeet on the processor or Whisper on the video card. The heading names the one working now.",
   "whatsnew.0.1.44": "The mode can now be chosen in Settings too, and the folder sign beside it opens the folder of your own modes. Ask the Setup guide for a mode of your own: it writes it for you.",
+  "whatsnew.0.1.45": "Daimo is now open source under Apache-2.0. A chat keeps its own voice, recognition and mode, the language of recognition is chosen in Settings, and a small network decides when you have finished a phrase.",
   "main.picker.title": "The model of the chat",
   "main.mic_settings": "Microphone settings",
   "main.voice_settings": "Voice settings",
