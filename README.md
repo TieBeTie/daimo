@@ -51,11 +51,11 @@ Turn $`\tilde a_t`$ into your phrase $`q`$ the moment you finish, and never into
 
 | Method / source | Context → computation | Idea |
 | :--- | :--- | :--- |
-| **Echo**<br>[echo.rs](core/crates/audio/src/echo.rs) | $`\displaystyle a_t\ \mapsto\ \mathrm{DTLN}(a_t,e_t)=\tilde a_t`$ | Removes only what Daimo plays, noise and other voices stay. |
-| **End of turn**<br>[endpoint.rs](core/crates/turn/src/endpoint.rs) | $`\displaystyle\begin{aligned}&\underbrace{\text{pause}\ \ge 0.9\ \mathrm{s}}_{\text{was}}\ \mapsto\ \underbrace{\mathrm{SmartTurn}(q)=\text{finished}\ \lor\ \text{pause}\ge 0.5\ \mathrm{s}}_{\text{now}}\end{aligned}`$ | A net decides you are done, not a fixed pause. |
-| **Interrupt**<br>[barge.rs](core/crates/turn/src/barge.rs) | $`\displaystyle \mathrm{voiced}_t\ \land\ \mathrm{rms}_t\gt\max\bigl(1.4\,\widehat{\mathrm{rms}}_{\rm echo},\ 0.03\bigr)\ \text{for 2 ticks}\ \Rightarrow\ \mathrm{stop}`$ | Louder than Daimo's own echo means it is you, so Daimo stops at once. |
-| **Voice print**<br>[speaker.rs](core/crates/asr/src/speaker.rs) | $`\displaystyle\cos\bigl(\mathrm{CAM{+}{+}}(q),\ v_{\rm you}\bigr)\lt 0.25\ \Rightarrow\ \text{drop}`$ | Other people in the room are not heard. |
-| **Recognition**<br>[asr](core/crates/asr/src/lib.rs) | $`\displaystyle\tilde a_{[t_0,t_1]}\ \xrightarrow{\ \text{Parakeet}\ \mid\ \text{Whisper}\ }\ q`$ | Runs in the pause, before the turn ends, so the text is ready when it does. |
+| **Echo**<br>[echo.rs](core/crates/audio/src/echo.rs) | $`\tilde a_t=\mathrm{DTLN}(a_t,e_t)`$ | Removes only what Daimo plays, noise and other voices stay. |
+| **End of turn**<br>[endpoint.rs](core/crates/turn/src/endpoint.rs) | $`\displaystyle\begin{aligned}&\text{was: pause}\ge0.9\ \mathrm{s}\\&\text{now: }\mathrm{ST}(q)\lor\text{pause}\ge0.5\ \mathrm{s}\end{aligned}`$<br>ST: Smart Turn says finished | A net decides you are done, not a fixed pause. |
+| **Interrupt**<br>[barge.rs](core/crates/turn/src/barge.rs) | $`\displaystyle\begin{aligned}&\mathrm{voiced}_t\land\mathrm{rms}_t\gt\theta_t\ \text{2 ticks}\Rightarrow\mathrm{stop}\\&\theta_t=\max(1.4\,\widehat{\mathrm{rms}}_{\rm echo},\,0.03)\end{aligned}`$ | Louder than Daimo's own echo means it is you, so Daimo stops at once. |
+| **Voice print**<br>[speaker.rs](core/crates/asr/src/speaker.rs) | $`\displaystyle\begin{aligned}&c=\cos(\mathrm{CAM}(q),v_{\rm you})\\&c\lt0.25\Rightarrow\text{drop}\end{aligned}`$ | Other people in the room are not heard. |
+| **Recognition**<br>[asr](core/crates/asr/src/lib.rs) | $`q=\mathrm{ASR}(\tilde a_{[t_0,t_1]})`$<br>ASR: Parakeet or Whisper | Runs in the pause, before the turn ends, so the text is ready when it does. |
 
 # Task 2. Act
 
@@ -63,10 +63,10 @@ Turn the reply $`r`$ into actions while it streams in, each shown with the words
 
 | Method / source | Context → computation | Idea |
 | :--- | :--- | :--- |
-| **Markers**<br>[marker.rs](core/crates/speech/src/marker.rs) | $`\displaystyle r\ \mapsto\ (s,\ m_1,\ldots,m_k),\qquad m_i\in\mathrm{GRAMMAR}`$ | One grammar gives the agent's prompt, the check in the core and the help. |
-| **Timing**<br>[reply.rs](core/crates/speech/src/reply.rs) | $`\displaystyle m_i=[[\mathrm{goto}]]\ \Rightarrow\ \text{waits for the next sentence of }s`$ | A place is highlighted while Daimo speaks about it. |
-| **Eye**<br>[holo.rs](core/crates/click/src/holo.rs) | $`\displaystyle(x,\ \text{phrase})\ \xrightarrow{\ \text{Holo 3.1 0.8B}\ }\ (u,v)`$ | A local model finds the point to click, the agent then gets a new screenshot. |
-| **Tools**<br>[api_tools.rs](core/crates/app/src/api_tools.rs) | $`\displaystyle\{\mathrm{read},\mathrm{search},\mathrm{edit},\mathrm{run},\mathrm{remember},\ldots\}`$ | One list builds the API schema, the prompt and the check before each action. |
+| **Markers**<br>[marker.rs](core/crates/speech/src/marker.rs) | $`\displaystyle\begin{aligned}&r\mapsto(s,m_1,\ldots,m_k)\\&m_i\in\mathrm{GRAMMAR}\end{aligned}`$ | One grammar gives the agent's prompt, the check in the core and the help. |
+| **Timing**<br>[reply.rs](core/crates/speech/src/reply.rs) | $`m_i=[[\mathrm{goto}]]`$ waits for the next sentence of $`s`$ | A place is highlighted while Daimo speaks about it. |
+| **Eye**<br>[holo.rs](core/crates/click/src/holo.rs) | $`(u,v)=\mathrm{Holo}(x,\text{phrase})`$<br>Holo 3.1 0.8B | A local model finds the point to click, the agent then gets a new screenshot. |
+| **Tools**<br>[api_tools.rs](core/crates/app/src/api_tools.rs) | $`\displaystyle\begin{aligned}&\mathrm{read},\mathrm{search},\mathrm{edit},\\&\mathrm{run},\mathrm{remember},\ldots\end{aligned}`$ | One list builds the API schema, the prompt and the check before each action. |
 
 # Task 3. Speak
 
@@ -74,9 +74,9 @@ Say $`s`$ as soon as its first piece is ready, with the models in memory before 
 
 | Method / source | Context → computation | Idea |
 | :--- | :--- | :--- |
-| **Chunks**<br>[chunker.rs](core/crates/speech/src/chunker.rs) | $`\displaystyle s\ \mapsto\ (s_1,s_2,\ldots),\qquad s_1\ \text{short}`$ | The first piece goes out early, so Daimo starts speaking before the reply ends. |
-| **Voice**<br>[local.rs](core/crates/voice/src/local.rs) | $`\displaystyle s_i\ \xrightarrow{\ \text{Zoey}\ \mid\ \text{Silero v5}\ \mid\ \text{Microsoft}\ }\ \text{audio}`$ | Local voices on the card, the online one as a choice. |
-| **Preload**<br>[preload.rs](core/crates/app/src/preload.rs) | $`\displaystyle\mathrm{use}(m)\ \mapsto\ \text{signal to every}\ m'\ne m`$ | The models share one scheduler, [predictive-offloading](https://github.com/TieBeTie/predictive-offloading). |
+| **Chunks**<br>[chunker.rs](core/crates/speech/src/chunker.rs) | $`s\mapsto(s_1,s_2,\ldots)`$, $`s_1`$ short | The first piece goes out early, so Daimo starts speaking before the reply ends. |
+| **Voice**<br>[local.rs](core/crates/voice/src/local.rs) | $`\text{audio}=\mathrm{TTS}(s_i)`$<br>TTS: Zoey, Silero v5 or Microsoft | Local voices on the card, the online one as a choice. |
+| **Preload**<br>[preload.rs](core/crates/app/src/preload.rs) | $`\mathrm{use}(m)\Rightarrow\mathrm{signal}(m')`$, $`m'\ne m`$ | The models share one scheduler, [predictive-offloading](https://github.com/TieBeTie/predictive-offloading). |
 
 ## Measurements
 
