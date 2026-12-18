@@ -19,12 +19,16 @@
   .mark span { background: linear-gradient(90deg, var(--blue), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   nav a { margin-left: 22px; color: var(--dim); }
   .hero { padding: 8px 0 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 36px; align-items: center; }
-  .first { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+  .first { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
   .flowbox { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; overflow-x: auto; display: flex; align-items: center; }
   .flowbox svg { width: 100%; min-width: 640px; height: auto; display: block; font-family: "Segoe UI", system-ui, sans-serif; }
-  .shot { display: flex; align-items: center; }
-  .shot img, .wide { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; }
-  .wide { margin-top: 14px; }
+  .gal { position: relative; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+  .gal-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border: 1px solid var(--line); border-radius: 12px; }
+  .gal-track::-webkit-scrollbar { display: none; }
+  .gal-track img { flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: 1270 / 760; object-fit: cover; scroll-snap-align: start; display: block; }
+  .gal-dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+  .gal-dots button { width: 22px; height: 4px; padding: 0; border: 0; border-radius: 2px; background: var(--line); cursor: pointer; }
+  .gal-dots button.on { background: var(--orange); }
   .f-node rect { fill: #0e1116; stroke: var(--line); }
   .f-ic { stroke: var(--blue); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .f-t { fill: var(--text); font-size: 13px; font-weight: 600; text-anchor: middle; }
@@ -52,7 +56,6 @@
   .button:hover { text-decoration: none; filter: brightness(1.1); }
   .note { color: var(--dim); font-size: 14px; margin-top: 14px; }
   h2 { font-size: 28px; margin: 56px 0 20px; }
-  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
   .card h3 { margin: 0 0 6px; font-size: 17px; }
@@ -67,7 +70,7 @@
   pre { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; overflow-x: auto; font: 14px/1.5 Consolas, monospace; }
   footer { margin: 72px 0 40px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
   @media (max-width: 900px) { .hero, .first { grid-template-columns: 1fr; } }
-  @media (max-width: 760px) { .flow, .grid { grid-template-columns: 1fr; } nav a { margin-left: 14px; } }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } nav a { margin-left: 14px; } }
 </style>
 </head>
 <body>
@@ -121,27 +124,25 @@
         <text class="f-num" x="628" y="138" style="font-size:21px">87.9%</text>
       </svg>
     </div>
-    <a class="shot" href="img/app-chat.png"><img src="img/app-chat.png" alt="Daimo chat: the assistant opens, edits and tests code by voice"></a>
+    <div class="gal">
+      <div class="gal-track" id="gal">
+        <img src="img/show-code.png" alt="Daimo highlights the lines of code it is explaining">
+        <img src="img/show-notes.png" alt="Daimo frames the formula in an Obsidian note while it explains" loading="lazy">
+        <img src="img/app-chat.png" alt="Daimo chat: opens, edits and tests code by voice" loading="lazy">
+        <img src="img/app-settings.png" alt="Daimo settings: Claude, Codex or your own model" loading="lazy">
+      </div>
+      <div class="gal-dots" id="gal-dots"></div>
+    </div>
   </div>
-
-  <h2>How a phrase becomes an action</h2>
-  <div class="flow">
-    <div class="card"><div class="step">1 Hear</div><h3>Local speech</h3><p>Parakeet or Whisper turns your voice into text on your machine. A small network decides when you have finished.</p></div>
-    <div class="card"><div class="step">2 Think</div><h3>Your agent</h3><p>Claude Code, Codex or any OpenAI-compatible API. A subscription is enough for the first two.</p></div>
-    <div class="card"><div class="step">3 Act</div><h3>Real actions</h3><p>Opens the note, the line or the page and highlights it. Edits files, runs commands, clicks on the screen.</p></div>
-    <div class="card"><div class="step">4 Speak</div><h3>Local voice</h3><p>Answers aloud with a local voice. Speak over it and it stops.</p></div>
-  </div>
-
-  <img class="wide" src="img/app-settings.png" alt="Daimo settings: choose Claude, Codex or your own model" loading="lazy" style="max-width:720px">
 
   <h2>What is inside</h2>
   <div class="grid">
-    <div class="card"><h3>Audio stays with you</h3><p>Recognition, end of turn, echo cancellation, voice print and speech all run locally. Only text goes to the agent.</p></div>
-    <div class="card"><h3>Interrupt at any moment</h3><p>Echo cancellation and a voice print let Daimo tell you from itself and from other people in the room.</p></div>
-    <div class="card"><h3>Shows while it explains</h3><p>Plugins for Obsidian, Cursor, VS Code and the browser highlight the exact place Daimo is talking about.</p></div>
-    <div class="card"><h3>An eye for the screen</h3><p>A small local vision model finds where to click from a screenshot and a phrase.</p></div>
-    <div class="card"><h3>Modes</h3><p>Assistant, Socratic tutor, coder, English practice. Your own mode is a folder with a prompt.</p></div>
-    <div class="card"><h3>Memory in plain files</h3><p>What you ask Daimo to remember lives in files you can read and edit.</p></div>
+    <div class="card"><h3>Audio stays with you</h3><p>Only text goes to the agent.</p></div>
+    <div class="card"><h3>Interrupt at any moment</h3><p>It knows your voice from its own.</p></div>
+    <div class="card"><h3>Shows while it explains</h3><p>Obsidian, Cursor, VS Code, the browser.</p></div>
+    <div class="card"><h3>An eye for the screen</h3><p>A local model finds where to click.</p></div>
+    <div class="card"><h3>Modes</h3><p>Assistant, tutor, coder. Yours is a folder with a prompt.</p></div>
+    <div class="card"><h3>Memory in plain files</h3><p>Read it, edit it.</p></div>
   </div>
 
   <h2>Daimo, Skydive and HeyClicky</h2>
@@ -153,7 +154,7 @@
     <tr><td>Access</td><td>free, with the agent you already use</td><td>ChatGPT Pro or Business Premium</td><td>free download</td></tr>
     <tr><td>Source</td><td>everything, Apache-2.0</td><td>closed</td><td>the first version under MIT, new work is private</td></tr>
   </table>
-  <p class="note">The Skydive column follows press reports of its launch on 2026-12-14. The HeyClicky column describes its open version and follows the README of farzaa/clicky on 2026-12-15. Both products may differ today.</p>
+  <p class="note">Skydive as reported on 2026-12-14, HeyClicky as in its README on 2026-12-15.</p>
 
   <h2>Keys</h2>
   <table>
@@ -174,5 +175,18 @@ cargo build --release</pre>
     Made by Ramazan Kozhagulov. The code is under Apache-2.0. The models Daimo downloads keep their own licenses, see <a href="https://github.com/TieBeTie/daimo/blob/main/THIRD_PARTY.md">THIRD_PARTY.md</a>.
   </footer>
 </div>
+<script>
+(function () {
+  var t = document.getElementById('gal'), d = document.getElementById('gal-dots'), n = t.children.length, i = 0, hold = false;
+  function go(k) { i = (k + n) % n; t.scrollTo({ left: i * t.clientWidth, behavior: 'smooth' }); }
+  function mark() { i = Math.round(t.scrollLeft / t.clientWidth); for (var k = 0; k < n; k++) d.children[k].className = k === i ? 'on' : ''; }
+  for (var k = 0; k < n; k++) { var b = document.createElement('button'); b.setAttribute('aria-label', 'Picture ' + (k + 1)); b.addEventListener('click', go.bind(null, k)); d.appendChild(b); }
+  t.addEventListener('scroll', mark); t.addEventListener('click', function () { go(i + 1); });
+  ['mouseenter', 'touchstart'].forEach(function (e) { t.addEventListener(e, function () { hold = true; }, { passive: true }); });
+  ['mouseleave', 'touchend'].forEach(function (e) { t.addEventListener(e, function () { hold = false; }, { passive: true }); });
+  setInterval(function () { if (!hold && !document.hidden) go(i + 1); }, 3000);
+  mark();
+})();
+</script>
 </body>
 </html>
