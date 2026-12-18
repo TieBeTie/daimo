@@ -1,80 +1,41 @@
 # Daimo
 
-Daimo is a voice assistant that controls your PC and gets used to you. Your voice never leaves your machine. Open source, for Windows.
+Daimo is a voice assistant that hears you, asks your agent and acts on your Windows screen.
 
-One program in Rust. Speech recognition, end-of-turn detection, echo cancellation, the voice and the screen model all run locally. Only the agent itself is remote, and you choose which one.
+```math
+\underbrace{a}_{\text{audio}} \xrightarrow{\ \mathrm{Hear}\ } \underbrace{q}_{\text{text}} \xrightarrow{\ \mathrm{Agent}\ } \underbrace{r}_{\text{reply, actions}} \xrightarrow{\ \mathrm{See}\,\circ\,\mathrm{Act}\ } \text{click}, \qquad r \xrightarrow{\ \mathrm{Speak}\ } \text{voice}
+```
 
-> Status: early. Daimo has been used daily by its author and a small group of testers since autumn 2026. Expect rough edges.
+**Goal.** Run the PC by voice with any agent, and send it only text.
 
-## What it does
+```math
+a \text{ stays on the machine}, \qquad \text{only } q \text{ and } r \text{ cross the network}
+```
 
-| Part | How |
-|---|---|
-| Hearing | Parakeet TDT 0.6b v3 on the CPU, or Whisper large-v3-turbo on the GPU. The language is detected automatically. |
-| End of your phrase | A small network (Smart Turn v3) decides that you have finished, not a fixed pause. |
-| Interrupting | Speak over Daimo and it stops. Echo cancellation (DTLN-aec) and a voice print (CAM++) keep it from hearing itself or other people. |
-| Agent | Claude through Claude Code, ChatGPT through the Codex CLI, or any OpenAI-compatible API (`openai.base_url` in the config). Subscriptions work, an API key is not required for the first two. |
-| Hands | Markers in the agent's reply: `[[goto: ...]]` opens a place in Obsidian, Cursor, VS Code or the browser and highlights it while Daimo speaks about it, `[[edit: ...]]`, `[[run: ...]]`, `[[read: ...]]`, plus clicks on the screen. |
-| Eye | Holo 3.1 0.8B through llama.cpp gets a screenshot and a phrase and returns the point to click. |
-| Voice | Local: Zoey (English) and Silero v5 (Russian). Online: Microsoft voices. Speed changes on the fly. |
-| Screen | Cards next to the cursor with formulas, steps and reminders. A tray menu with chats, modes, memory and settings. |
-| Memory | Daimo keeps what you ask it to remember between talks, in plain files you can read and edit. |
-| Modes | Assistant, Tutor (Socratic, does not hand you the answer), Coder, English practice, and your own: a folder with a prompt and a `mode.json`. |
+**Question.** Is the local part fast and precise enough that the agent is the only wait?
 
-## Daimo, Skydive and HeyClicky
+![Hear 0.07 s, See 0.28 s, Act 87.9%](docs/img/flow.svg)
 
-OpenAI Skydive runs a Mac by voice from the ChatGPT app. [HeyClicky](https://www.heyclicky.com/) is a voice buddy for Mac and Windows with an [open first version](https://github.com/farzaa/clicky). Daimo does this on Windows, keeps your voice on your machine and all of its code open. The Skydive column follows press reports of its launch on 2026-12-14. The HeyClicky column describes its open version and follows the README of farzaa/clicky on 2026-12-15. Both products may differ today.
+| Step | Metric | Value | Conditions |
+| :--- | :--- | ---: | :--- |
+| Hear | time per phrase | 0.07 s | Parakeet TDT 0.6b v3, candle, CUDA, clean set ([bench](voice/bench/results/parakeet-candle-cuda.md)) |
+| See | time per click | 0.28 s | Holo 3.1 0.8B, q8, llama.cpp, 1024 image tokens, 1.8 GB VRAM |
+| Act | right element hit | 87.9% | ScreenSpot-v2, 771 tasks |
 
-| | Daimo | OpenAI Skydive | HeyClicky |
-|---|---|---|---|
-| System | Windows 10 and 11 | macOS, Windows is planned | Mac and Windows |
-| Your voice | recognized on your machine by Parakeet or Whisper | sent to OpenAI as audio, with a live video of your screen | sent to AssemblyAI in the cloud |
-| Agent | Claude Code, Codex CLI or any OpenAI-compatible API, a local model included | ChatGPT only | Claude |
-| Access | free, with the agent you already use | ChatGPT Pro or Business Premium | free download |
-| Source | everything, Apache-2.0 | closed | the first version under MIT, new work is private |
+## Use
 
-## Install
+Download `daimo-setup.exe` from [Releases](https://github.com/TieBeTie/daimo/releases/latest) and run it. Windows 10 or 11, a microphone, and Claude Code, Codex or an OpenAI-compatible API.
 
-Download `daimo-setup.exe` from [Releases](https://github.com/TieBeTie/daimo/releases/latest) and run it. On the first start Daimo introduces itself by voice, finds your editors and browsers, and offers to install its plugins.
-
-You need Windows 10 or 11 (x64), a microphone, and a login to Claude Code or Codex, or an API key for an OpenAI-compatible service. An NVIDIA GPU is recommended for the local voice, Whisper and the screen model. Parakeet runs on the CPU.
-
-| Key | What it does |
-|---|---|
-| F9 | everything on or off: microphone, recognition, agent |
+| Key | |
+| :--- | :--- |
+| F9 | everything on or off |
 | F6 | only the microphone |
 | F10 | be quiet |
 | F7 / F8 | speak slower / faster |
 
-## Build
-
 ```powershell
-winget install Rustlang.Rustup
 cd core
-cargo test
-cargo build --release
-cargo build --release --features cuda   # needs the CUDA Toolkit (CUDA_PATH) and cl.exe on PATH
+cargo build --release --features cuda
 ```
 
-Models are not in the repository. Daimo downloads them on the first start from the addresses in [`voice/catalog.json`](voice/catalog.json).
-
-## Where things are
-
-| Path | What |
-|---|---|
-| `core/` | the program: a Cargo workspace, see [`core/ARCHITECTURE.md`](core/ARCHITECTURE.md) and [`docs/code.md`](docs/code.md) |
-| `voice/config.json` | every setting with its default, described in [`docs/config-keys.md`](docs/config-keys.md) |
-| `voice/prompts/`, `voice/modes/` | the prompts of the built-in modes and the extra modes |
-| `voice/actions.json`, `voice/phrases/` | what each action tells the agent, and the voice commands |
-| `browser-extension/`, `cursor-extension/`, `obsidian-plugin/` | the plugins that report the active tab and file and highlight places |
-| `docs/` | the action markers, the audio path, the command grammar (mostly in Russian for now) |
-
-## Privacy
-
-Audio never leaves your computer. The text of your phrases goes to the agent you chose. Daimo keeps its journals locally. Sending them to the developers is off unless you set `logs_url` yourself.
-
-## License
-
-The code, prompts, sounds and icons of Daimo are under the [Apache License 2.0](LICENSE). The models and libraries Daimo downloads keep their own licenses, listed in [THIRD_PARTY.md](THIRD_PARTY.md). Note that the Silero voice is for non-commercial use only.
-
-Made by Ramazan Kozhagulov.
+Code map in [`core/ARCHITECTURE.md`](core/ARCHITECTURE.md), settings in [`docs/config-keys.md`](docs/config-keys.md). Code under [Apache-2.0](LICENSE), models under their own licenses ([THIRD_PARTY.md](THIRD_PARTY.md)).
