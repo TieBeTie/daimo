@@ -2,7 +2,7 @@
 
 Can a voice assistant **hear**, **see** and **act** on your screen **locally**, with only the agent remote?
 
-![Hear 0.07 s, See 0.28 s, Act 87.9%](docs/img/flow.svg)
+![Hear 0.07 s, See 0.28 s, click accuracy 87.9%, Speak 0.14 s](docs/img/flow.svg)
 
 Yes, Daimo is the voice assistant that hears you, asks your agent and acts on Windows.
 
@@ -85,6 +85,7 @@ Say $`s`$ as soon as its first piece is ready, with the models in memory before 
 | Hear | time per phrase | 0.07 s | Parakeet TDT 0.6b v3, candle, CUDA, clean set ([bench](voice/bench/results/parakeet-candle-cuda.md)) |
 | See | time per click | 0.28 s | Holo 3.1 0.8B, q8, llama.cpp, 1024 image tokens, 1.8 GB VRAM |
 | Act | right element hit | 87.9% | ScreenSpot-v2, 771 tasks |
+| Speak | time to first sound | 0.14 s | Phonon 31M, voice Zoey, q8, warm model, one short sentence ([test](core/crates/voice/src/phonon.rs)) |
 
 ## Use
 

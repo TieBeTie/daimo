@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 12 800 224" width="800" height="224" font-family="Segoe UI, system-ui, -apple-system, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 12 800 246" width="800" height="246" font-family="Segoe UI, system-ui, -apple-system, sans-serif">
 <style>
   .f-node rect { fill: #0e1116; stroke: #2a313c; }
   .f-ic { stroke: #2f9bff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .f-t { fill: #e6edf3; font-size: 13px; font-weight: 600; text-anchor: middle; }
   .f-s { fill: #9aa7b4; font-size: 11px; text-anchor: middle; }
-  .f-num { fill: url(#fg); font-size: 23px; font-weight: 700; }
+  .f-num { fill: url(#fg); font-size: 21px; font-weight: 700; text-anchor: middle; }
   .f-zone { fill: none; stroke: #3a4452; stroke-dasharray: 5 5; }
   .f-cap { fill: #9aa7b4; font-size: 11px; letter-spacing: .8px; text-transform: uppercase; }
   .f-text { stroke: #ff8a00; stroke-width: 2; fill: none; stroke-dasharray: 3 9; stroke-linecap: round; animation: f-run 1.2s linear infinite; }
@@ -16,9 +16,9 @@
   @keyframes f-pulse { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .f-text, .f-act, .f-wave rect, .f-arc { animation: none; } }
 </style>
-<rect x="0" y="12" width="800" height="224" rx="12" fill="#161b22"/>
+<rect x="0" y="12" width="800" height="246" rx="12" fill="#161b22"/>
 <defs><linearGradient id="fg"><stop offset="0" stop-color="#2f9bff"/><stop offset="1" stop-color="#ff8a00"/></linearGradient></defs>
-<rect class="f-zone" x="12" y="92" width="776" height="140" rx="16"/>
+<rect class="f-zone" x="12" y="92" width="776" height="160" rx="16"/>
 <text class="f-cap" x="784" y="82" text-anchor="end">On your machine &#183; audio never leaves</text>
 <path class="f-text" d="M190 118V58Q190 40 208 40"/>
 <path class="f-text" d="M402 40Q420 40 420 58V118"/>
@@ -28,12 +28,10 @@
 <path class="f-act" d="M452 150H558"/>
 <path class="f-act" d="M622 150H708"/>
 <g class="f-node" transform="translate(60,150)"><rect x="-32" y="-32" width="64" height="64" rx="14"/><path class="f-ic" d="M0-11a4 4 0 0 1 4 4v6a4 4 0 0 1-8 0v-6a4 4 0 0 1 4-4zM-8-1a8 8 0 0 0 16 0M0 7v5"/><text class="f-t" y="54">You speak</text><text class="f-s" y="70">microphone</text></g>
-<g class="f-node" transform="translate(190,150)"><rect x="-32" y="-32" width="64" height="64" rx="14"/><path class="f-ic" d="M-10 2v-4M-5 6v-12M0 10v-20M5 6v-12M10 2v-4"/><text class="f-t" y="54">Hear</text><text class="f-s" y="70">speech to text, GPU</text></g>
-<g class="f-node" transform="translate(420,150)"><rect x="-32" y="-32" width="64" height="64" rx="14"/><path class="f-ic" d="M-12 0q12-13 24 0q-12 13-24 0z"/><circle class="f-ic" r="3.5"/><text class="f-t" y="54">See</text><text class="f-s" y="70">1.8 GB vision model</text></g>
-<g class="f-node" transform="translate(590,150)"><rect x="-32" y="-32" width="64" height="64" rx="14"/><path class="f-ic" d="M-6-10v18l5-4 3 7 3-1.5-3-7h6z"/><text class="f-t" y="54">Act</text><text class="f-s" y="70">hits the right element</text></g>
-<g class="f-node" transform="translate(740,150)"><rect x="-32" y="-32" width="64" height="64" rx="14"/><path class="f-ic" d="M-10-4h4l6-5v18l-6-5h-4z"/><text class="f-t" y="54">Speak</text><text class="f-s" y="70">local voice</text></g>
+<g class="f-node" transform="translate(190,150)"><rect x="-32" y="-32" width="64" height="64" rx="14"/><path class="f-ic" d="M-10 2v-4M-5 6v-12M0 10v-20M5 6v-12M10 2v-4"/><text class="f-t" y="54">Hear</text><text class="f-num" y="78">0.07 s</text><text class="f-s" y="94">speech to text, GPU</text></g>
+<g class="f-node" transform="translate(420,150)"><rect x="-32" y="-32" width="64" height="64" rx="14"/><path class="f-ic" d="M-12 0q12-13 24 0q-12 13-24 0z"/><circle class="f-ic" r="3.5"/><text class="f-t" y="54">See</text><text class="f-num" y="78">0.28 s</text><text class="f-s" y="94">per click, 1.8 GB model</text></g>
+<g class="f-node" transform="translate(590,150)"><rect x="-32" y="-32" width="64" height="64" rx="14"/><path class="f-ic" d="M-6-10v18l5-4 3 7 3-1.5-3-7h6z"/><text class="f-t" y="54">Act</text><text class="f-s" y="70">click, type, run</text></g>
+<g class="f-node" transform="translate(740,150)"><rect x="-32" y="-32" width="64" height="64" rx="14"/><path class="f-ic" d="M-10-4h4l6-5v18l-6-5h-4z"/><text class="f-t" y="54">Speak</text><text class="f-num" y="78">0.14 s</text><text class="f-s" y="94">to first sound</text></g>
 <path class="f-arc" d="M748 143q5 7 0 14"/><path class="f-arc" d="M754 138q9 12 0 24" style="animation-delay:.25s"/>
-<text class="f-num" x="230" y="158">0.07 s</text>
-<text class="f-num" x="462" y="138">0.28 s</text>
-<text class="f-num" x="628" y="138" style="font-size:21px">87.9%</text>
+<text class="f-num" x="505" y="139" style="text-anchor:middle">87.9%</text><text class="f-s" x="505" y="168">click accuracy</text>
 </svg>
