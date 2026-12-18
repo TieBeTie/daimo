@@ -3,7 +3,7 @@
 Daimo is a voice assistant that hears you, asks your agent and acts on your Windows screen.
 
 ```math
-\underbrace{a}_{\text{audio}} \xrightarrow{\ \mathrm{Hear}\ } \underbrace{q}_{\text{text}} \xrightarrow{\ \mathrm{Agent}\ } \underbrace{r}_{\text{reply, actions}} \xrightarrow{\ \mathrm{See}\,\circ\,\mathrm{Act}\ } \text{click}, \qquad r \xrightarrow{\ \mathrm{Speak}\ } \text{voice}
+\underbrace{a}_{\text{audio}} \overset{\mathrm{Hear}}{\longrightarrow} \underbrace{q}_{\text{text}} \overset{\mathrm{Agent}}{\longrightarrow} \underbrace{r}_{\text{reply, actions}} \overset{\mathrm{See}\,\circ\,\mathrm{Act}}{\longrightarrow} \text{click}, \qquad r \overset{\mathrm{Speak}}{\longrightarrow} \text{voice}
 ```
 
 **Goal.** Run the PC by voice with any agent, and send it only text.
