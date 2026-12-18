@@ -267,7 +267,7 @@
   "scroll_ms": 220,
   "share": "numbers",
   "logs_url": "",
-  "invite": "release-code",
+  "invite": "",
   "logs_every_s": 600,
   "update_first_s": 0,
   "silent_update": true,
