@@ -56,6 +56,7 @@ Turn $`\tilde a_t`$ into your phrase $`q`$ the moment you finish, and never into
 | **Interrupt**<br>[barge.rs](core/crates/turn/src/barge.rs) | $`\displaystyle\begin{aligned}&\mathrm{voiced}_t\land\mathrm{rms}_t\gt\theta_t\ \text{2 ticks}\\&\Rightarrow\mathrm{stop}\\&\theta_t=\max(1.4\,\bar e,\,0.03)\end{aligned}`$<br>$`\bar e`$: peak of the echo | Louder than Daimo's own echo means it is you, so Daimo stops at once. |
 | **Voice print**<br>[speaker.rs](core/crates/asr/src/speaker.rs) | $`\displaystyle\begin{aligned}&c=\cos(\mathrm{CAM}(q),v_{\rm you})\\&c\lt0.25\Rightarrow\text{drop}\end{aligned}`$ | Other people in the room are not heard. |
 | **Recognition**<br>[asr](core/crates/asr/src/lib.rs) | $`q=\mathrm{ASR}(\tilde a_{[t_0,t_1]})`$<br>ASR: Parakeet or Whisper | Runs in the pause, before the turn ends, so the text is ready when it does. |
+| **Learning**<br>[cross-teaching](https://github.com/TieBeTie/cross-teaching) | $`\displaystyle\begin{aligned}&[[\mathrm{heard}:a\mid b]]\ \Rightarrow\ s=q\,[a\mapsto b]\\&\overline{\Delta}\lt0\ \Rightarrow\ \text{accept}\end{aligned}`$<br>off by default, not run on real marks yet | The agent marks the words it is certain were heard wrong, and the recognition is taught those words alone, see [cross-teaching](https://github.com/TieBeTie/cross-teaching). |
 
 # Task 2. Act
 
@@ -110,4 +111,5 @@ The code map is in [`docs/code.md`](docs/code.md), the settings in [`docs/config
 - Windows 10 or 11 only, an NVIDIA GPU is recommended.
 - The agent is Claude Code, Codex or an OpenAI-compatible API.
 - Early: used daily by its author and a few testers since autumn 2026.
+- Learning on your voice collects phrases and marks, the training itself is not connected to Daimo yet.
 - Code under [Apache-2.0](LICENSE), models under their own licenses ([THIRD_PARTY.md](THIRD_PARTY.md)).
