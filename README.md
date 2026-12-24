@@ -77,7 +77,7 @@ Say $`s`$ as soon as its first piece is ready, with the models in memory before 
 | :--- | :--- | :--- |
 | **Chunks**<br>[chunker.rs](core/crates/speech/src/chunker.rs) | $`s\mapsto(s_1,s_2,\ldots)`$, $`s_1`$ short | The first piece goes out early, so Daimo starts speaking before the reply ends. |
 | **Voice**<br>[local.rs](core/crates/voice/src/local.rs) | $`\text{audio}=\mathrm{TTS}(s_i)`$<br>TTS: Zoey, Silero v5 or Microsoft | Local voices on the card, the online one as a choice. |
-| **Preload**<br>[preload.rs](core/crates/app/src/preload.rs) | $`\mathrm{use}(m)\Rightarrow\mathrm{signal}(m')`$, $`m'\ne m`$ | The models share one scheduler, [predictive-offloading](https://github.com/TieBeTie/predictive-offloading). |
+| **Preload**<br>[preload.rs](core/crates/app/src/preload.rs) | $`\mathrm{use}(m)\Rightarrow\mathrm{signal}(m')`$, $`m'\ne m`$ | The models share one scheduler, [offload](https://github.com/TieBeTie/offload). |
 
 ## Measurements
 

@@ -2659,7 +2659,7 @@ dependencies = [
 [[package]]
 name = "offload"
 version = "0.1.0"
-source = "git+https://github.com/TieBeTie/offload?rev=64abd87d4d118a2f19be48c765a66b03ca877dad#64abd87d4d118a2f19be48c765a66b03ca877dad"
+source = "git+https://github.com/TieBeTie/offload?rev=587dadd207d2e48cfcaccea8421ebf1f9fa0d47d#587dadd207d2e48cfcaccea8421ebf1f9fa0d47d"
 dependencies = [
  "rtrb",
  "serde",
