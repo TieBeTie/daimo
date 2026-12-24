@@ -24,7 +24,7 @@ cuda = ["voice/cuda", "asr/cuda", "formula/cuda"]
 [dependencies]
 wyoming = { path = "../wyoming" }
 spawn = { path = "../spawn" }
-offload = { git = "https://github.com/TieBeTie/offload", rev = "587dadd207d2e48cfcaccea8421ebf1f9fa0d47d" }
+offload = { git = "https://github.com/TieBeTie/offload", rev = "4cdd93e58fc7856a524c711f6222c4e6ec4993c5" }
 audio = { path = "../audio" }
 brain = { path = "../brain" }
 models = { path = "../models" }
