@@ -4,7 +4,76 @@ Can a voice assistant **hear**, **see** and **act** on your screen **locally**, 
 
 ![Hear 0.07 s, See 0.28 s, click accuracy 87.9%, Speak 0.14 s](docs/img/flow.svg)
 
-Yes, Daimo is the voice assistant that hears you, asks your agent and acts on Windows.
+Yes, Daimo is an open-source voice assistant for Windows: you speak, it does the work and answers aloud.
+
+It clicks for you, explains what it did, and offers a choice when there are several ways.
+
+It works with your programs through MCP servers, and without internet if you choose a local model.
+
+<p align="center">
+<img src="docs/img/apps/blender.svg" height="32" alt="Blender">&nbsp;&nbsp;
+<img src="docs/img/apps/photoshop.svg" height="32" alt="Adobe Photoshop">&nbsp;&nbsp;
+<img src="docs/img/apps/premierepro.svg" height="32" alt="Adobe Premiere Pro">&nbsp;&nbsp;
+<img src="docs/img/apps/aftereffects.svg" height="32" alt="Adobe After Effects">&nbsp;&nbsp;
+<img src="docs/img/apps/illustrator.svg" height="32" alt="Adobe Illustrator">&nbsp;&nbsp;
+<img src="docs/img/apps/vscode.svg" height="32" alt="VS Code">&nbsp;&nbsp;
+<img src="docs/img/apps/obsidian.svg" height="32" alt="Obsidian">&nbsp;&nbsp;
+<img src="docs/img/apps/chrome.svg" height="32" alt="Google Chrome">&nbsp;&nbsp;
+<img src="docs/img/apps/gmail.svg" height="32" alt="Gmail">&nbsp;&nbsp;
+<img src="docs/img/apps/drive.svg" height="32" alt="Google Drive">&nbsp;&nbsp;
+<img src="docs/img/apps/calendar.svg" height="32" alt="Google Calendar">
+</p>
+
+<p align="center">
+<a href="https://www.youtube.com/watch?v=pltO8JA9XXg"><img src="docs/img/demo-play.jpg" width="720" alt="Demo video: Daimo, a voice assistant for Windows, explains code and notes on the screen"></a><br>
+<sub>Demo in real time, 34 seconds</sub>
+</p>
+
+[**Download for Windows**](https://github.com/TieBeTie/daimo/releases/latest) · [Site](https://tiebetie.github.io/daimo/) · [How it works](#how-it-works)
+
+## Control your programs by voice
+
+| | Program | Say, for example | Connects through |
+| :---: | :--- | :--- | :--- |
+| <img src="docs/img/apps/blender.svg" width="22" height="22" alt=""> | **Blender** | "Add a sun light and make the cube glass" | [MCP for Blender](https://github.com/ahujasid/mcp-for-blender), [setup](#blender-by-voice) |
+| <img src="docs/img/apps/photoshop.svg" width="22" height="22" alt=""> | **Adobe Photoshop, Premiere Pro, After Effects, Illustrator** | "Rename all layers by what is on them" | [adb-mcp](https://github.com/mikechambers/adb-mcp) |
+| <img src="docs/img/apps/vscode.svg" width="22" height="22" alt=""> | **VS Code, Cursor** | "Show me where the loss is computed" | extension of Daimo |
+| <img src="docs/img/apps/obsidian.svg" width="22" height="22" alt=""> | **Obsidian** | "Explain this formula step by step" | plugin of Daimo |
+| <img src="docs/img/apps/chrome.svg" width="22" height="22" alt=""> | **Chrome, Brave** | "Find the documentation of this function" | extension of Daimo |
+| <img src="docs/img/apps/gmail.svg" width="22" height="22" alt=""> | **Gmail, Google Drive, Calendar** | "What is on my calendar tomorrow?" | connectors of Claude |
+| | **Any other program** | "Click Export" | a local model finds the button on the screen |
+
+### Blender by voice
+
+Install the MCP server and its Blender addon in PowerShell:
+
+```powershell
+winget install --id=astral-sh.uv -e
+uvx mcp-for-blender install-addon
+```
+
+Enable the addon in Blender, then add the server to `%APPDATA%\Daimo\config.json` and restart Daimo:
+
+```json
+{
+  "packs": {
+    "blender": {
+      "label": "Blender",
+      "description": "Blender: 3D scene, objects, materials, render",
+      "aliases": ["blender", "блендер"],
+      "mcp": { "type": "stdio", "command": "uvx", "args": ["mcp-for-blender"] }
+    }
+  }
+}
+```
+
+Any other stdio MCP server is added the same way, for Claude Code and for a model by API.
+
+With Codex, one command is enough: `codex mcp add blender -- uvx mcp-for-blender`.
+
+## How it works
+
+Your voice becomes text on your machine, the agent never gets the audio, and its reply becomes clicks and speech.
 
 ```math
 \underbrace{a}_{\text{audio}}\ \underset{0.07\ \mathrm{s}}{\overset{\mathrm{Hear}}{\longrightarrow}}\ \underbrace{q}_{\text{text}}\ \overset{\mathrm{Agent}}{\longrightarrow}\ \underbrace{r}_{\text{reply, actions}}\ \underset{0.28\ \mathrm{s},\ 87.9\%}{\overset{\mathrm{See}\,\circ\,\mathrm{Act}}{\longrightarrow}}\ \text{click},\qquad r\ \overset{\mathrm{Speak}}{\longrightarrow}\ \text{voice}.
@@ -109,7 +178,9 @@ The code map is in [`docs/code.md`](docs/code.md), the settings in [`docs/config
 ## Limits
 
 - Windows 10 or 11 only, an NVIDIA GPU is recommended.
-- The agent is Claude Code, Codex or an OpenAI-compatible API.
+- The agent is Claude Code, Codex, an OpenAI-compatible API or a local Qwen3.5 on your machine.
+- Without internet you need the local model, it is much weaker than Claude, so check what it did.
+- The MCP servers for Blender and Adobe are made by other people, Daimo has no tests for them yet.
 - Early: used daily by its author and a few testers since autumn 2026.
 - Learning on your voice collects phrases and marks, the training itself is not connected to Daimo yet.
 - Code under [Apache-2.0](LICENSE), models under their own licenses ([THIRD_PARTY.md](THIRD_PARTY.md)).

@@ -22,3 +22,5 @@ Daimo's own code is under Apache-2.0. Nothing below is in this repository: Daimo
 | Manim skill | `voice/draw/manim_skill`, reference for drawings | MIT | its LICENSE file is in that folder |
 
 If you plan commercial use, switch the Russian voice from Silero to another one or get a license from Silero.
+
+The icons in `docs/img/apps` name the programs Daimo works with: from [Devicon](https://github.com/devicons/devicon) (MIT) and [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0). The logos are trademarks of their owners, who do not endorse Daimo.
